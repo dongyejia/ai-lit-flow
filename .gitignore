@@ -1,0 +1,18 @@
+# 本地研究材料，不入库
+notes/*
+!notes/README.md
+
+# 凭据文件，永远不要提交
+.tmp-pat*
+*.token
+.env
+
+# 系统文件
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# 临时文件
+*.tmp
+*.log
+~$*

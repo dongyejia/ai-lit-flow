@@ -1,0 +1,2 @@
+﻿id,year,author,title,journal,research_question,population,sample_size,design,manipulation,dose_level,experience_years,main_result,effect_size,supports,opposes,method_borrowable,my_note
+1,2025,示例作者,示例：某项干预对某项表现的影响,示例期刊,该干预是否改变该表现,某类对象,120,多地点观测,干预强度,三档,不适用,干预强度越高表现变化越大,r = -0.42,干预强度是有效预测变量,,多点同步观测法可借用,该文的夜间数据缺失，需回到原文核实

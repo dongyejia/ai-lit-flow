@@ -1,0 +1,108 @@
+version: 1
+updated: 2026-12
+note: 工具会变，阶段不变。换工具只改本文件的 tools 列表，不要改 stages 的顺序和 id。
+
+stages:
+  - id: gap
+    order: 1
+    name: 找漏
+    question: 这个题目里，别人没验过的那一小块是什么
+    prompt: prompts/1-gap.md
+    input: [题目草稿, 3-5 个关键词, 最接近的 2-3 篇文献]
+    output: 一句可被证伪的缺口陈述
+    done_when: 能说出 A 与 B 之间的哪条具体机制没人验证过
+    tools:
+      - name: Undermind
+        role: 主力
+        access: 需注册，有免费额度
+        swap_if: 搜不到 / 额度耗尽 / 开始收费
+      - name: 人工关键词矩阵
+        role: 兜底
+        how: 关键词两两组合逐组检索，记录"零结果"的组合，那些组合就是候选缺口
+
+  - id: library
+    order: 2
+    name: 建库
+    question: 我手上这批文献够不够、准不准
+    prompt: prompts/2-library.md
+    input: [阶段 1 找到的全部文献]
+    output: 一个可对话的文献库 + 库体检报告
+    done_when: 库里每一篇都能回答"它反对谁"
+    tools:
+      - name: ScienceSpace
+        role: 主力
+        access: 需注册
+        swap_if: 上传失败 / 文献数超限 / 收费
+      - name: NotebookLM
+        role: 平替
+        access: 免费
+      - name: 飞书知识库
+        role: 平替
+        access: 免费
+        how: 把 PDF 放进知识库，用知识库问答
+      - name: Zotero
+        role: 管理
+        access: 免费
+        how: 只负责存和导出，不负责对话
+
+  - id: evidence
+    order: 3
+    name: 验证据
+    question: 我这个论断，有没有人拿证据打过它
+    prompt: prompts/3-evidence.md
+    input: [200 字以内的论断, 3-5 篇支撑文献]
+    output: 攻击清单 + 存活下来的论断
+    done_when: 能引出至少一篇明确攻击该论断的文献
+    tools:
+      - name: Scite
+        role: 主力
+        access: 需注册，有免费额度
+        how: 只看 citation statements，不看被引次数
+        swap_if: 文献不在库内 / 收费
+      - name: Web of Science 引文报告
+        role: 平替
+        access: 机构订阅
+        how: 逐条读"引用文献"的标题，人工判断是支持还是反驳
+      - name: Google Scholar
+        role: 平替
+        access: 免费
+        how: 点"被引用"后逐条看上下文
+
+  - id: matrix
+    order: 4
+    name: 结构化
+    question: 别人在这个论点上，用了哪几类证据
+    prompt: prompts/4-matrix.md
+    input: [阶段 2 的库, 阶段 3 的攻击清单]
+    output: 填满的文献矩阵表
+    done_when: 每一列都有内容，且能指出哪几个格子是空的
+    template: templates/literature-matrix.csv
+    tools:
+      - name: Elicit
+        role: 主力
+        access: 需注册，有免费额度
+        swap_if: 一次处理量不够 / 抽取字段不合你的列
+      - name: 手工填表
+        role: 兜底
+        how: 三十篇以内，手工比调试工具快
+
+  - id: expand
+    order: 5
+    name: 扩展
+    question: 这个问题前后还有谁做过
+    prompt: prompts/5-expand.md
+    input: [2-5 篇核心文献]
+    output: 三代引用族谱
+    done_when: 出现了一篇你原本不知道、但读完觉得必须引的文献
+    tools:
+      - name: Research Rabbit
+        role: 主力
+        access: 免费
+        swap_if: 打不开 / 检索不到你的领域
+      - name: Connected Papers
+        role: 平替
+        access: 免费（每月有限次）
+      - name: Semantic Scholar
+        role: 平替
+        access: 免费
+        how: 用 Citations / References 两个标签页手动走两代
