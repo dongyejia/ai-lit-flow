@@ -205,6 +205,18 @@ paid
 
 配在 `~/.config/paper-search-mcp/.env`，变量名统一 `PAPER_SEARCH_MCP_` 前缀。
 
+**一个实测坑：`paper-search-mcp` 0.1.4 的 OpenAlex 模块不读这个 key。** 源码里 `academic_platforms/openalex.py` 把 User-Agent 硬编码成 `paper-search-mcp/1.0 (mailto:openags@example.com)`，既不带 key 也没有 cursor 翻页，所以走 MCP 检索 OpenAlex 永远是匿名额度。CORE / DOAJ / Semantic Scholar / Unpaywall 四个源是读 key 的。
+
+因此免费线的分工是固定的，不要指望换个源就绕开：
+
+| 动作 | 走哪个通道 |
+|---|---|
+| 关键词检索、找种子文献 | `paper-search-mcp`，优先 Crossref / arXiv / S2 / DOAJ 源 |
+| 引文双向遍历（要翻页、要 key） | `scripts/expand.py`，只有它读 `OPENALEX_API_KEY` |
+| 拿元数据补矩阵 | `scripts/build_matrix.py`，它按 DOI 直连 OpenAlex，也读 key |
+
+换句话说，**key 只对仓库里那两个脚本生效**；从 MCP 调 OpenAlex 依然是匿名限流。这是上游包的设计，不是配置写错。
+
 ---
 
 ## 能力折损清单

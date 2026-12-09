@@ -6,6 +6,10 @@
 
 ## [Unreleased]
 
+### 文档
+
+- `ARCHITECTURE.md` 补一个实测坑：`paper-search-mcp` 0.1.4 的 OpenAlex 模块不读 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`（UA 硬编码、无 cursor 翻页），key 只对 `scripts/` 里两个脚本生效，并给出"哪个动作走哪个通道"的分工表
+
 ## [1.3.0] - 2026-12-10
 
 ### 新增
