@@ -1,7 +1,46 @@
-version: 1
+version: 2
 updated: 2026-12
-note: 工具会变，阶段不变。换工具只改本文件的 tools 列表，不要改 stages 的顺序和 id。
+last_verified: 2026-12
+note: >-
+  工具会变，阶段不变。换工具只改 stages[].tools，不要改 stages[].id 和 order。
+  架构说明见 ARCHITECTURE.md，交接文件格式见 handoff.md。
+  version 是配置结构版本，不是流程版本。
+
+architecture: ARCHITECTURE.md
 handoff_spec: handoff.md
+
+# ── 两条线 ────────────────────────────────────────────────
+# 跑之前先定线，规则见 ARCHITECTURE.md「线路怎么定」。
+# 两条线共用同一套交接文件，所以中途可以换线，已完成的阶段不重做。
+
+lines:
+  free:
+    name: 免费线
+    summary: 只用开放接口与本地脚本，零订阅成本
+    requires:
+      - OpenAlex 免费 key（不申请会撞 429）
+      - Unpaywall 邮箱（不填则该源不启用）
+      - CORE / Semantic Scholar / DOAJ key（可选，缓解限流）
+    automation: 阶段 4、5 全自动；阶段 1、2、3 需人工导数据
+    cede:
+      - 第 3 阶段 stance 由模型猜，必须人工抽检 30% 以上
+      - 第 4 阶段只出元数据骨架，方法细节列留空
+  paid:
+    name: 付费线
+    summary: 严格按课堂指定的五个工具，能接 MCP 的自动跑
+    requires:
+      - Undermind 账号（OAuth PKCE，需 mcp-remote 桥接刷新令牌）
+      - Scite Premium 或 Enterprise（MCP 才可用）
+      - Elicit API key
+    automation: 阶段 3、4 由官方 MCP 直接调；阶段 1 需桥接；阶段 2、5 人工
+    note: 付费线自动化程度不一定更低，花钱买的是独家数据和判断质量
+
+# ── 五阶段 ────────────────────────────────────────────────
+# channel: mcp | api | script | manual
+#   mcp    有服务器，AI 可直接调
+#   api    有 HTTP 接口，脚本可调
+#   script 仓库自带脚本，本地执行
+#   manual 只能人工在网页操作，产出文件后交给下游
 
 stages:
   - id: gap
@@ -14,13 +53,24 @@ stages:
     output: 一句可被证伪的缺口陈述
     done_when: 能说出 A 与 B 之间的哪条具体机制没人验证过
     tools:
-      - name: Undermind
-        role: 主力
-        access: 需注册，有免费额度
-        swap_if: 搜不到 / 额度耗尽 / 开始收费
-      - name: 人工关键词矩阵
-        role: 兜底
-        how: 关键词两两组合逐组检索，记录"零结果"的组合，那些组合就是候选缺口
+      free:
+        - name: paper-search-mcp
+          role: 主力
+          channel: mcp
+          strength: 一次并发查二十余个开放源并去重，免费优先
+          limit: 按关键词与字段匹配，不判断机制是否被验证过
+        - name: 关键词矩阵人工检索
+          role: 兜底
+          channel: manual
+          how: 关键词两两组合逐组检索，记录零结果的组合，那些组合就是候选缺口
+      paid:
+        - name: Undermind
+          role: 主力
+          channel: mcp
+          endpoint: https://mcp.undermind.ai/mcp
+          bridge: npx mcp-remote  # access token 1 小时，refresh 每次轮换
+          strength: 沿语义找机制，题目很窄时仍能搜出东西
+          swap_if: 额度耗尽 / 中文文献支持差
 
   - id: library
     order: 2
@@ -32,21 +82,26 @@ stages:
     output: 一个可对话的文献库 + 库体检报告
     done_when: 库里每一篇都能回答"它反对谁"
     tools:
-      - name: ScienceSpace
-        role: 主力
-        access: 需注册
-        swap_if: 上传失败 / 文献数超限 / 收费
-      - name: NotebookLM
-        role: 平替
-        access: 免费
-      - name: 飞书知识库
-        role: 平替
-        access: 免费
-        how: 把 PDF 放进知识库，用知识库问答
-      - name: Zotero
-        role: 管理
-        access: 免费
-        how: 只负责存和导出，不负责对话
+      free:
+        - name: Zotero + zotero-mcp
+          role: 主力
+          channel: mcp
+          strength: 免费管理文献、导出 BibTeX，MCP 可直接读库
+          limit: 不能整库对话，冲突筛查要逐篇读
+        - name: 模型逐篇读
+          role: 辅
+          channel: script
+          how: 把 bib 里的摘要分批喂给模型，按库体检六问逐条问
+      paid:
+        - name: ScienceSpace
+          role: 主力
+          channel: manual
+          caveat: 名字存疑，可能是 SciSpace，使用时与授课人确认
+          strength: 整库对话，能问出结论冲突与术语隔离
+        - name: SciSpace
+          role: 同功能候选
+          channel: manual
+          caveat: 无开放 API，只有社区 Playwright 脚本，不写进配置
 
   - id: evidence
     order: 3
@@ -58,19 +113,27 @@ stages:
     output: 攻击清单 + 存活下来的论断
     done_when: 能引出至少一篇明确攻击该论断的文献
     tools:
-      - name: Scite
-        role: 主力
-        access: 需注册，有免费额度
-        how: 只看 citation statements，不看被引次数
-        swap_if: 文献不在库内 / 收费
-      - name: Web of Science 引文报告
-        role: 平替
-        access: 机构订阅
-        how: 逐条读"引用文献"的标题，人工判断是支持还是反驳
-      - name: Google Scholar
-        role: 平替
-        access: 免费
-        how: 点"被引用"后逐条看上下文
+      free:
+        - name: OpenAlex 引用列表
+          role: 主力
+          channel: api
+          how: 用 cited_by_api_url 拿施引文献，再用模型读摘要判断立场
+          limit: 只有"谁引了"，没有引用语境；supporting 与 mentioning 极易混淆
+        - name: Semantic Scholar citations
+          role: 辅
+          channel: api
+          limit: 免 key 限速严，常撞 429
+      paid:
+        - name: Scite
+          role: 主力
+          channel: mcp
+          endpoint: https://api.scite.ai/mcp
+          strength: Smart Citations 直接返回 supporting / contrasting / mentioning，还能查撤稿与更正
+          requires: Premium 或 Enterprise 订阅
+        - name: Web of Science 引文报告
+          role: 平替
+          channel: manual
+          how: 逐条读施引文献标题与摘要，人工填 stance
 
   - id: matrix
     order: 4
@@ -83,13 +146,17 @@ stages:
     done_when: 每一列都有内容，且能指出哪几个格子是空的
     template: templates/literature-matrix.csv
     tools:
-      - name: Elicit
-        role: 主力
-        access: 需注册，有免费额度
-        swap_if: 一次处理量不够 / 抽取字段不合你的列
-      - name: 手工填表
-        role: 兜底
-        how: 三十篇以内，手工比调试工具快
+      free:
+        - name: scripts/build_matrix.py
+          role: 主力
+          channel: script
+          how: 从 bib 的 DOI 拉 OpenAlex 元数据，出矩阵骨架，分析列留空
+          limit: 抽不出样本量、剂量、操控参数，这些只在方法部分
+      paid:
+        - name: Elicit
+          role: 主力
+          channel: api
+          strength: 读全文抽字段，覆盖约 1.38 亿篇论文与临床试验
 
   - id: expand
     order: 5
@@ -101,14 +168,18 @@ stages:
     output: 三代引用族谱
     done_when: 出现了一篇你原本不知道、但读完觉得必须引的文献
     tools:
-      - name: Research Rabbit
-        role: 主力
-        access: 免费
-        swap_if: 打不开 / 检索不到你的领域
-      - name: Connected Papers
-        role: 平替
-        access: 免费（每月有限次）
-      - name: Semantic Scholar
-        role: 平替
-        access: 免费
-        how: 用 Citations / References 两个标签页手动走两代
+      free:
+        - name: scripts/expand.py
+          role: 主力
+          channel: script
+          how: 走 OpenAlex 的 referenced_works 与 cited_by_api_url，双向各两代
+          strength: 可批量、可重跑、可版本化，优于任何界面工具
+      paid:
+        - name: Research Rabbit
+          role: 主力
+          channel: manual
+          limit: 无 API 也无 MCP，只能人工操作
+        - name: scripts/expand.py
+          role: 平替
+          channel: script
+          note: 付费线也建议用它，界面工具的结果存不下来
