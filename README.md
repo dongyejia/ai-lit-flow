@@ -50,12 +50,33 @@
 
 `notes/` 是本地目录，已被 `.gitignore` 排除，不会推到远程。每跑一个题目在里面建一个文件夹，放缺口陈述、库体检报告、攻击清单、矩阵表。积累到第三个题目时，你会自己发现这套流程哪一步对你不合适——那时候再来改 `flow.yml`，比现在凭想象改准确得多。
 
+## 当 skill 或脚本用
+
+这套东西有三种用法，看你有多少要交给机器。
+
+**一、当文档读。** 打开 `flow.md`，照着做。适合第一次跑，或者只想借用判断标准。
+
+**二、当 skill 用。** 把整个目录放进 AI 助手的技能目录（例如 `~/.workbuddy/skills/ai-lit-flow/`），它会读 `SKILL.md` 和 `flow.yml`，按阶段推进。每阶段先找交接文件：文件在就干活，不在就给你一句精确的人工操作单——去哪个站、输入什么、导出什么、存哪。它不会替你去点网站按钮，因为那几个站没有开放写接口。
+
+**三、当脚本用。** 第 4、5 阶段不需要订阅任何服务：
+
+```bash
+python scripts/build_matrix.py notes/题目/02-library.bib --out notes/题目/04-matrix.csv
+python scripts/expand.py 10.xxxx/xxxxx --depth 2 --out notes/题目/05-family.json
+```
+
+`expand.py` 走 OpenAlex 的 `referenced_works` 和 `cited_by_api_url`，免费、无需 key，双向各两代。加 `--mailto 你的邮箱` 进 polite pool，限速更宽松。
+
+第 1、2、3 阶段绕不开网站：检索本身、整库对话、citation statement 都是各家独有的数据，没有开放接口。这三步的做法是**导出成文件交给脚本**，不是让脚本去模拟人点页面。
+
 ## 目录
 
 ```
 .
+├─ SKILL.md                 当 skill 用时的入口（五个阶段的行为约定与硬约束）
 ├─ flow.md                  五阶段的完整说明（主文档，只有这一篇长文）
 ├─ flow.yml                 阶段与工具的配置，换工具改这里
+├─ handoff.md               五个交接文件的格式规范：谁产生、长什么样、怎么校验
 ├─ AGENTS.md                给 AI 助手的入口说明
 ├─ prompts/                 每个阶段一份可直接复制的指令
 │  ├─ 1-gap.md
@@ -63,6 +84,9 @@
 │  ├─ 3-evidence.md
 │  ├─ 4-matrix.md
 │  └─ 5-expand.md
+├─ scripts/                 能直接跑的脚本，只依赖 Python 3.8+
+│  ├─ build_matrix.py       阶段 4：从 BibTeX 生成矩阵骨架
+│  └─ expand.py             阶段 5：沿引文双向遍历两代
 ├─ templates/
 │  ├─ literature-matrix.csv 文献矩阵表
 │  ├─ topic-card.md         选题卡

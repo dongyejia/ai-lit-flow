@@ -1,6 +1,7 @@
 version: 1
 updated: 2026-12
 note: 工具会变，阶段不变。换工具只改本文件的 tools 列表，不要改 stages 的顺序和 id。
+handoff_spec: handoff.md
 
 stages:
   - id: gap
@@ -8,6 +9,7 @@ stages:
     name: 找漏
     question: 这个题目里，别人没验过的那一小块是什么
     prompt: prompts/1-gap.md
+    handoff: notes/<题目>/01-gap.md
     input: [题目草稿, 3-5 个关键词, 最接近的 2-3 篇文献]
     output: 一句可被证伪的缺口陈述
     done_when: 能说出 A 与 B 之间的哪条具体机制没人验证过
@@ -25,6 +27,7 @@ stages:
     name: 建库
     question: 我手上这批文献够不够、准不准
     prompt: prompts/2-library.md
+    handoff: notes/<题目>/02-library.bib
     input: [阶段 1 找到的全部文献]
     output: 一个可对话的文献库 + 库体检报告
     done_when: 库里每一篇都能回答"它反对谁"
@@ -50,6 +53,7 @@ stages:
     name: 验证据
     question: 我这个论断，有没有人拿证据打过它
     prompt: prompts/3-evidence.md
+    handoff: notes/<题目>/03-citations.csv
     input: [200 字以内的论断, 3-5 篇支撑文献]
     output: 攻击清单 + 存活下来的论断
     done_when: 能引出至少一篇明确攻击该论断的文献
@@ -73,6 +77,7 @@ stages:
     name: 结构化
     question: 别人在这个论点上，用了哪几类证据
     prompt: prompts/4-matrix.md
+    handoff: notes/<题目>/04-matrix.csv
     input: [阶段 2 的库, 阶段 3 的攻击清单]
     output: 填满的文献矩阵表
     done_when: 每一列都有内容，且能指出哪几个格子是空的
@@ -91,6 +96,7 @@ stages:
     name: 扩展
     question: 这个问题前后还有谁做过
     prompt: prompts/5-expand.md
+    handoff: notes/<题目>/05-family.json
     input: [2-5 篇核心文献]
     output: 三代引用族谱
     done_when: 出现了一篇你原本不知道、但读完觉得必须引的文献

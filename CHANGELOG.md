@@ -6,6 +6,22 @@
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-09
+
+### 新增
+
+- `handoff.md`：五个阶段的交接文件规范。每阶段一份文件，写明谁产生、最小格式、校验规则、缺文件时的操作单。目的是让工具退成"数据来源"，流程不依赖任何具体网站
+- `SKILL.md`：当 skill 用时的入口，含三条硬约束（不编文献、不替人下判断、每阶段报跑通状态）
+- `scripts/build_matrix.py`：阶段 4 从 BibTeX 拉 OpenAlex 元数据，生成矩阵骨架，分析列留空
+- `scripts/expand.py`：阶段 5 沿引文双向遍历，走 OpenAlex 的 `referenced_works` 与 `cited_by_api_url`
+- `flow.yml` 每个阶段增加 `handoff` 字段，指向该阶段的交接文件
+
+### 说明
+
+- 第 4、5 阶段不再必须依赖 Elicit 和 Research Rabbit。批量抽字段和双向遍历用开放接口几十行脚本即可，且可重复、可存版本。两家仍留在 `flow.yml` 的 tools 列表里，作为有图形界面时的选择
+- Semantic Scholar 的 Graph API 字段更细，但免 key 限速严（实测容易 429），脚本默认走 OpenAlex
+- 第 1、2、3 阶段仍是半自动：检索、整库对话、citation statement 属各家独家数据，无开放接口，只能人工导出
+
 ## [1.0.0] - 2026-12-09
 
 ### 新增
