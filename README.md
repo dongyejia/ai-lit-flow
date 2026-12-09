@@ -80,7 +80,11 @@ python scripts/build_matrix.py notes/题目/02-library.bib --out notes/题目/04
 python scripts/expand.py 10.xxxx/xxxxx --depth 2 --out notes/题目/05-family.json
 ```
 
-`expand.py` 走 OpenAlex 的 `referenced_works` 和 `cited_by_api_url`，免费、无需 key，双向各两代。加 `--mailto 你的邮箱` 进 polite pool，限速更宽松。
+`expand.py` 走 OpenAlex 的 `referenced_works` 和 `cited_by_api_url`，双向各两代。
+
+建议配一个免费的 OpenAlex API key（$1/天）。不配也能跑，但**没有 key 无法翻页**，大批量遍历会撞 429。key 放环境变量 `OPENALEX_API_KEY`，或写进仓库根的 `.env`（已被 `.gitignore` 排除），脚本会自动读——两个脚本都认 `OPENALEX_API_KEY` 和 `PAPER_SEARCH_MCP_OPENALEX_API_KEY` 两个名字。
+
+申请地址：https://openalex.org/settings/api
 
 第 1、2、3 阶段绕不开网站：检索本身、整库对话、citation statement 都是各家独有的数据，没有开放接口。这三步的做法是**导出成文件交给脚本**，不是让脚本去模拟人点页面。
 

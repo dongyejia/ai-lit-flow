@@ -71,7 +71,9 @@ python scripts/build_matrix.py notes/<题目>/02-library.bib --out notes/<题目
 python scripts/expand.py 10.xxxx/xxxxx --depth 2 --out notes/<题目>/05-family.json
 ```
 
-`expand.py` 走 OpenAlex（`referenced_works` + `cited_by_api_url`），免费无需 key。Semantic Scholar 的 Graph API 字段更细，但免 key 限速很严，撞 429 时退回 OpenAlex。需要提速时加 `--mailto 你的邮箱` 进 polite pool。
+`expand.py` 走 OpenAlex（`referenced_works` + `cited_by_api_url`）。Semantic Scholar 的 Graph API 字段更细，但免 key 限速很严，撞 429 时退回 OpenAlex。
+
+**两个脚本都会自动找 OpenAlex key**：先看环境变量 `OPENALEX_API_KEY`，再看 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`，最后读仓库根 `.env` 或 `~/.config/paper-search-mcp/.env`。找不到 key 会打一行警告但继续跑——免 key 额度小、**无法翻页**，文献量大时必撞 429。遇到 429 时提醒用户去 https://openalex.org/settings/api 申请（免费）。
 
 ## 顺序不能乱
 

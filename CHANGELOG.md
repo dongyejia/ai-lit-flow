@@ -6,6 +6,29 @@
 
 ## [Unreleased]
 
+## [1.3.0] - 2026-12-10
+
+### 新增
+
+- 两个脚本支持 OpenAlex API key：`--api-key` 参数优先，其次环境变量 `OPENALEX_API_KEY`，再次 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`，最后自动读仓库根 `.env` 或 `~/.config/paper-search-mcp/.env`
+- 没有 key 时脚本打一行警告但继续运行，不中断
+- `.env.example`：凭据模板，列出必填与可选项
+
+### 变更（不兼容）
+
+- **删除 `--mailto` 参数**。OpenAlex 已在 2026-11 的文档中取消 polite pool，改用 API key。原参数保留在 `get()` 内部仅为兼容旧调用，命令行不再暴露
+
+### 修复
+
+- `README.md` 与 `SKILL.md` 中「加 `--mailto` 进 polite pool」的描述已过时且对应参数已删除，改为按 key 说明
+- `expand.py` 的 `--per-node` 增加 100 上限保护。OpenAlex 的 `per_page` 最大 100，超过会直接报错
+
+### 说明
+
+- 实测：免费 key 为**日额度 $1**，按请求计费（列表/单篇 $0.0001，检索 $0.001），约合 1 万次列表或 1000 次检索。个人跑一个题目够用
+- 实测：不带 key 时 `per_second_limits.all_requests` 受限，且 **cursor paging 超过第一页必须有 key**。这条把 key 从「提速选项」变成长期使用的硬性要求
+- 新注册账号前 $1 有节奏限制（每 5 分钟最多 $0.10，约 50 分钟后解除）。刚拿到 key 就跑大批量会撞 429，属正常现象
+
 ## [1.2.0] - 2026-12-10
 
 ### 新增

@@ -8,14 +8,15 @@
 用法:
     python scripts/build_matrix.py notes/题目/02-library.bib
     python scripts/build_matrix.py notes/题目/02-library.bib --out notes/题目/04-matrix.csv
-    python scripts/build_matrix.py 02-library.bib --mailto you@example.com
 
-不依赖第三方库。
+不依赖第三方库。建议配一个免费的 OpenAlex API key（环境变量 OPENALEX_API_KEY 或 .env），
+不配也能跑，但没有 key 时额度小、易撞 429。
 """
 
 import argparse
 import csv
 import json
+import os
 import re
 import sys
 import time
@@ -98,9 +99,36 @@ def clean_author(raw):
     return f"{last[0]} et al."
 
 
-def get(url, mailto=None, tries=3):
-    if mailto:
-        sep = "&" if "?" in url else "?"
+def load_key():
+    """取 OpenAlex API key：环境变量 > .env 文件。都没有返回 None。"""
+    for name in ("OPENALEX_API_KEY", "PAPER_SEARCH_MCP_OPENALEX_API_KEY"):
+        v = os.environ.get(name)
+        if v and v.strip():
+            return v.strip()
+    here = os.path.dirname(os.path.abspath(__file__))
+    for p in (os.path.join(here, "..", ".env"),
+              os.path.join(os.path.expanduser("~"), ".config", "paper-search-mcp", ".env")):
+        try:
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    k, v = line.split("=", 1)
+                    if k.strip() in ("OPENALEX_API_KEY", "PAPER_SEARCH_MCP_OPENALEX_API_KEY"):
+                        v = v.strip().strip('"').strip("'")
+                        if v:
+                            return v
+        except OSError:
+            continue
+    return None
+
+
+def get(url, api_key=None, mailto=None, tries=3):
+    sep = "&" if "?" in url else "?"
+    if api_key:
+        url = f"{url}{sep}api_key={urllib.parse.quote(api_key)}"
+    elif mailto:  # 兼容旧用法：OpenAlex 已改用 key，mailto 不再提速
         url = f"{url}{sep}mailto={urllib.parse.quote(mailto)}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for i in range(tries):
@@ -130,12 +158,12 @@ def norm_doi(raw):
     return s if s.startswith("10.") else ""
 
 
-def lookup(entry, mailto):
+def lookup(entry, api_key=None):
     doi = norm_doi(entry.get("doi", ""))
     if doi:
         w = get(f"{API}/works/doi:{urllib.parse.quote(doi)}"
                 "?select=id,doi,title,publication_year,cited_by_count,primary_location,authorships",
-                mailto)
+                api_key)
         if w:
             venue = ((w.get("primary_location") or {}).get("source") or {}).get("display_name") or ""
             auth = [a.get("author", {}).get("display_name", "") for a in (w.get("authorships") or [])]
@@ -165,8 +193,11 @@ def main():
     ap = argparse.ArgumentParser(description="从 BibTeX 生成文献矩阵骨架")
     ap.add_argument("bib", help="02-library.bib 的路径")
     ap.add_argument("--out", default=None, help="输出 CSV 路径，默认标准输出")
-    ap.add_argument("--mailto", default=None, help="OpenAlex polite pool 邮箱")
+    ap.add_argument("--api-key", default=None,
+                    help="OpenAlex API key；不填则读环境变量 OPENALEX_API_KEY，再读 .env")
     args = ap.parse_args()
+
+    key = args.api_key or load_key()
 
     try:
         with open(args.bib, encoding="utf-8") as f:
@@ -182,7 +213,7 @@ def main():
 
     rows = []
     for i, e in enumerate(entries, 1):
-        info = lookup(e, args.mailto)
+        info = lookup(e, key)
         row = {c: "" for c in COLUMNS}
         row.update({
             "id": i,

@@ -197,7 +197,7 @@ paid
 
 | 凭据 | 在哪申请 | 作用 |
 |---|---|---|
-| OpenAlex API key | openalex.org/settings/api | 免 key 日额度提高 10 倍 |
+| OpenAlex API key | openalex.org/settings/api | 免 key 日额度提高 10 倍，**且翻页必需**（cursor paging 超过第一页无 key 不可用） |
 | Unpaywall 邮箱 | unpaywall.org/products/api | 找开放获取全文，不填则该源不启用 |
 | CORE API key | core.ac.uk/services/api | 提高速率限制 |
 | Semantic Scholar key | semanticscholar.org/product/api | 缓解 429 |

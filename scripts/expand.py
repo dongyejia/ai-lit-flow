@@ -7,10 +7,14 @@
     python scripts/expand.py 10.1038/nature14539 --out notes/题目/05-family.json
 
 不带 --out 时输出到标准输出。不依赖第三方库，只要 Python 3.8+ 和能访问 api.openalex.org 的网络。
+
+建议配一个 OpenAlex API key（免费，$1/天）。不配也能跑，但免 key 无法翻页，
+大批量遍历会撞 429。key 放环境变量 OPENALEX_API_KEY，或写进 .env。
 """
 
 import argparse
 import json
+import os
 import sys
 import time
 import urllib.error
@@ -24,10 +28,37 @@ SELECT = "id,doi,title,publication_year,cited_by_count"
 FULL_SELECT = SELECT + ",referenced_works,cited_by_api_url"
 
 
-def get(url, mailto=None, tries=3):
+def load_key():
+    """取 OpenAlex API key：命令行 > 环境变量 > .env 文件。都没有返回 None。"""
+    for name in ("OPENALEX_API_KEY", "PAPER_SEARCH_MCP_OPENALEX_API_KEY"):
+        v = os.environ.get(name)
+        if v and v.strip():
+            return v.strip()
+    here = os.path.dirname(os.path.abspath(__file__))
+    for p in (os.path.join(here, "..", ".env"),
+              os.path.join(os.path.expanduser("~"), ".config", "paper-search-mcp", ".env")):
+        try:
+            with open(p, encoding="utf-8") as f:
+                for line in f:
+                    line = line.strip()
+                    if not line or line.startswith("#") or "=" not in line:
+                        continue
+                    k, v = line.split("=", 1)
+                    if k.strip() in ("OPENALEX_API_KEY", "PAPER_SEARCH_MCP_OPENALEX_API_KEY"):
+                        v = v.strip().strip('"').strip("'")
+                        if v:
+                            return v
+        except OSError:
+            continue
+    return None
+
+
+def get(url, api_key=None, mailto=None, tries=3):
     """GET 一个 OpenAlex 端点，失败重试。返回 dict，彻底失败返回 None。"""
-    if mailto:
-        sep = "&" if "?" in url else "?"
+    sep = "&" if "?" in url else "?"
+    if api_key:
+        url = f"{url}{sep}api_key={urllib.parse.quote(api_key)}"
+    elif mailto:  # 兼容旧用法：OpenAlex 已改用 key，mailto 不再提速
         url = f"{url}{sep}mailto={urllib.parse.quote(mailto)}"
     req = urllib.request.Request(url, headers={"User-Agent": UA})
     for i in range(tries):
@@ -74,7 +105,7 @@ def brief(w):
     }
 
 
-def neighbours(work, direction, per_node):
+def neighbours(work, direction, per_node, api_key=None):
     """direction = 'upstream'（它引用的）或 'downstream'（引用它的）。"""
     wid = (work.get("id") or "").rsplit("/", 1)[-1]
     if not wid:
@@ -87,7 +118,8 @@ def neighbours(work, direction, per_node):
         out = []
         for i in range(0, len(ids), 50):
             chunk = "|".join(x.rsplit("/", 1)[-1] for x in ids[i:i + 50])
-            page = get(f"{API}/works?filter=openalex_id:{chunk}&per-page=50&select={SELECT}")
+            page = get(f"{API}/works?filter=openalex_id:{chunk}&per-page=50&select={SELECT}",
+                       api_key)
             if page:
                 out.extend(brief(w) for w in page.get("results", []))
             time.sleep(0.2)
@@ -96,7 +128,7 @@ def neighbours(work, direction, per_node):
     url = (work.get("cited_by_api_url")
            or f"{API}/works?filter=cites:{wid}")
     sep = "&" if "?" in url else "?"
-    page = get(f"{url}{sep}per-page={per_node}&select={SELECT}")
+    page = get(f"{url}{sep}per-page={min(per_node, 100)}&select={SELECT}", api_key)
     return [brief(w) for w in (page or {}).get("results", [])]
 
 
@@ -104,12 +136,18 @@ def main():
     ap = argparse.ArgumentParser(description="沿引文关系双向遍历，生成引用族谱")
     ap.add_argument("seed", help="DOI、OpenAlex Work ID，或 doi.org 链接")
     ap.add_argument("--depth", type=int, default=2, help="向上/向下各走几代（默认 2）")
-    ap.add_argument("--per-node", type=int, default=25, help="每个节点最多取多少条邻居（默认 25）")
-    ap.add_argument("--mailto", default=None, help="填邮箱可进 OpenAlex 的 polite pool，速率更宽松")
+    ap.add_argument("--per-node", type=int, default=25, help="每个节点最多取多少条邻居（默认 25，上限 100）")
+    ap.add_argument("--api-key", default=None,
+                    help="OpenAlex API key；不填则读环境变量 OPENALEX_API_KEY，再读 .env")
     ap.add_argument("--out", default=None, help="输出路径，默认打到标准输出")
     args = ap.parse_args()
 
-    seed = get(normalize(args.seed), args.mailto)
+    key = args.api_key or load_key()
+    if not key:
+        sys.stderr.write("! 未配置 OpenAlex API key：免 key 额度小且不能翻页，大批量遍历容易 429。"
+                         "申请与配置见 ARCHITECTURE.md\n")
+
+    seed = get(normalize(args.seed), key)
     if not seed:
         sys.stderr.write(f"取不到种子文献：{args.seed}\n")
         return 1
@@ -130,7 +168,7 @@ def main():
         for gen in range(1, args.depth + 1):
             nxt = []
             for node in frontier:
-                for nb in neighbours(node, direction, args.per_node):
+                for nb in neighbours(node, direction, args.per_node, key):
                     if not nb["id"] or nb["id"] in seen:
                         continue
                     seen.add(nb["id"])
@@ -144,7 +182,7 @@ def main():
             # 下一代要拿到完整记录才能继续遍历
             full = []
             for item in nxt:
-                w = get(f"{API}/works/{item['id']}?select={FULL_SELECT}", args.mailto)
+                w = get(f"{API}/works/{item['id']}?select={FULL_SELECT}", key)
                 if w:
                     full.append(w)
                 time.sleep(0.15)
