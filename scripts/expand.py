@@ -15,6 +15,7 @@
 import argparse
 import json
 import os
+import re
 import sys
 import time
 import urllib.error
@@ -24,7 +25,7 @@ from datetime import date
 
 API = "https://api.openalex.org"
 UA = "ai-lit-flow/1.0 (https://github.com/dongyejia/ai-lit-flow)"
-SELECT = "id,doi,title,publication_year,cited_by_count"
+SELECT = "id,doi,title,publication_year,cited_by_count,primary_topic"
 FULL_SELECT = SELECT + ",referenced_works,cited_by_api_url"
 
 
@@ -96,13 +97,51 @@ def normalize(seed):
 
 
 def brief(w):
+    topic = w.get("primary_topic") or {}
     return {
         "id": (w.get("id") or "").rsplit("/", 1)[-1],
         "title": w.get("title") or w.get("display_name") or "",
         "year": w.get("publication_year"),
         "doi": (w.get("doi") or "").replace("https://doi.org/", "") or None,
         "cited_by_count": w.get("cited_by_count"),
+        "field": ((topic.get("field") or {}).get("display_name")) or None,
     }
+
+
+# 判断"这条邻居是不是可能不相关"用的停用词。只做粗筛，不做主题判断。
+STOP = set("""the a an of in on for and or to with by from at as is are was were be been
+being this that these those its their our your his her not no into than then when where
+which who whom whose how what why does do did can could may might will would shall should
+we you they it he she them us i me my our more most less least such other same new using
+use used based between among during about over under both each few many some any all""".split())
+
+
+def content_words(text):
+    words = re.findall(r"[a-z0-9][a-z0-9\-]{2,}", (text or "").lower())
+    return {w for w in words if w not in STOP}
+
+
+def mark_suspect(nodes, seed, direction):
+    """给邻居打 suspect 标记。
+
+    这是粗筛不是判定：被标记的只表示"先看这几条"，不表示它们错。
+    两条理由，都是结构性的，不猜主题：
+      field_mismatch     与种子的 OpenAlex 一级学科不同（最常见的引用数据错误）
+      year_before_seed   施引文献年份早于种子，引用方向倒挂
+
+    早先还试过"题名与种子零共同实词"，实测噪声太大：24 条上游里 22 条被标，
+    连《Sweet anticipation》这种正经引用都中招。所以不用。
+    """
+    seed_field = seed.get("field")
+    seed_year = seed.get("year")
+    for n in nodes:
+        reasons = []
+        if seed_field and n.get("field") and n["field"] != seed_field:
+            reasons.append("field_mismatch")
+        if direction == "downstream" and seed_year and n.get("year") and n["year"] < seed_year:
+            reasons.append("year_before_seed")
+        if reasons:
+            n["suspect"] = reasons
 
 
 def neighbours(work, direction, per_node, api_key=None):
@@ -187,6 +226,13 @@ def main():
                     full.append(w)
                 time.sleep(0.15)
             frontier = full
+
+    for direction in ("upstream", "downstream"):
+        mark_suspect(result[direction], result["seed"], direction)
+        flagged = sum(1 for n in result[direction] if n.get("suspect"))
+        if flagged:
+            sys.stderr.write(f"{direction}: {flagged}/{len(result[direction])} 条被标记 suspect，"
+                             "先看这些（见 handoff.md 的 suspect 说明）\n")
 
     payload = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:

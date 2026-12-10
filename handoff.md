@@ -43,11 +43,17 @@ paid
 ## 判断依据
 （为什么认为没人做过：检索了哪些库、用了哪些关键词、零结果的是哪几组组合。）
 
+## 可靠性自评
+（我认为这个缺口有多大可能成立，以及如果我错，最可能错在哪。
+  必写两项：置信度（高/中/低）+ 最可能的错法。这一段的用处是让下游知道该不该把力气押上去。）
+
 ## 反证条件
 （出现什么证据，这句话就不成立。）
 ```
 
-校验规则：三段齐全；`缺口陈述` 不超过 120 字；`反证条件` 不为空。
+校验规则：四段齐全；`缺口陈述` 不超过 120 字；`可靠性自评` 必须同时出现置信度与"最可能错在"，只写"较可靠"不算；`反证条件` 不为空。
+
+**为什么加第四段**：只写"没人做过"而不写"我有多可能只是没搜到"，是把检索能力不足包装成研究发现。实测教训见 `ARCHITECTURE.md` 的「零结果不是证据」。
 
 缺文件时输出：
 
@@ -76,12 +82,23 @@ cited_paper,doi,year,stance,evidence
 - `cited_paper` — 引用你的那篇文献的题名
 - `doi` — 可空
 - `year` — 可空
-- `stance` — 只能是 `supporting` / `contrasting` / `mentioning` 三者之一
+- `stance` — 只能是 `supporting` / `contrasting` / `competing` / `mentioning` 四者之一
 - `evidence` — 那句引用语境的原文摘录，至少一句
 
 `stance` 是唯一的判断字段。Scite 直接给这个分类；用 WoS 或 Scholar 时得自己读上下文填。填不准就填 `mentioning`，不要猜。
 
-校验规则：`stance` 值在三个枚举内；`contrasting` 至少有 1 条，否则这次验证等于没做（不是"没有反证"，而是"没找到反证"，两者不同）。
+**四个值的分工，别混用：**
+
+| 值 | 含义 | 例 |
+|---|---|---|
+| `supporting` | 该文的证据直接支持你的论断 | "our data confirm that…" |
+| `contrasting` | 该文的证据直接反驳你的论断 | "contrary to X, we found no effect of…" |
+| `competing` | 不反驳事实，但给出**另一种解释**，能替代你的机制 | "作者把该效应归因于 Y，而非 X" |
+| `mentioning` | 只是提到，构不成证据 | 综述里的顺带一句 |
+
+**为什么要分出 `competing`**：只给三个值时，一条"竞争性解释"没有合法位置，人为了满足"`contrasting` 至少 1 条"就会把它硬填成反驳。这是规范逼出来的虚报。实测记录见 `notes/` 下的练习报告。
+
+校验规则：`stance` 值在四个枚举内；`contrasting` 至少有 1 条**或**在文件末尾写一行注释 `# 未找到直接反驳：已检 N 篇施引，其中 competing M 条`——两者有一个即可，"没找到反证"是一种合法结果，但不许沉默。
 
 缺文件时输出：
 
@@ -89,9 +106,11 @@ cited_paper,doi,year,stance,evidence
 
 ## 04-matrix.csv
 
-列定义在 `templates/literature-matrix.csv`。脚本负责两件事：从 `02-library.bib` 的 DOI 拉元数据填前几列；把摘要交给模型抽方法类字段。空着的格子不要编，留空并在 `notes` 列写"原文未报告"。
+列定义在 `templates/literature-matrix.csv`，**第一列之后紧跟 `doi`**。脚本负责两件事：从 `02-library.bib` 的 DOI 拉元数据填前六列（`id`、`doi`、`year`、`author`、`title`、`journal`）；把摘要交给模型抽方法类字段。空着的格子不要编，留空并在 `notes` 列写"原文未报告"。
 
-校验规则：每行有 DOI 或题名；`notes` 列不许出现"推测""可能"这类词。
+**为什么必须带 `doi`**：`03-citations.csv` 和 `05-family.json` 都靠 DOI 对齐，矩阵如果只留题名，回填分析列时只能按题名模糊匹配，一旦题名有副标题或译名就错位。这个列是补上去的，早期版本没有。
+
+校验规则：每行有 `doi` 或题名；`notes` 列不许出现"推测""可能"这类词。
 
 缺文件时输出：
 
@@ -103,12 +122,13 @@ cited_paper,doi,year,stance,evidence
 
 ```json
 {
-  "seed": {"id": "W...", "title": "...", "year": 2019},
+  "seed": {"id": "W...", "title": "...", "year": 2019, "field": "Neuroscience"},
   "upstream": [
-    {"id": "W...", "title": "...", "year": 2011, "generation": 1}
+    {"id": "W...", "title": "...", "year": 2011, "generation": 1, "field": "Neuroscience"}
   ],
   "downstream": [
-    {"id": "W...", "title": "...", "year": 2024, "generation": 1}
+    {"id": "W...", "title": "...", "year": 2024, "generation": 1, "field": "Medicine",
+     "suspect": ["field_mismatch"]}
   ],
   "source": "openalex",
   "fetched_at": "2026-12-09"
@@ -117,7 +137,18 @@ cited_paper,doi,year,stance,evidence
 
 `upstream` 是被引（它引用的，即更早的），`downstream` 是施引（引用它的，即更晚的）。`generation` 从 1 开始，种子自身不计入。
 
-校验规则：`upstream` 和 `downstream` 都非空；至少有一条 `generation: 2`，否则只扩展了一代，没画出族谱。
+**`suspect` 字段**：由脚本自动打，不是判定，是"先看这几条"。两种理由：
+
+| 理由 | 含义 |
+|---|---|
+| `field_mismatch` | 该条与种子的 OpenAlex 一级学科不同。引用数据错误最常表现为这个 |
+| `year_before_seed` | 施引文献年份早于种子，引用方向倒挂，只能是数据错误 |
+
+**为什么需要它**：OpenAlex 的引用关系里有真错误。实测碰到过一篇肠道菌群论文被记为引用了某篇节拍知觉论文，它自己又扩出几十条无关的二代节点，把整棵子树带偏。没有这个标记，`done_when` 里"出现一篇必须引的文献"就淹没在噪声里。
+
+**但被标记不等于错。** 跨学科的正当引用（节拍跟踪的计算机论文、音乐治疗的医学论文）也会中 `field_mismatch`，因为学科标签本身就跨。标记的作用只是排序，不是删除。
+
+校验规则：`upstream` 和 `downstream` 都非空；至少有一条 `generation: 2`，否则只扩展了一代，没画出族谱；`suspect` 条数超过总数的 40% 时，说明种子选得太偏或学科标签不可靠，先换种子。
 
 缺文件时输出：
 

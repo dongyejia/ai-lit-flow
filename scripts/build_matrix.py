@@ -29,14 +29,14 @@ UA = "ai-lit-flow/1.0 (https://github.com/dongyejia/ai-lit-flow)"
 
 # 与 templates/literature-matrix.csv 的列保持一致。改这里也要改模板。
 COLUMNS = [
-    "id", "year", "author", "title", "journal",
+    "id", "doi", "year", "author", "title", "journal",
     "research_question", "population", "sample_size", "design",
     "manipulation", "dose_level", "experience_years",
     "main_result", "effect_size", "supports", "opposes",
     "method_borrowable", "my_note",
 ]
-# 脚本只填前五列，其余留空等人工
-FILLED = COLUMNS[:5]
+# 脚本只填前六列，其余留空等人工
+FILLED = COLUMNS[:6]
 
 
 def parse_bib(text):
@@ -176,6 +176,7 @@ def lookup(entry, api_key=None):
                 "year": w.get("publication_year") or entry.get("year", ""),
                 "author": author or clean_author(entry.get("author", "")),
                 "journal": venue or entry.get("journal", ""),
+                "doi": doi,
                 "cited_by": w.get("cited_by_count"),
                 "source": "openalex",
             }
@@ -184,6 +185,7 @@ def lookup(entry, api_key=None):
         "year": entry.get("year", ""),
         "author": clean_author(entry.get("author", "")),
         "journal": entry.get("journal", "") or entry.get("booktitle", ""),
+        "doi": doi,
         "cited_by": None,
         "source": "bib",
     }
@@ -217,6 +219,7 @@ def main():
         row = {c: "" for c in COLUMNS}
         row.update({
             "id": i,
+            "doi": info["doi"],
             "year": info["year"],
             "author": info["author"],
             "title": info["title"],

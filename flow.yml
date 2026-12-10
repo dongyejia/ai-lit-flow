@@ -51,7 +51,7 @@ stages:
     handoff: notes/<题目>/01-gap.md
     input: [题目草稿, 3-5 个关键词, 最接近的 2-3 篇文献]
     output: 一句可被证伪的缺口陈述
-    done_when: 能说出 A 与 B 之间的哪条具体机制没人验证过
+    done_when: 能说出 A 与 B 之间的哪条具体机制没人验证过，并说明这个"没人做过"是怎么排除掉的——检索了哪个库、该库对本领域覆盖够不够、零结果里哪几组是检索式太严造成的假零
     tools:
       free:
         - name: paper-search-mcp
@@ -111,7 +111,7 @@ stages:
     handoff: notes/<题目>/03-citations.csv
     input: [200 字以内的论断, 3-5 篇支撑文献]
     output: 攻击清单 + 存活下来的论断
-    done_when: 能引出至少一篇明确攻击该论断的文献
+    done_when: 能引出至少一篇明确攻击该论断的文献；若确实没有，须在 03-citations.csv 末尾记录已检施引篇数与 competing 条数——"没找到反证"是合法结果，沉默不是
     tools:
       free:
         - name: OpenAlex 引用列表
@@ -174,6 +174,7 @@ stages:
           channel: script
           how: 走 OpenAlex 的 referenced_works 与 cited_by_api_url，双向各两代
           strength: 可批量、可重跑、可版本化，优于任何界面工具
+          note: 输出带 suspect 标记（field_mismatch / year_before_seed），先看被标记的；被标记不等于错，跨学科正当引用也会中
       paid:
         - name: Research Rabbit
           role: 主力

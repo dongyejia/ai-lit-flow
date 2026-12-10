@@ -6,6 +6,28 @@
 
 ## [Unreleased]
 
+## [1.4.0] - 2026-12-10
+
+一次完整免费线跑题（题目：等时节律中物理重音强度与重拍位置翻转阈值）暴露出的规范缺口，逐条修。
+
+### 新增
+
+- `04-matrix.csv` 增加 `doi` 列，`build_matrix.py` 同步输出（第 2 列）。下游 `03-citations.csv` 与 `05-family.json` 都靠 DOI 对齐，只留题名会让回填分析列时按题名模糊匹配
+- `01-gap.md` 增加第四段 `## 可靠性自评`：必写置信度 + 最可能的错法。校验规则同步改为四段齐全
+- `03-citations.csv` 的 `stance` 增加 `competing`（竞争性解释），与 `contrasting`（直接反驳）分开。原来只有三个值时，"竞争性解释"无处安放，会被硬填成反驳
+- `expand.py` 输出 `suspect` 标记：`field_mismatch`（与种子学科不符）、`year_before_seed`（施引年份倒挂）。`handoff.md` 补字段说明
+
+### 变更
+
+- 阶段 1 的 `done_when` 加了一条：不只说"哪条机制没人验证过"，还要说清这个判断是怎么排除掉的——哪个库、覆盖够不够、哪几组零结果是检索式太严的假零
+- 阶段 3 的 `done_when` 允许"没找到反证"作为合法结果，但要求在文件末尾记录已检篇数与 competing 条数，不许沉默
+- `prompts/1-gap.md` 模板补调节变量 M 的位置，避免把 M 混进 A 或 B 导致检索对象错位
+- `flow.md` 阶段 1、3、5 正文补实测教训：宽松匹配造假阳性、覆盖太薄造假阴性、引用数据污染放大到二代
+
+### 修复
+
+- `templates/literature-matrix.csv` 同步加 `doi` 列（脚本与模板必须一致）
+
 ### 文档
 
 - `ARCHITECTURE.md` 补一个实测坑：`paper-search-mcp` 0.1.4 的 OpenAlex 模块不读 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`（UA 硬编码、无 cursor 翻页），key 只对 `scripts/` 里两个脚本生效，并给出"哪个动作走哪个通道"的分工表
