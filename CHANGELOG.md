@@ -6,6 +6,31 @@
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-10
+
+中文侧从"只有文档说明"变成"有脚本可跑"，同时修掉 v1.4.0 遗留的文档不一致。
+
+### 新增
+
+- `scripts/zh_harvest.py`：中文题录采集。两种模式——期刊模式按 ISSN 白名单拉该刊全量再本地按关键词筛（绕开 OpenAlex 中文分词差的问题），关键词模式跨 OpenAlex / Crossref 检索（噪声大，只作兜底）。产出 `zh.bib` + `zh.todo.csv`（待取全文清单），每条按 A/B/C 打可信度
+- `flow.yml` 阶段 1 的 `tools.free` 加中文补充条目，阶段 2 加"中文条目来源"说明
+- `README.md` / `SKILL.md` / `ARCHITECTURE.md` / `handoff.md` 同步登记这个脚本
+
+### 修复
+
+- **`AGENTS.md` 与 `notes/README.md` 的文件名全是旧的**（`gap.md` / `library.md` / `evidence.md` / `matrix.csv` / `family-tree.md`），与 `handoff.md` 的 `01-gap.md` 等编号命名冲突。AI 助手读 `AGENTS.md` 会产出下游脚本找不到的文件名，这是本轮最该先修的一处
+- `handoff.md` 三处内部矛盾：总表与正文仍写"三段"（v1.4.0 已改四段）、缺文件提示仍说"三段标题不要改"、"两条线共用同一份文件"一节仍写 `stance` "只有三个枚举值"（v1.4.0 已加 `competing`）
+- `handoff.md` 的 `ARCHITECTURE.md`「零结果不是证据」是断链，该节实际在 `flow.md` 阶段 1
+- `README.md` 五阶段表的 `done_when` 落后于 `flow.yml`：阶段 1 缺"零结果可信度"、阶段 3 缺"没找到反证"的出口、阶段 4 写"每一列都填满"与配置里的"能指出哪几个格子是空的"矛盾、阶段 5 写"上游两代下游一代"与实际 `--depth 2` 不符
+- `ARCHITECTURE.md` 说 `build_matrix.py` 出"被引数、参考文献数"列，实际输出的是 `id` / `doi` / 年份 / 作者 / 题名 / 期刊六列
+
+### 实测记录（写进 `ARCHITECTURE.md`）
+
+- 中文刊名在 OpenAlex 不可靠：按"心理学报"查到的是一本无 ISSN、144 条的同名杂刊，正刊是 `Acta Psychologica Sinica`（`0439-755X`，2738 条）→ 脚本对无 ISSN 的源直接跳过
+- 中文期刊题名多为英文译名：《心理学报》2015 年后 1552 条里含中文题名的仅 178 条（11%）→ 关键词必须中英都给
+- 全文链接真能自动：Unpaywall 对 `10.3724/SP.J.1041` 前缀返回 `journal.psych.ac.cn` 的直链 PDF，16 条里 9 条拿到
+- 关键词模式噪声有据：`title_and_abstract.search` 连摘要一起匹配，"节奏"能带出《钢结构现场组装流水化生产安全风险辨识》→ 本地再按题名筛一道
+
 ## [1.4.0] - 2026-12-10
 
 一次完整免费线跑题（题目：等时节律中物理重音强度与重拍位置翻转阈值）暴露出的规范缺口，逐条修。
@@ -31,9 +56,6 @@
 ### 文档
 
 - `ARCHITECTURE.md` 新增「中文文献怎么接」：说明中文没有开放接口这一结构性限制，给出机构订阅 / 国家哲学社会科学文献中心 / 开放期刊官网三条路，以及机器只能做到题录级的实测结论（含 OpenAlex `language:zh`、Crossref 中文 query、ISSN 限定三种测法）
-
-### 文档
-
 - `ARCHITECTURE.md` 补一个实测坑：`paper-search-mcp` 0.1.4 的 OpenAlex 模块不读 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`（UA 硬编码、无 cursor 翻页），key 只对 `scripts/` 里两个脚本生效，并给出"哪个动作走哪个通道"的分工表
 
 ## [1.3.0] - 2026-12-10

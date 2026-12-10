@@ -63,6 +63,13 @@ stages:
           role: 兜底
           channel: manual
           how: 关键词两两组合逐组检索，记录零结果的组合，那些组合就是候选缺口
+        - name: scripts/zh_harvest.py
+          role: 中文补充
+          channel: script
+          how: 按 ISSN 白名单拉中文刊全量再本地筛，或按中文关键词跨库探；同时输出待取全文清单
+          strength: 绕开中文分词差的弱点（本地子串匹配是精确的），能拿到开放刊的 PDF 直链
+          limit: 只到题录级。中文刊名在 OpenAlex 不可靠，必须用 ISSN；题名常是英文译名，关键词要中英都给
+          note: 中文库（CNKI/万方）无开放接口，这一条只覆盖被 OpenAlex 收录的那部分，覆盖缺口要写进 01-gap.md 的可靠性自评
       paid:
         - name: Undermind
           role: 主力
@@ -92,6 +99,11 @@ stages:
           role: 辅
           channel: script
           how: 把 bib 里的摘要分批喂给模型，按库体检六问逐条问
+        - name: scripts/zh_harvest.py 的产物
+          role: 中文条目来源
+          channel: script
+          how: 阶段 1 跑出的 zh.bib 直接并进 02-library.bib；同目录的 zh.todo.csv 就是要人工去机构库取全文的清单
+          limit: 题名多为英文译名，合并后要按中文关键词再核一遍，别把同一篇的中英两条当成两篇
       paid:
         - name: ScienceSpace
           role: 主力

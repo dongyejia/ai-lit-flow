@@ -71,6 +71,16 @@ python scripts/build_matrix.py notes/<题目>/02-library.bib --out notes/<题目
 python scripts/expand.py 10.xxxx/xxxxx --depth 2 --out notes/<题目>/05-family.json
 ```
 
+第三个是中文题录采集，只在题目涉及中文文献时用（`scripts/zh_harvest.py`，说明见 `ARCHITECTURE.md`「中文文献怎么接」）：
+
+```bash
+# 阶段 1 补中文：给 ISSN 最可靠，关键词必须中英都给
+python scripts/zh_harvest.py --issns 0439-755X --years 2015-2026 \
+    --keywords 音乐,music,节奏,rhythm --out notes/<题目>/zh.bib
+```
+
+它同时产出 `zh.todo.csv`——`need_fulltext=是` 的条目就是还得人去机构库取全文的，这一步没有自动方案。中文库（CNKI/万方）无开放接口，**不要试图用脚本去抓**；脚本覆盖不到的，在 `01-gap.md` 的「可靠性自评」里如实写明。
+
 `expand.py` 走 OpenAlex（`referenced_works` + `cited_by_api_url`）。Semantic Scholar 的 Graph API 字段更细，但免 key 限速很严，撞 429 时退回 OpenAlex。
 
 **两个脚本都会自动找 OpenAlex key**：先看环境变量 `OPENALEX_API_KEY`，再看 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`，最后读仓库根 `.env` 或 `~/.config/paper-search-mcp/.env`。找不到 key 会打一行警告但继续跑——免 key 额度小、**无法翻页**，文献量大时必撞 429。遇到 429 时提醒用户去 https://openalex.org/settings/api 申请（免费）。

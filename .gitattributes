@@ -1,0 +1,9 @@
+# 统一用 LF。Windows 上默认的 core.autocrlf=true 会把工作副本转成 CRLF，
+# 提交时再转回来，diff 里就会出现整文件变更的假改动。别人 fork 到 mac/Linux
+# 上也一样。显式钉死，省掉这类噪音。
+* text=auto eol=lf
+
+# 二进制，别做行尾转换
+*.png binary
+*.jpg binary
+*.pdf binary

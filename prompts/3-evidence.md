@@ -46,7 +46,7 @@
 
 ## 产出
 
-存到 `notes/<题目>/evidence.md`：
+攻击清单落到 `notes/<题目>/03-citations.csv`（五列：`cited_paper,doi,year,stance,evidence`），另外把下面三项写在同一目录的 `03-evidence-note.md` 里（过程记录，`handoff.md` 不校验）：
 
 - **攻击清单**：每条包含质疑内容、质疑者、是否成立、如何回应
 - **存活论断**：扛住攻击、可以放心写的部分
