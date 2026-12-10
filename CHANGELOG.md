@@ -30,6 +30,10 @@
 
 ### 文档
 
+- `ARCHITECTURE.md` 新增「中文文献怎么接」：说明中文没有开放接口这一结构性限制，给出机构订阅 / 国家哲学社会科学文献中心 / 开放期刊官网三条路，以及机器只能做到题录级的实测结论（含 OpenAlex `language:zh`、Crossref 中文 query、ISSN 限定三种测法）
+
+### 文档
+
 - `ARCHITECTURE.md` 补一个实测坑：`paper-search-mcp` 0.1.4 的 OpenAlex 模块不读 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`（UA 硬编码、无 cursor 翻页），key 只对 `scripts/` 里两个脚本生效，并给出"哪个动作走哪个通道"的分工表
 
 ## [1.3.0] - 2026-12-10
