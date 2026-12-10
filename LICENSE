@@ -2,6 +2,12 @@ Creative Commons Attribution 4.0 International (CC BY 4.0)
 
 Copyright (c) 2026 dongyejia
 
+**本文件是可读摘要，不是法律文本。** 具有约束力的是官方许可协议全文：
+https://creativecommons.org/licenses/by/4.0/legalcode.zh-hans
+（GitHub 侧会因此显示 "NOASSERTION" 而非 "CC-BY-4.0"，原因是它按官方全文
+做匹配，摘要版认不出来。这不影响授权效力，但如果你要把本仓库再分发，建议
+把 LICENSE 换成官网下载的 legalcode 全文。）
+
 ---
 
 你可以自由地：
