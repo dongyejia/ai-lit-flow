@@ -227,12 +227,25 @@ def main():
                 time.sleep(0.15)
             frontier = full
 
+    # suspect 汇总：校验规则按方向分别看比值，不让"下游几乎没有引用"的孤岛种子
+    # 因为 100% suspect 就被判失败。被标记不等于错，只做排序与提示。
+    result["suspect_summary"] = {}
     for direction in ("upstream", "downstream"):
         mark_suspect(result[direction], result["seed"], direction)
-        flagged = sum(1 for n in result[direction] if n.get("suspect"))
+        nodes = result[direction]
+        flagged = sum(1 for n in nodes if n.get("suspect"))
+        clean = len(nodes) - flagged
+        result["suspect_summary"][direction] = {
+            "total": len(nodes),
+            "suspect": flagged,
+            "clean": clean,
+            "ratio": round(flagged / len(nodes), 3) if nodes else 0.0,
+            "clean_gen2": sum(1 for n in nodes if not n.get("suspect") and n.get("generation") == 2),
+        }
         if flagged:
-            sys.stderr.write(f"{direction}: {flagged}/{len(result[direction])} 条被标记 suspect，"
-                             "先看这些（见 handoff.md 的 suspect 说明）\n")
+            sys.stderr.write(f"{direction}: {flagged}/{len(nodes)} 条被标记 suspect（干净 {clean} 条，"
+                             f"其中二代 {result['suspect_summary'][direction]['clean_gen2']} 条），"
+                             "先看标记的（见 handoff.md 的 suspect 说明）\n")
 
     payload = json.dumps(result, ensure_ascii=False, indent=2)
     if args.out:

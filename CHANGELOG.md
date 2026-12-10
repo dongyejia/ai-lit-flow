@@ -6,6 +6,32 @@
 
 ## [Unreleased]
 
+## [1.7.0] - 2026-12-10
+
+第二次完整免费线跑题暴露的规范冲突与噪声问题，逐条修。**没有改阶段、没有改交接文件种类**，属于判定标准与脚本能力修订。
+
+### 为什么改
+
+一次跨学科题目（音乐×古诗词×心理）的全真模拟里：阶段 4 填完 337 格才发现矩阵 19 列里没有一列能承载阶段 1 的缺口变量；阶段 5 按旧规则换 4 颗种子都满足不了"suspect ≤ 40%"，出现"有下游必高 suspect、低 suspect 必无下游"的死结；中文关键词模式单词表 OR 命中 1198 条里 1082 条 C 级噪声。
+
+### 新增
+
+- `scripts/build_matrix.py --add-column NAME`（可重复）：把 `01-gap.md` 缺口变量对应的列补进矩阵，插在 `my_note` 之前。不补的话缺口在表上无处落，阶段 4 白做
+- `scripts/zh_harvest.py --keyword-groups "表A|表B"`：双词表交集，每表至少命中一词、表间 AND；各组词自动展开进检索。C 级占比 > 60% 时脚本提示改用交集或期刊模式
+- `scripts/zh_harvest.py --with-oa`：OA 链接查询改为**默认关闭**（旧版默认开，实测 1200 条跑 8 分钟以上卡死主流程）；`--no-oa` 保留兼容
+- `scripts/expand.py` 输出 `suspect_summary`：分方向给 `total/suspect/clean/ratio/clean_gen2`，便于按干净子图判定，不靠重扫节点
+
+### 变更（判定标准）
+
+- **`05-family.json` 废弃"总数 suspect 超 40% 换种子"**，改按方向看 `suspect_summary`、只看非 suspect 节点判 `done_when`；`clean ≥ 5` 且 `clean_gen2 ≥ 1` 即可，孤岛种子（下游为 0）合法。理由：跨学科正当引用天然中 `field_mismatch`，旧的硬阈值无解，照做只会逼人删标记
+- **`03-citations.csv` 合法出口收紧**：走"没找到直接反驳"时，footer 之外必须有 `03-evidence-note.md` 逐篇判定表（题名 / DOI / 判定依据）。只有 footer 不算验过
+- **`04-matrix.csv` 加回流判定**：矩阵必须有一列承载缺口变量，否则回阶段 1/4 加列
+- `flow.yml` 阶段 3/4/5 的 `done_when`、阶段 1/2 工具说明同步；`flow.md`、`SKILL.md`、`README.md`、`ARCHITECTURE.md`、`handoff.md`、`prompts/3-5` 同步
+
+### 修复
+
+- `flow.yml` 与 README 里 zotero 建库耗时从"30–60 秒/篇"改为实测"约 18 秒/篇、31 篇约 9 分钟"
+
 ## [1.6.0] - 2026-12-10
 
 把"建库"这一步从纯人工变成半自动。此前免费线的建库只有一句"用 Zotero"，实际要人手一条条录。

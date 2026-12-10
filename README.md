@@ -12,7 +12,7 @@
 | 2 | 建库 | 我手上这批文献够不够、准不准 | 一个可以对话的文献库 | 库里每篇都能回答"它反对谁" |
 | 3 | 验证据 | 我这个论断，有没有人拿证据打过它 | 攻击清单 + 存活下来的论断 | 能引出至少一篇明确攻击该论断的文献；确实没有时，须记录已检篇数与 `competing` 条数——"没找到反证"是合法结果，沉默不是 |
 | 4 | 结构化 | 别人在这个论点上用了哪几类证据 | 文献矩阵表 | 每一列都有内容，且能指出哪几个格子是空的（空格即缺口） |
-| 5 | 扩展 | 这个问题前后还有谁做过 | 引用族谱（双向各两代） | 出现一篇你原本不知道、但读完觉得必须引的文献 |
+| 5 | 扩展 | 这个问题前后还有谁做过 | 引用族谱（双向各两代） | 在非 suspect 节点里出现一篇你原本不知道、但读完觉得必须引的文献 |
 
 顺序不能乱。第 3 步攻击的是第 1 步的缺口陈述，第 4 步填的矩阵来自第 2 步的库。跳步会得到一堆看着像结论的东西。
 
@@ -59,6 +59,8 @@
 
 `literature-matrix.csv` 的列是按实验研究设计的（自变量、因变量、样本、效应量）。如果你的研究对象是文本、档案、田野调查，这几列不适用，换成你的。
 
+改列时先回到 `01-gap.md`：缺口陈述里的自变量 A 必须在矩阵里有一列能记录，否则填完矩阵才发现缺口在表上没有格子。`build_matrix.py --add-column music_alignment` 可以把这样的列补进去（可重复给），新列全空是正常结果。
+
 做中文题目的话，还要改 `scripts/zh_harvest.py` 的 ISSN 白名单——把你这个领域的几本核心刊的 ISSN 填进去，`--issns 0439-755X,1671-3710` 这样。白名单是这套中文方案里唯一需要你手工维护的东西，也是最该维护的：它决定"可信度 A"覆盖哪些刊。
 
 **3. 从 `notes/` 开始积累**（不用改，直接用）
@@ -82,7 +84,7 @@ python scripts/build_matrix.py notes/题目/02-library.bib --out notes/题目/04
 python scripts/expand.py 10.xxxx/xxxxx --depth 2 --out notes/题目/05-family.json
 ```
 
-`expand.py` 走 OpenAlex 的 `referenced_works` 和 `cited_by_api_url`，双向各两代。
+`expand.py` 走 OpenAlex 的 `referenced_works` 和 `cited_by_api_url`，双向各两代。输出里 `suspect_summary` 分方向给出 `total/suspect/clean/ratio/clean_gen2`：判定看**干净子图**，跨学科题目的 suspect 天然高，不要用它当质量分数（旧版"总数超 40% 换种子"的规则已废弃）。
 
 **做中文题目的话**，还有第三个脚本，把中文题录和"待取全文清单"一起出：
 
@@ -92,7 +94,15 @@ python scripts/zh_harvest.py --issns 0439-755X,1671-3710 \
     --out notes/题目/zh.bib
 ```
 
-ISSN 是唯一可靠的刊标识——按中文刊名查会撞到同名杂刊，脚本对无 ISSN 的源直接跳过。**关键词要中英都给**：中文期刊在 OpenAlex 里大多存的是英文译名（实测《心理学报》只有 11% 的题名含中文）。产物 `zh.bib` 并进 `02-library.bib`，`zh.todo.csv` 里 `need_fulltext=是` 的还得人去机构库取。CNKI / 万方没有开放接口，这个脚本只覆盖被 OpenAlex 收录的那部分。
+ISSN 是唯一可靠的刊标识——按中文刊名查会撞到同名杂刊，脚本对无 ISSN 的源直接跳过。**关键词要中英都给**：中文期刊在 OpenAlex 里大多存的是英文译名（实测《心理学报》只有 11% 的题名含中文）。关键词模式务必用双词表交集，单词表 OR 的噪声大到不能用：
+
+```bash
+python scripts/zh_harvest.py --mode keyword \
+  --keyword-groups "古诗词,诗词,古诗|音乐,配乐,吟诵,记忆" \
+  --no-oa --out notes/题目/zh.bib
+```
+
+实测单词表 OR 命中 1198 条里 1082 条是 C 级，还混进"诗乐氏洗手法"这类同名误命中；双词表要求每表至少命中一词、表间 AND，能把只沾一个词的挡掉。OA 链接查询**默认关闭**（1200 条要 8 分钟以上），要全文直链再加 `--with-oa`。产物 `zh.bib` 并进 `02-library.bib`，`zh.todo.csv` 里 `need_fulltext=是` 的还得人去机构库取。CNKI / 万方没有开放接口，这个脚本只覆盖被 OpenAlex 收录的那部分。
 
 **要把 bib 灌进本机 Zotero**，还有第四个脚本：
 
@@ -103,7 +113,7 @@ python scripts/zotero_ingest.py notes/题目/02-library.bib             # 真灌
 
 它做两件事：把条目写进 Zotero，然后**让 Zotero 自己去查有没有合法的开放获取全文，有就下载并挂到条目上**。前提只有一条——Zotero 桌面版开着，不需要账号、不需要 Web API key。库里已存在的条目按 DOI 和题名跳过，不会灌重。
 
-代价写在明处：**只有 OA 版能自动拿到**（PLOS、Frontiers、arXiv 托管版、机构库这类）。付费墙文献解析器也会说"有链接"，但下载会失败，脚本把它记进 `zotero-report.csv` 的 `failed` 行，附一句"多半是付费墙"。那批只能你带机构登录态用浏览器 Connector 点，脚本替不了。速度也别期待：每篇 30–60 秒在等解析和下载，20 篇大概十几分钟。
+代价写在明处：**只有 OA 版能自动拿到**（PLOS、Frontiers、arXiv 托管版、机构库这类）。付费墙文献解析器也会说"有链接"，但下载会失败，脚本把它记进 `zotero-report.csv` 的 `failed` 行，附一句"多半是付费墙"。那批只能你带机构登录态用浏览器 Connector 点，脚本替不了。速度也别期待：实测每篇约 18 秒（付费墙重试更慢），31 篇约 9 分钟——文档早期写的"30–60 秒/篇"是估算，别按它排计划。
 
 建议配一个免费的 OpenAlex API key（$1/天）。不配也能跑，但**没有 key 无法翻页**，大批量遍历会撞 429。key 放环境变量 `OPENALEX_API_KEY`，或写进仓库根的 `.env`（已被 `.gitignore` 排除），脚本会自动读——两个脚本都认 `OPENALEX_API_KEY` 和 `PAPER_SEARCH_MCP_OPENALEX_API_KEY` 两个名字。
 

@@ -92,7 +92,11 @@ python scripts/zotero_ingest.py notes/<题目>/02-library.bib             # 真�
 
 **说清楚边界**：只有 OA 版能自动挂。付费墙文献 `hasAttachmentResolvers` 也返回 true，但下载会 500，脚本记 `failed` 并注明"多半是付费墙"。那批只能人带机构登录态用浏览器 Connector 点——**不要因为脚本能跑就让用户以为全文都有了**。另外已入库的旧条目补挂不了（connector key 只活在会话里），要补只能重灌或界面里点「查找可用的 PDF」。
 
-`expand.py` 走 OpenAlex（`referenced_works` + `cited_by_api_url`）。Semantic Scholar 的 Graph API 字段更细，但免 key 限速很严，撞 429 时退回 OpenAlex。
+`expand.py` 走 OpenAlex（`referenced_works` + `cited_by_api_url`）。Semantic Scholar 的 Graph API 字段更细，但免 key 限速很严，撞 429 时退回 OpenAlex。输出带 `suspect_summary`（分方向 total/suspect/clean/ratio/clean_gen2）：判 `done_when` 只看非 suspect 节点，跨学科题目 suspect 高是常态；旧版"总数超 40% 换种子"已废弃，别照做。
+
+阶段 4 如果用户给的库里没有能承载缺口变量的列，用 `build_matrix.py --add-column <列名>` 补，可重复给。中文关键词模式用 `--keyword-groups "主题词表|方法词表"` 双词表交集，别用单个 OR 词表（实测 C 级噪声 90%）。OA 查询默认关闭，要全文直链再 `--with-oa`。
+
+阶段 3 走"没找到直接反驳"出口时，除了 CSV 末尾的 footer，必须确认同目录有 `03-evidence-note.md` 且含逐篇判定表（题名/DOI/判定依据）；只有 footer 不算验过。
 
 **两个脚本都会自动找 OpenAlex key**：先看环境变量 `OPENALEX_API_KEY`，再看 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`，最后读仓库根 `.env` 或 `~/.config/paper-search-mcp/.env`。找不到 key 会打一行警告但继续跑——免 key 额度小、**无法翻页**，文献量大时必撞 429。遇到 429 时提醒用户去 https://openalex.org/settings/api 申请（免费）。
 

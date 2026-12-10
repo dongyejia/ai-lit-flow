@@ -26,8 +26,16 @@
     python scripts/zh_harvest.py --keywords 音乐训练,节拍 --mode keyword \\
         --years 2015-2026 --out notes/题目/zh.bib
 
+    # 双词表交集（强烈推荐给关键词模式）：先命主题词，再命中方法词
+    python scripts/zh_harvest.py --mode keyword \\
+        --keyword-groups "古诗词,诗词,古诗|音乐,配乐,吟诵,记忆" \\
+        --years 2015-2026 --no-oa --out notes/题目/zh.bib
+
     # 只认刊名也行，脚本自己去查 ISSN
     python scripts/zh_harvest.py --journals 心理学报,心理科学进展 --keywords 音乐
+
+    # OA 链接默认不查（实测 1200 条要跑 8 分钟以上）；需要时显式打开
+    python scripts/zh_harvest.py --with-oa --out notes/题目/zh.bib
 
 输出三个文件（后缀由 --out 决定）：
     zh.bib        BibTeX，可直接并进 02-library.bib
@@ -181,18 +189,28 @@ def brief(w, source="openalex"):
     }
 
 
-def match(title, keywords):
+def match(title, keywords, require_groups=None):
     """本地匹配：中英文都支持，英文不分大小写。
 
     中文用子串就够了（不需要分词）；英文必须不分大小写，否则 "Music" 匹配不上 "music"。
+
+    require_groups 是「双词表交集」：每个词表至少要命中一个词，且各词表之间取 AND。
+    用法：--keyword-groups "古诗词,诗词,古诗|音乐,配乐,吟诵,记忆"
+    实测关键词模式用单个 OR 词表时，1198 条里 1082 条是 C 级噪声；加交集后
+    "诗乐氏洗手法" 这类只命中"诗乐"、不同时命中主题词的条目会被挡掉。
     """
+    t = (title or "").lower()
+    if require_groups:
+        for group in require_groups:
+            if not any(k.lower() in t for k in group):
+                return False
+        return True
     if not keywords:
         return True
-    t = (title or "").lower()
     return any(k.lower() in t for k in keywords)
 
 
-def fetch_source_works(src, year_from, year_to, cap, key, keywords):
+def fetch_source_works(src, year_from, year_to, cap, key, keywords, require_groups=None):
     """拉一个刊在年份范围内的全部条目，本地按关键词子串过滤。
 
     这是本脚本最可靠的一条路：OpenAlex 对中文分词差，但"某刊某年的全部条目"
@@ -239,9 +257,9 @@ def fetch_source_works(src, year_from, year_to, cap, key, keywords):
     if got:
         print(f"     题名含中文 {zh}/{len(got)}（{zh * 100 // len(got)}%），其余为英文译名")
 
-    if keywords:
+    if keywords or require_groups:
         before = len(got)
-        got = [g for g in got if match(g["title"], keywords)]
+        got = [g for g in got if match(g["title"], keywords, require_groups)]
         print(f"     关键词筛后 {len(got)} 条（原 {before} 条）")
         if before and len(got) < before * 0.05 and zh < before * 0.2:
             print("     [警告] 该刊题名以英文译名为主，中文关键词会大量漏检——"
@@ -249,7 +267,7 @@ def fetch_source_works(src, year_from, year_to, cap, key, keywords):
     return got
 
 
-def fetch_keywords(kw, year_from, year_to, limit, key, use_crossref=True):
+def fetch_keywords(kw, year_from, year_to, limit, key, require_groups=None, use_crossref=True):
     """关键词模式：跨库检索。噪声大，结果必须逐条看。
 
     注意 `title_and_abstract.search` 会连摘要一起匹配，所以"摘要里顺带提了一句"
@@ -269,7 +287,7 @@ def fetch_keywords(kw, year_from, year_to, limit, key, use_crossref=True):
     d = get_json(with_key(f"{OA}/works?{q}", key))
     for w in (d or {}).get("results") or []:
         b = brief(w, "openalex-kw")
-        if match(b["title"], [kw]):
+        if match(b["title"], [kw], require_groups):
             out.append(b)
 
     if use_crossref:
@@ -280,7 +298,7 @@ def fetch_keywords(kw, year_from, year_to, limit, key, use_crossref=True):
             title = (it.get("title") or [""])[0].strip()
             if not title or not re.search(r"[\u4e00-\u9fff]", title):
                 continue  # Crossref 的中文 query 会返回一堆英文条目
-            if not match(title, [kw]):
+            if not match(title, [kw], require_groups):
                 continue
             yr = ((it.get("issued") or {}).get("date-parts") or [[None]])[0][0]
             out.append({
@@ -363,7 +381,11 @@ def to_bib(items):
 def main():
     ap = argparse.ArgumentParser(description="中文题录采集：BibTeX + 待取全文清单")
     ap.add_argument("--keywords", "-k", default="",
-                    help="关键词，逗号分隔。中英文都要给——中文期刊在 OpenAlex 里常是英文题名")
+                    help="关键词，逗号分隔（OR）。中英文都要给——中文期刊在 OpenAlex 里常是英文题名")
+    ap.add_argument("--keyword-groups", default="",
+                    help="双词表交集：逗号分词、竖线分表，每表至少命中一词（表间 AND）。"
+                         "如 '古诗词,诗词,古诗|音乐,配乐,吟诵,记忆'。给定时优先于 --keywords 的 OR 匹配，"
+                         "并自动展开各组词去检索，显著压低关键词模式噪声")
     ap.add_argument("--issns", default="", help="ISSN 白名单，逗号分隔（最可靠）")
     ap.add_argument("--journals", default="", help="刊名，逗号分隔，脚本自己查 ISSN")
     ap.add_argument("--mode", choices=["source", "keyword", "both"], default="source",
@@ -372,14 +394,25 @@ def main():
     ap.add_argument("--limit", type=int, default=0,
                     help="每个刊最多拉多少条，0=不限（默认，建议不限以免漏检）")
     ap.add_argument("--out", default="zh-harvest.bib", help="输出 bib 路径")
-    ap.add_argument("--no-oa", action="store_true", help="跳过 Unpaywall 查全文链接")
+    ap.add_argument("--with-oa", action="store_true",
+                    help="查 Unpaywall 全文链接。实测 1200 条要 8 分钟以上，默认关闭；"
+                         "需要全文直链时再显式打开")
+    ap.add_argument("--no-oa", action="store_true", help="跳过 OA 查询（默认行为，保留兼容旧脚本）")
     args = ap.parse_args()
 
     keywords = [k.strip() for k in args.keywords.split(",") if k.strip()]
     issns = [k.strip() for k in args.issns.split(",") if k.strip()]
     journals = [k.strip() for k in args.journals.split(",") if k.strip()]
+    # 双词表交集：每表至少命中一个词。把各组词展开进检索词，确保任一组都能把条目捞回来。
+    require_groups = []
+    for grp in args.keyword_groups.split("|"):
+        words = [w.strip() for w in grp.split(",") if w.strip()]
+        if words:
+            require_groups.append(words)
+    if require_groups:
+        keywords = list(dict.fromkeys(keywords + [w for grp in require_groups for w in grp]))
     if not keywords and not issns and not journals:
-        ap.error("至少要给 --keywords / --issns / --journals 之一")
+        ap.error("至少要给 --keywords / --keyword-groups / --issns / --journals 之一")
 
     year_from = year_to = None
     if args.years:
@@ -394,7 +427,10 @@ def main():
         print("[警告] 没找到 OpenAlex key，额度小且无法翻页。申请：https://openalex.org/settings/api")
 
     print(f"关键词 {keywords or '（无，按刊全量）'} | ISSN {issns or '-'} | 刊名 {journals or '-'}")
-    print(f"年份 {year_from or '不限'}-{year_to or '不限'} | 模式 {args.mode}\n")
+    print(f"年份 {year_from or '不限'}-{year_to or '不限'} | 模式 {args.mode}")
+    if require_groups:
+        print(f"双词表交集（每表至少命中一词）：{' AND '.join('(' + ','.join(g) + ')' for g in require_groups)}")
+    print()
 
     items = []
     if args.mode in ("source", "both") and (issns or journals):
@@ -403,14 +439,14 @@ def main():
         for s in srcs:
             wl.update(x for x in (s.get("issn") or "").split(",") if x)
             print(f"[刊] {s['name']} ({s['issn'] or '无 ISSN'}) 全库 {s['works_count']} 条")
-            got = fetch_source_works(s, year_from, year_to, args.limit, key, keywords)
+            got = fetch_source_works(s, year_from, year_to, args.limit, key, keywords, require_groups)
             print(f"     → 收 {len(got)} 条\n")
             items.extend(got)
         if not srcs:
             if keywords:
                 print("[提示] 没有解析到任何可用的刊，退回关键词模式（噪声大，结果要逐条看）\n")
                 for kw in keywords:
-                    got = fetch_keywords(kw, year_from, year_to, args.limit, key)
+                    got = fetch_keywords(kw, year_from, year_to, args.limit, key, require_groups)
                     print(f"[词] {kw} 命中 {len(got)} 条")
                     items.extend(got)
             else:
@@ -420,7 +456,7 @@ def main():
 
     if args.mode in ("keyword", "both") or (args.mode == "source" and not (issns or journals)):
         for kw in keywords or [""]:
-            got = fetch_keywords(kw, year_from, year_to, args.limit, key)
+            got = fetch_keywords(kw, year_from, year_to, args.limit, key, require_groups)
             print(f"[词] {kw or '（空）'} 命中 {len(got)} 条")
             items.extend(got)
 
@@ -435,11 +471,15 @@ def main():
         seen.add(k)
         uniq.append(it)
 
-    # 可信度 + 全文链接
+    # 可信度 + 全文链接（OA 查询默认关闭：实测 1200 条要 8 分钟以上，别卡住主流程）
+    do_oa = args.with_oa and not args.no_oa
+    if do_oa and not email:
+        print("[警告] --with-oa 已给，但没找到 Unpaywall 邮箱，OA 链接将全空")
     for it in uniq:
         it["grade"] = grade(it, wl)
-        it["oa_url"] = "" if args.no_oa else unpaywall(it["doi"], email)
-        time.sleep(0.05)
+        it["oa_url"] = unpaywall(it["doi"], email) if do_oa else ""
+        if do_oa:
+            time.sleep(0.05)
 
     uniq.sort(key=lambda x: (x["grade"], -(x["year"] or 0)))
 
@@ -465,11 +505,15 @@ def main():
     nd = sum(1 for x in uniq if x["doi"])
     no = sum(1 for x in uniq if x["oa_url"])
     print(f"\n去重后 {n} 条：A {ga} / B {gb} / C {gc}")
-    print(f"有 DOI {nd} 条（{nd * 100 // max(n, 1)}%）| 拿到 OA 全文链接 {no} 条")
+    print(f"有 DOI {nd} 条（{nd * 100 // max(n, 1)}%）| 拿到 OA 全文链接 {no} 条"
+          f"{'（未查，加 --with-oa 开启）' if not do_oa else ''}")
     print(f"→ {out_bib}")
     print(f"→ {out_todo}（need_fulltext=是 的要人工去机构库取）")
     if gc:
         print(f"\n[注意] {gc} 条是 C 级：无 DOI 或期刊无 ISSN，只能当线索，题名要人工核。")
+    if n and gc * 100 // n > 60:
+        print("[注意] C 级超过 60%，这批题录不能直接当库用。关键词模式建议改用 "
+              "--keyword-groups 双词表交集，或改期刊模式按 ISSN 白名单拉全量再本地筛。")
 
 
 if __name__ == "__main__":

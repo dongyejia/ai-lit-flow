@@ -9,6 +9,12 @@
     python scripts/build_matrix.py notes/题目/02-library.bib
     python scripts/build_matrix.py notes/题目/02-library.bib --out notes/题目/04-matrix.csv
 
+阶段 1 回流：如果 01-gap.md 的缺口涉及模板里没有的变量（例如"音乐与诗词结构对齐度"），
+用 --add-column 把那一列加进去，否则缺口在表上没有格子可落，阶段 4 会白做：
+    python scripts/build_matrix.py notes/题目/02-library.bib \\
+        --add-column music_alignment --out notes/题目/04-matrix.csv
+可重复给多个 --add-column，追加在 my_note 之前。
+
 不依赖第三方库。建议配一个免费的 OpenAlex API key（环境变量 OPENALEX_API_KEY 或 .env），
 不配也能跑，但没有 key 时额度小、易撞 429。
 """
@@ -37,6 +43,9 @@ COLUMNS = [
 ]
 # 脚本只填前六列，其余留空等人工
 FILLED = COLUMNS[:6]
+
+# --add-column 追加的自定义列插在 my_note 之前（my_note 始终留最后一列）
+CUSTOM_BEFORE = "my_note"
 
 
 def parse_bib(text):
@@ -197,9 +206,24 @@ def main():
     ap.add_argument("--out", default=None, help="输出 CSV 路径，默认标准输出")
     ap.add_argument("--api-key", default=None,
                     help="OpenAlex API key；不填则读环境变量 OPENALEX_API_KEY，再读 .env")
+    ap.add_argument("--add-column", action="append", default=[], metavar="NAME",
+                    help="追加一列阶段 1 缺口变量（如 music_alignment）；可重复给。"
+                         "列追加在 my_note 之前，脚本只建空列，内容由人工/模型回填")
     args = ap.parse_args()
 
     key = args.api_key or load_key()
+
+    columns = list(COLUMNS)
+    extras = [c.strip() for c in args.add_column if c.strip()]
+    if extras:
+        pos = columns.index(CUSTOM_BEFORE) if CUSTOM_BEFORE in columns else len(columns)
+        for c in extras:
+            if c in columns:
+                sys.stderr.write(f"! 列 {c} 已存在，跳过\n")
+                continue
+            columns.insert(pos, c)
+            pos += 1
+        sys.stderr.write(f"追加自定义列：{', '.join(extras)}（对应 01-gap.md 的缺口变量）\n")
 
     try:
         with open(args.bib, encoding="utf-8") as f:
@@ -216,7 +240,7 @@ def main():
     rows = []
     for i, e in enumerate(entries, 1):
         info = lookup(e, key)
-        row = {c: "" for c in COLUMNS}
+        row = {c: "" for c in columns}
         row.update({
             "id": i,
             "doi": info["doi"],
@@ -234,13 +258,13 @@ def main():
     out = args.out
     if out:
         with open(out, "w", encoding="utf-8-sig", newline="") as f:
-            w = csv.DictWriter(f, fieldnames=COLUMNS)
+            w = csv.DictWriter(f, fieldnames=columns)
             w.writeheader()
             w.writerows(rows)
-        filled = sum(1 for r in rows for c in COLUMNS if r[c] != "")
-        sys.stderr.write(f"已写入 {out}：{len(rows)} 行，{filled} 个非空格 / {len(rows) * len(COLUMNS)} 格\n")
+        filled = sum(1 for r in rows for c in columns if r[c] != "")
+        sys.stderr.write(f"已写入 {out}：{len(rows)} 行，{filled} 个非空格 / {len(rows) * len(columns)} 格\n")
     else:
-        w = csv.DictWriter(sys.stdout, fieldnames=COLUMNS)
+        w = csv.DictWriter(sys.stdout, fieldnames=columns)
         w.writeheader()
         w.writerows(rows)
     return 0
