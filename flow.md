@@ -84,6 +84,8 @@
 
 汇库工具见 `flow.yml`。导出后建议用文献管理工具存（Zotero 或同类），也可以直接放一个文件夹，工具不限。
 
+免费线有个省事的路：把题录写成 `02-library.bib` 之后跑 `python scripts/zotero_ingest.py notes/<题目>/02-library.bib`，条目会批量进 Zotero，能拿到开放获取全文的会顺手挂上（不需要账号，Zotero 开着就行）。跑完看 `zotero-report.csv`，`no_oa` 和 `failed` 的行就是还得你自己去机构库取的——别把「有链接」当成「有全文」。
+
 用 `prompts/2-library.md`，里面有六个必问的问题。
 
 ### 产出

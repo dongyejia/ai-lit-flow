@@ -67,13 +67,17 @@ paid
 
 从哪来都行：Zotero 右键导出、ScienceSpace 导出、NotebookLM 导出的清单、甚至从数据库批量下载。格式对就行。
 
+反过来也成立：**先有 bib，再灌库**。免费线用 `python scripts/zotero_ingest.py notes/<题目>/02-library.bib` 把条目写进本机 Zotero，并让 Zotero 自己去挂合法 OA 全文。同目录会出一份 `zotero-report.csv`，`no_oa` 和 `failed` 的行就是还得人去机构库取全文的清单。
+
 **中文文献并进来时注意两件事**（来源是 `scripts/zh_harvest.py` 产出的 `zh.bib`）：中文期刊在 OpenAlex 里大多存的是英文译名，同一篇可能被中英两条分别收进来，合并后按 DOI 去重、按年份+作者人工核一遍；另有一份 `zh.todo.csv` 记着哪些还得去机构库取全文，不要因为 bib 里有条目就以为全文也有了。
 
 校验规则：能被 BibTeX 解析；条目数 ≥ 15（低于这个数的"库"提不出统计意义上的冲突）；年份跨度 ≥ 5 年。
 
 缺文件时输出：
 
-> 把阶段 1 找到的文献汇进 Zotero 或任意文献管理工具，导出成 BibTeX，存为 `notes/<题目>/02-library.bib`。少于 15 篇先别急着做体检，回去补阶段 1。
+> 把阶段 1 找到的文献汇成 BibTeX，存为 `notes/<题目>/02-library.bib`。少于 15 篇先别急着做体检，回去补阶段 1。
+>
+> 手边只有 DOI 或题录、不想一条条录的话：先把它们写进一个最小 bib（`title` + `doi` 两列就够），再跑 `python scripts/zotero_ingest.py notes/<题目>/02-library.bib`——它会建条目并自动挂开放获取全文，跑完看 `zotero-report.csv` 就知道哪些还得自己取。
 
 ## 03-citations.csv
 

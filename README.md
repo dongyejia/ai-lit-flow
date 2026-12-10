@@ -22,7 +22,7 @@
 
 | 线 | 用什么 | 代价 |
 |---|---|---|
-| 免费线 | paper-search-mcp、Zotero、本仓库两个脚本 | 零成本；第 3 阶段要人读摘要判立场，第 4 阶段方法细节列留空 |
+| 免费线 | paper-search-mcp、Zotero、本仓库四个脚本 | 零成本；第 3 阶段要人读摘要判立场，第 4 阶段方法细节列留空 |
 | 付费线 | 课堂指定的五个工具（Undermind、Scite、Elicit 等） | 要订阅；第 3、4 阶段可由官方 MCP 自动跑 |
 
 两条线共用同一份交接文件，所以**可以中途换、可以混着跑**，已完成的阶段不重做。最省钱的组合是免费线跑 1、4、5，只在第 3 阶段用一次付费工具。
@@ -94,6 +94,17 @@ python scripts/zh_harvest.py --issns 0439-755X,1671-3710 \
 
 ISSN 是唯一可靠的刊标识——按中文刊名查会撞到同名杂刊，脚本对无 ISSN 的源直接跳过。**关键词要中英都给**：中文期刊在 OpenAlex 里大多存的是英文译名（实测《心理学报》只有 11% 的题名含中文）。产物 `zh.bib` 并进 `02-library.bib`，`zh.todo.csv` 里 `need_fulltext=是` 的还得人去机构库取。CNKI / 万方没有开放接口，这个脚本只覆盖被 OpenAlex 收录的那部分。
 
+**要把 bib 灌进本机 Zotero**，还有第四个脚本：
+
+```bash
+python scripts/zotero_ingest.py notes/题目/02-library.bib --dry-run   # 先看计划
+python scripts/zotero_ingest.py notes/题目/02-library.bib             # 真灌
+```
+
+它做两件事：把条目写进 Zotero，然后**让 Zotero 自己去查有没有合法的开放获取全文，有就下载并挂到条目上**。前提只有一条——Zotero 桌面版开着，不需要账号、不需要 Web API key。库里已存在的条目按 DOI 和题名跳过，不会灌重。
+
+代价写在明处：**只有 OA 版能自动拿到**（PLOS、Frontiers、arXiv 托管版、机构库这类）。付费墙文献解析器也会说"有链接"，但下载会失败，脚本把它记进 `zotero-report.csv` 的 `failed` 行，附一句"多半是付费墙"。那批只能你带机构登录态用浏览器 Connector 点，脚本替不了。速度也别期待：每篇 30–60 秒在等解析和下载，20 篇大概十几分钟。
+
 建议配一个免费的 OpenAlex API key（$1/天）。不配也能跑，但**没有 key 无法翻页**，大批量遍历会撞 429。key 放环境变量 `OPENALEX_API_KEY`，或写进仓库根的 `.env`（已被 `.gitignore` 排除），脚本会自动读——两个脚本都认 `OPENALEX_API_KEY` 和 `PAPER_SEARCH_MCP_OPENALEX_API_KEY` 两个名字。
 
 申请地址：https://openalex.org/settings/api
@@ -119,7 +130,8 @@ ISSN 是唯一可靠的刊标识——按中文刊名查会撞到同名杂刊，
 ├─ scripts/                 能直接跑的脚本，只依赖 Python 3.8+
 │  ├─ build_matrix.py       阶段 4：从 BibTeX 生成矩阵骨架
 │  ├─ expand.py             阶段 5：沿引文双向遍历两代
-│  └─ zh_harvest.py         中文题录采集：BibTeX + 待取全文清单
+│  ├─ zh_harvest.py         中文题录采集：BibTeX + 待取全文清单
+│  └─ zotero_ingest.py      把 BibTeX 灌进本机 Zotero，并自动挂 OA 全文
 ├─ templates/
 │  ├─ literature-matrix.csv 文献矩阵表
 │  ├─ topic-card.md         选题卡

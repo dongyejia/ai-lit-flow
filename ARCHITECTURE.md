@@ -79,7 +79,7 @@
 不用任何付费订阅，只用开放接口和本地脚本。
 
 - 检索：`paper-search-mcp` 聚合二十余个开放源（arXiv、PubMed、OpenAlex、Crossref、Semantic Scholar、CORE、Zenodo、HAL、SSRN、OpenReview、DOAJ 等）
-- 建库：Zotero 本地库 + `zotero-mcp`
+- 建库：Zotero 本地库 + `zotero-mcp`；`scripts/zotero_ingest.py` 可把 BibTeX 批量灌进去并自动挂 OA 全文
 - 验证据：OpenAlex 引用列表 + 模型读摘要判断立场（**准确率有限，必须人工抽检**）
 - 结构化：`scripts/build_matrix.py` 拉元数据出骨架
 - 扩展：`scripts/expand.py` 双向遍历两代
@@ -168,7 +168,7 @@ paid
 
 - 免费线跑 1、4、5（零成本，脚本能承担）
 - 付费线只跑第 3 阶段（唯一需要付费买独家数据的地方）
-- 第 2 阶段两条线都不花钱，用 Zotero
+- 第 2 阶段两条线都不花钱，用 Zotero；免费线还能用 `zotero_ingest.py` 顺手把 OA 全文拉下来
 
 这个组合下整套流程只有一个付费点，且只在"验证关键论断"时才需要。
 
@@ -269,6 +269,40 @@ python scripts/zh_harvest.py --keywords 节拍,节奏 --mode keyword \
 3. **全文链接这一半真能自动。** Unpaywall 对 `10.3724/SP.J.1041` 前缀的《心理学报》文章能返回 `journal.psych.ac.cn` 的直链 PDF——实测 16 条里 9 条拿到。这是中文侧唯一能全自动的一环。
 
 关键词模式的噪声要有预期：`title_and_abstract.search` 连摘要一起匹配，所以"摘要里顺带提了一句"的文章也会命中（实测"节奏"能带出《钢结构现场组装流水化生产安全风险辨识》）。脚本已在本地按**题名**再筛一道，但剩下的仍需逐条看——这正是它只作兜底、不作主力的原因。
+
+---
+
+## Zotero 能自动到哪一步
+
+`scripts/zotero_ingest.py` 用的是 Zotero 桌面版自带的 HTTP 服务（默认 `http://127.0.0.1:23119`），也就是浏览器插件的那个服务端。三个端点就够：
+
+| 端点 | 作用 |
+|---|---|
+| `POST /connector/saveItems` | 建条目，同时创建一个会话 |
+| `POST /connector/hasAttachmentResolvers` | 问这篇有没有可用的 OA 全文 |
+| `POST /connector/saveAttachmentFromResolver` | 让 Zotero 自己下载并挂到条目上 |
+
+**不需要账号、不需要 Web API key、不需要登录**，只要 Zotero 开着。这一点值得强调，因为常见说法是"本地 API 只读，写入必须走 Web API"——只读的是 `/api/`，`/connector/` 这套是插件的写通道。
+
+三个踩过的坑，写下来省得重踩：
+
+1. **会话只能由 `saveItems`、`saveStandaloneAttachment`、`import` 创建。** 凭空编一个 `sessionID` 去调别的端点，一律 `SESSION_NOT_FOUND`。
+2. **`saveSingleFile` 的 `multipart/form-data` 分支根本不读 `sessionID`**（只从 JSON 体读）。往 query、form 字段、请求头里塞都没用，报错永远是 `SESSION_ID_NOT_PROVIDED`。所以别试图自己传 PDF 字节，绕道走。
+3. **`hasAttachmentResolvers` 返回 `true` 不等于能下。** 付费墙文献照样返回 `true`（解析器确实给了链接），但 `saveAttachmentFromResolver` 会 500。实测 `10.1038/nature16961` 就是如此。所以 `true` 只意味着"值得一试"。
+
+实测结果（与任何具体选题无关的通用文献）：
+
+| 文献 | 结果 |
+|---|---|
+| `10.1371/journal.pmed.0020124`（PLOS） | 201，PDF 落进 `storage/`，250K |
+| `10.5334/joc.86`（Ubiquity Press） | 201，4.5M |
+| `10.1126/sciadv.abq3211`（Science Advances） | 201，"已提交版本"4.5M |
+| `10.1038/nature16961`（Nature） | `true` 但 500，付费墙 |
+
+两条边界，说清以免误判：
+
+- **已入库的旧条目补挂不了。** connector key 只活在会话里，会话一销毁就没了。要补只能重灌一遍，或者人在界面里逐条点「查找可用的 PDF」。
+- **付费墙全文脚本拿不到，因为解析器不带机构登录态。** 那批只能人用浏览器 Connector 点——它的价值恰恰在于带着你浏览器的订阅权限。这不是"以后能自动化"的问题，是权限边界。
 
 ---
 

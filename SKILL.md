@@ -23,7 +23,7 @@ description: 五阶段 AI 文献工作流。当用户要做文献综述、找研
 
 | 线 | 用什么 | 代价 |
 |---|---|---|
-| `free` 免费线 | paper-search-mcp、Zotero、本仓库两个脚本 | 不花钱；第 3 阶段立场表要人读摘要填，第 4 阶段方法细节列留空 |
+| `free` 免费线 | paper-search-mcp、Zotero、本仓库四个脚本 | 不花钱；第 3 阶段立场表要人读摘要填，第 4 阶段方法细节列留空 |
 | `paid` 付费线 | Undermind、ScienceSpace、Scite、Elicit、Research Rabbit | 要订阅；第 3、4 阶段可由官方 MCP 直接跑 |
 
 判断顺序，不要跳：
@@ -61,7 +61,7 @@ description: 五阶段 AI 文献工作流。当用户要做文献综述、找研
 
 ## 脚本
 
-两个脚本两线通用，不依赖第三方库，Python 3.8+：
+四个脚本两线通用，不依赖第三方库，Python 3.8+：
 
 ```bash
 # 阶段 4：从 BibTeX 生成矩阵骨架
@@ -80,6 +80,17 @@ python scripts/zh_harvest.py --issns 0439-755X --years 2015-2026 \
 ```
 
 它同时产出 `zh.todo.csv`——`need_fulltext=是` 的条目就是还得人去机构库取全文的，这一步没有自动方案。中文库（CNKI/万方）无开放接口，**不要试图用脚本去抓**；脚本覆盖不到的，在 `01-gap.md` 的「可靠性自评」里如实写明。
+
+第四个是灌 Zotero（`scripts/zotero_ingest.py`），只在用户要"把库建起来"时用：
+
+```bash
+python scripts/zotero_ingest.py notes/<题目>/02-library.bib --dry-run   # 先看计划
+python scripts/zotero_ingest.py notes/<题目>/02-library.bib             # 真灌
+```
+
+它建条目后会让 Zotero 自己去查合法 OA 全文并下载挂载，**不需要账号、不需要 Web API key，只要 Zotero 桌面版开着**。库里已有的按 DOI/题名跳过。产出 `zotero-report.csv`：`attached` 是拿到了，`no_oa` / `failed` 是拿不到——后者直接当人工取全文清单用，别重试。
+
+**说清楚边界**：只有 OA 版能自动挂。付费墙文献 `hasAttachmentResolvers` 也返回 true，但下载会 500，脚本记 `failed` 并注明"多半是付费墙"。那批只能人带机构登录态用浏览器 Connector 点——**不要因为脚本能跑就让用户以为全文都有了**。另外已入库的旧条目补挂不了（connector key 只活在会话里），要补只能重灌或界面里点「查找可用的 PDF」。
 
 `expand.py` 走 OpenAlex（`referenced_works` + `cited_by_api_url`）。Semantic Scholar 的 Graph API 字段更细，但免 key 限速很严，撞 429 时退回 OpenAlex。
 

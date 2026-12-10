@@ -6,6 +6,35 @@
 
 ## [Unreleased]
 
+## [1.6.0] - 2026-12-10
+
+把"建库"这一步从纯人工变成半自动。此前免费线的建库只有一句"用 Zotero"，实际要人手一条条录。
+
+### 新增
+
+- `scripts/zotero_ingest.py`：读 `02-library.bib`，批量写进本机 Zotero，并让 Zotero 自己去查合法 OA 全文、下载、挂到条目上。产出 `zotero-report.csv`（`attached` / `no_oa` / `failed` / `skipped_duplicate` / `no_doi`），`no_oa` 与 `failed` 直接当人工取全文清单用。
+  - 不需要账号、Web API key 或登录，只要 Zotero 桌面版开着
+  - 按 DOI 与规范化题名跳过库里已有条目（`--force` 可强制），避免重复灌入
+  - `--dry-run` 先出计划，`--no-attach` 只建条目不挂全文
+- `ARCHITECTURE.md` 新增「Zotero 能自动到哪一步」：三个端点、三个踩过的坑、实测数据、两条边界
+
+### 为什么这么设计
+
+用的是 Zotero 桌面版自带的 `/connector/` 服务——也就是浏览器插件的那个服务端，不是 `/api/`。`/api/` 确实只读，但 `/connector/` 有写通道，`saveItems` 建条目、`saveAttachmentFromResolver` 挂全文。这一点查源码（`app/omni.ja` 里的 `server_connector.js`）才确认，之前按"本地 API 只读"的常识走，一直卡在 `SESSION_ID_NOT_PROVIDED`。
+
+`saveSingleFile` 试过但放弃：它的 `multipart/form-data` 分支不读 `sessionID`（只读 JSON 体），所以自己传 PDF 字节这条路走不通，绕道让 Zotero 自己去下载反而更省事，也自动继承了它的 OA 解析器。
+
+### 能力边界（写进文档，不只写在提交信息里）
+
+- 只有 OA 版能自动挂。付费墙文献 `hasAttachmentResolvers` 也返回 `true`，但下载会 500——所以 `true` 只意味着"值得一试"
+- 已入库的旧条目补挂不了：connector key 只活在会话里，会话销毁即失效
+- 付费墙全文要机构登录态，脚本替不了，只能人用浏览器 Connector 点
+- 每篇 30–60 秒在等解析和下载，20 篇约十几分钟
+
+### 文档
+
+- `README.md`、`SKILL.md`、`flow.yml`（阶段 2 免费线工具表）、`handoff.md`（`02-library.bib` 的来源与缺文件提示）同步说明
+
 ## [1.5.0] - 2026-12-10
 
 中文侧从"只有文档说明"变成"有脚本可跑"，同时修掉 v1.4.0 遗留的文档不一致。

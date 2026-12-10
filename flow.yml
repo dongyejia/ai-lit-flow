@@ -95,6 +95,11 @@ stages:
           channel: mcp
           strength: 免费管理文献、导出 BibTeX，MCP 可直接读库
           limit: 不能整库对话，冲突筛查要逐篇读
+        - name: scripts/zotero_ingest.py
+          role: 建库通道
+          channel: script
+          how: 读 02-library.bib，批量写进本机 Zotero，并让 Zotero 自己去查合法 OA 全文下载挂载；产出 zotero-report.csv
+          limit: 只有 OA 版能自动挂，付费墙文献会记 failed；已入库的旧条目补挂不了；每篇 30-60 秒
         - name: 模型逐篇读
           role: 辅
           channel: script
