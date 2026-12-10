@@ -1,0 +1,13 @@
+﻿cited_paper,doi,year,stance,evidence
+What makes a rhythm complex? The influence of musical training and accent type on beat perception,10.1371/journal.pone.0190322,2018,supporting,摘要推测：原文称重音落在拍点上会提高找拍子的容易度，且音乐专家比新手更受益于拍上重音；但该文操作的是重音的有无与位置，不是重音强度的量级，未见原文
+Disentangling beat perception from sequential learning and examining the influence of attention and musical abilities on ERP responses to rhythm,10.1016/j.neuropsychologia.2016.02.018,2016,supporting,摘要推测：用强弱交替的音构成两个层级节拍，说明强度差本身足以建立节拍层级；未报告翻转阈值，未见原文
+"Why Movement Is Captured by Music, but Less by Speech: Role of Temporal Regularity",10.1371/journal.pone.0071945,2013,contrasting,摘要推测：作者把音乐比语言更能驱动同步归因于等时性与层级周期，而不是重音强度——这是对『强度重音决定重拍位置』的竞争性解释，不是直接反驳，未见原文
+Tailored perception: Individuals’ speech and music perception strategies fit their perceptual abilities.,10.1037/xge0000688,2020,mentioning,摘要推测：个体在音高、时长、振幅三个维度上的权重不同且稳定，提示强度重音的权重存在个体差异，但未涉及节拍位置，未见原文
+The Integration of Stimulus Dimensions in the Perception of Music,10.1080/17470218.2011.573080,2011,mentioning,摘要推测：讨论音高与时间维度的整合，与强度重音的关系未展开，未见原文
+The Harvard Beat Assessment Test (H-BAT): a battery for assessing beat perception and production and their dissociation,10.3389/fnhum.2013.00771,2013,mentioning,摘要推测：H-BAT 把节拍知觉与产生做成测评电池，引用该文作为节拍能力存在个体差异的依据，未见原文
+Do metrical accents create illusory phenomenal accents?,10.3758/app.72.5.1390,2010,mentioning,摘要推测：题名问『节拍重音是否产生错觉性现象重音』，方向与本论断相反（从节拍到重音），OpenAlex 无摘要，未见原文
+"Why do we move to the beat? A multi-scale approach, from physical principles to brain dynamics",10.1016/j.neubiorev.2019.12.024,2019,mentioning,摘要推测：综述性质，讨论人为何随节拍运动，OpenAlex 无摘要，未见原文
+The Tonal-Metric Hierarchy,10.1525/mp.2014.31.3.254,2012,mentioning,摘要推测：讨论调性与节拍层级的对应关系，与强度无关，未见原文
+Poor Synchronization to Musical Beat Generalizes to Speech,10.3390/brainsci9070157,2019,mentioning,摘要推测：以节拍缺陷者的同步能力为对象，未涉及重音强度阈值，未见原文
+Structure and Interpretation of Rhythm in Music,10.1016/b978-0-12-381460-9.00009-2,2012,mentioning,摘要推测：教科书章节，综述节奏结构，OpenAlex 无摘要，未见原文
+Neural Mechanisms of Rhythm Perception: Current Findings and Future Perspectives,10.1111/j.1756-8765.2012.01213.x,2012,mentioning,摘要推测：综述节奏知觉的神经机制，未涉及强度阈值的定量研究，未见原文

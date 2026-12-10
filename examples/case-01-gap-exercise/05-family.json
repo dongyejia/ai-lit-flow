@@ -1,0 +1,1393 @@
+{
+  "seed": {
+    "id": "W2108014463",
+    "title": "The role of accent salience and joint accent structure in meter perception.",
+    "year": 2009,
+    "doi": "10.1037/a0013482",
+    "cited_by_count": 102
+  },
+  "upstream": [
+    {
+      "id": "W1964849140",
+      "title": "The dynamics of attending: How people track time-varying events.",
+      "year": 1999,
+      "doi": "10.1037/0033-295x.106.1.119",
+      "cited_by_count": 1699,
+      "generation": 1
+    },
+    {
+      "id": "W1655784964",
+      "title": "Sweet anticipation: music and the psychology of expectation",
+      "year": 2007,
+      "doi": "10.5860/choice.44-4368",
+      "cited_by_count": 389,
+      "generation": 1
+    },
+    {
+      "id": "W153748520",
+      "title": "Rhythm and Timing in Music",
+      "year": 1999,
+      "doi": "10.1016/b978-012213564-4/50014-7",
+      "cited_by_count": 337,
+      "generation": 1
+    },
+    {
+      "id": "W1963622444",
+      "title": "The Formation of Rhythmic Categories and Metric Priming",
+      "year": 2003,
+      "doi": "10.1068/p3370",
+      "cited_by_count": 254,
+      "generation": 1
+    },
+    {
+      "id": "W1561949603",
+      "title": "The cognition of basic musical structures",
+      "year": 2002,
+      "doi": "10.5860/choice.39-5112",
+      "cited_by_count": 185,
+      "generation": 1
+    },
+    {
+      "id": "W44483785",
+      "title": "Beat tracking with musical knowledge",
+      "year": 2000,
+      "doi": null,
+      "cited_by_count": 66,
+      "generation": 1
+    },
+    {
+      "id": "W1709837857",
+      "title": "Music Perception and Cognition",
+      "year": 2002,
+      "doi": "10.1002/0471214426.pas0111",
+      "cited_by_count": 54,
+      "generation": 1
+    },
+    {
+      "id": "W805008270",
+      "title": "Psychology and Music",
+      "year": 2014,
+      "doi": "10.4324/9781315808116",
+      "cited_by_count": 33,
+      "generation": 1
+    },
+    {
+      "id": "W1553896229",
+      "title": "Attraction, Distraction and Action - Multiple Perspectives on Attentional Capture",
+      "year": 2001,
+      "doi": "10.1016/s0166-4115(01)x8001-1",
+      "cited_by_count": 30,
+      "generation": 1
+    },
+    {
+      "id": "W63774674",
+      "title": "Temporal Expectancies, Capture, and Timing in Auditory Sequences",
+      "year": 2001,
+      "doi": "10.1016/s0166-4115(01)80011-x",
+      "cited_by_count": 22,
+      "generation": 1
+    },
+    {
+      "id": "W576580419",
+      "title": "Neuronal mechanisms of the orienting reflex",
+      "year": 1975,
+      "doi": null,
+      "cited_by_count": 320,
+      "generation": 2
+    },
+    {
+      "id": "W393541915",
+      "title": "Energetics and Human Information Processing",
+      "year": 1986,
+      "doi": "10.1007/978-94-009-4448-0",
+      "cited_by_count": 202,
+      "generation": 2
+    },
+    {
+      "id": "W8699629",
+      "title": "The sounds of speech communication : a primer of acoustic phonetics and speech perception",
+      "year": 1980,
+      "doi": null,
+      "cited_by_count": 167,
+      "generation": 2
+    },
+    {
+      "id": "W647861042",
+      "title": "Event-related brain potentials in man",
+      "year": 1978,
+      "doi": null,
+      "cited_by_count": 97,
+      "generation": 2
+    },
+    {
+      "id": "W157435619",
+      "title": "Perception of time as phase: toward an adaptive-oscillator model of rhythmic pattern processing",
+      "year": 1996,
+      "doi": null,
+      "cited_by_count": 76,
+      "generation": 2
+    },
+    {
+      "id": "W353506050",
+      "title": "musical structure and cognition",
+      "year": 2000,
+      "doi": "10.2458/azu_acku_pamphlet_m1824_a34_h69_1985",
+      "cited_by_count": 50,
+      "generation": 2
+    },
+    {
+      "id": "W93122894",
+      "title": "Chapter 7 Energetics and the reaction process: Running threads through experimental psychology",
+      "year": 1996,
+      "doi": "10.1016/s1874-5822(96)80024-7",
+      "cited_by_count": 41,
+      "generation": 2
+    },
+    {
+      "id": "W19975604",
+      "title": "Dynamic representation of musical structure",
+      "year": 1994,
+      "doi": null,
+      "cited_by_count": 26,
+      "generation": 2
+    },
+    {
+      "id": "W655409324",
+      "title": "Self-Organization, Emerging Properties, and Learning",
+      "year": 1991,
+      "doi": "10.1007/978-1-4615-3778-6",
+      "cited_by_count": 24,
+      "generation": 2
+    },
+    {
+      "id": "W583627169",
+      "title": "Proceedings of the 1993 Connectionist Models Summer School",
+      "year": 2014,
+      "doi": "10.4324/9781315806433",
+      "cited_by_count": 12,
+      "generation": 2
+    },
+    {
+      "id": "W2081357278",
+      "title": "Statistical learning of tone sequences by human infants and adults",
+      "year": 1999,
+      "doi": "10.1016/s0010-0277(98)00075-4",
+      "cited_by_count": 1660,
+      "generation": 2
+    },
+    {
+      "id": "W2023723978",
+      "title": "A Generative Theory of Tonal Music",
+      "year": 1984,
+      "doi": "10.2307/3679778",
+      "cited_by_count": 712,
+      "generation": 2
+    },
+    {
+      "id": "W1975659909",
+      "title": "A preliminary framework for description, analysis and comparison of creative systems",
+      "year": 2006,
+      "doi": "10.1016/j.knosys.2006.04.009",
+      "cited_by_count": 431,
+      "generation": 2
+    },
+    {
+      "id": "W2111066885",
+      "title": "Multiple viewpoint systems for music prediction",
+      "year": 1995,
+      "doi": "10.1080/09298219508570672",
+      "cited_by_count": 419,
+      "generation": 2
+    },
+    {
+      "id": "W2121693708",
+      "title": "Tone and Voice: A Derivation of the Rules of Voice-Leading from Perceptual Principles",
+      "year": 2001,
+      "doi": "10.1525/mp.2001.19.1.1",
+      "cited_by_count": 441,
+      "generation": 2
+    },
+    {
+      "id": "W1505457666",
+      "title": "The Linguistic Analysis of Jokes",
+      "year": 2004,
+      "doi": "10.4324/9780203406953",
+      "cited_by_count": 422,
+      "generation": 2
+    },
+    {
+      "id": "W1576426705",
+      "title": "Methods for Combining Statistical Models of Music",
+      "year": 2005,
+      "doi": "10.1007/978-3-540-31807-1_22",
+      "cited_by_count": 90,
+      "generation": 2
+    },
+    {
+      "id": "W38161365",
+      "title": "The creative mind: Myths and mechanisms",
+      "year": 1995,
+      "doi": "10.1016/0004-3702(95)90025-x",
+      "cited_by_count": 25,
+      "generation": 2
+    },
+    {
+      "id": "W1482351396",
+      "title": "Melodic-Expectation Rules as Learned Heuristics",
+      "year": 2002,
+      "doi": null,
+      "cited_by_count": 19,
+      "generation": 2
+    },
+    {
+      "id": "W115253519",
+      "title": "Music query : methods, models, and user studies",
+      "year": 2004,
+      "doi": null,
+      "cited_by_count": 3,
+      "generation": 2
+    },
+    {
+      "id": "W1969987431",
+      "title": "1 On the Concept of Coordinative Structures as Dissipative Structures: I. Theoretical Lines of Convergence",
+      "year": 1980,
+      "doi": "10.1016/s0166-4115(08)61936-6",
+      "cited_by_count": 862,
+      "generation": 2
+    },
+    {
+      "id": "W1974739246",
+      "title": "The Communication of Musical Metre in Piano Performance",
+      "year": 1983,
+      "doi": "10.1080/14640748308402140",
+      "cited_by_count": 357,
+      "generation": 2
+    },
+    {
+      "id": "W1674066309",
+      "title": "Recognition of sound sources and events",
+      "year": 1993,
+      "doi": "10.1093/acprof:oso/9780198522577.003.0006",
+      "cited_by_count": 279,
+      "generation": 2
+    },
+    {
+      "id": "W658042145",
+      "title": "The musical experience of the pre-school child",
+      "year": 1976,
+      "doi": null,
+      "cited_by_count": 251,
+      "generation": 2
+    },
+    {
+      "id": "W192078153",
+      "title": "TIME AND RHYTHM PERCEPTION",
+      "year": 1978,
+      "doi": "10.1016/b978-0-12-161908-4.50012-7",
+      "cited_by_count": 207,
+      "generation": 2
+    },
+    {
+      "id": "W120852351",
+      "title": "The Compleat Time Experiencer",
+      "year": 1985,
+      "doi": "10.1007/978-3-642-70491-8_2",
+      "cited_by_count": 154,
+      "generation": 2
+    },
+    {
+      "id": "W189026450",
+      "title": "Neurobiologic Functions of Rhythm, Time, and Pulse in Music",
+      "year": 1982,
+      "doi": "10.1007/978-1-4684-8917-0_10",
+      "cited_by_count": 103,
+      "generation": 2
+    },
+    {
+      "id": "W1974498354",
+      "title": "Force Dynamics of Tempo Change in Music",
+      "year": 1992,
+      "doi": "10.2307/40285606",
+      "cited_by_count": 60,
+      "generation": 2
+    },
+    {
+      "id": "W1964566970",
+      "title": "Recognition of durations embedded in temporal patterns",
+      "year": 1986,
+      "doi": "10.3758/bf03212489",
+      "cited_by_count": 25,
+      "generation": 2
+    },
+    {
+      "id": "W193517450",
+      "title": "The developmental psychology of music",
+      "year": 1986,
+      "doi": "10.1017/cbo9780511521225.002",
+      "cited_by_count": 13,
+      "generation": 2
+    },
+    {
+      "id": "W1921131867",
+      "title": "The Performance of Music",
+      "year": 1999,
+      "doi": "10.1016/b978-012213564-4/50015-9",
+      "cited_by_count": 536,
+      "generation": 2
+    },
+    {
+      "id": "W1734833779",
+      "title": "Are there nontrivial constraints on colour categorization?",
+      "year": 1997,
+      "doi": "10.1017/s0140525x97001428",
+      "cited_by_count": 278,
+      "generation": 2
+    },
+    {
+      "id": "W586668380",
+      "title": "Time, Mind, and Behavior",
+      "year": 1985,
+      "doi": "10.1007/978-3-642-70491-8",
+      "cited_by_count": 143,
+      "generation": 2
+    },
+    {
+      "id": "W1494552191",
+      "title": "Studies on subjective duration. I. DIFFERENTIAL SENSITIVITY IN THE PERCEPTION OF REPEATED TEMPORAL INTERVALS",
+      "year": 1964,
+      "doi": "10.1016/0001-6918(64)90032-0",
+      "cited_by_count": 97,
+      "generation": 2
+    },
+    {
+      "id": "W1563166952",
+      "title": "Expression in performance: generativity, perception and semiosis",
+      "year": 1995,
+      "doi": "10.1017/cbo9780511552366.003",
+      "cited_by_count": 139,
+      "generation": 2
+    },
+    {
+      "id": "W39353965",
+      "title": "Timing by Skilled Musicians",
+      "year": 1982,
+      "doi": "10.1016/b978-0-12-213562-0.50011-5",
+      "cited_by_count": 80,
+      "generation": 2
+    },
+    {
+      "id": "W562678999",
+      "title": "Rhythm Perception and Production",
+      "year": 2000,
+      "doi": null,
+      "cited_by_count": 37,
+      "generation": 2
+    },
+    {
+      "id": "W2061495533",
+      "title": "The Rhythmic Interpretation of Monophonic Music",
+      "year": 1984,
+      "doi": "10.2307/40285271",
+      "cited_by_count": 298,
+      "generation": 2
+    },
+    {
+      "id": "W2116987730",
+      "title": "The Perception of Musical Rhythms",
+      "year": 1982,
+      "doi": "10.1068/p110115",
+      "cited_by_count": 256,
+      "generation": 2
+    },
+    {
+      "id": "W2120053230",
+      "title": "The Quantization of Musical Time: A Connectionist Approach",
+      "year": 1989,
+      "doi": "10.2307/3680012",
+      "cited_by_count": 138,
+      "generation": 2
+    },
+    {
+      "id": "W2075979668",
+      "title": "Machine Listening and Composing with Cypher",
+      "year": 1992,
+      "doi": "10.2307/3680494",
+      "cited_by_count": 110,
+      "generation": 2
+    },
+    {
+      "id": "W2032397526",
+      "title": "Emulation of Human Rhythm Perception",
+      "year": 1992,
+      "doi": "10.2307/3680495",
+      "cited_by_count": 94,
+      "generation": 2
+    },
+    {
+      "id": "W1523373265",
+      "title": "A Real-Time Beat Tracking System for Audio Signals",
+      "year": 1995,
+      "doi": null,
+      "cited_by_count": 76,
+      "generation": 2
+    },
+    {
+      "id": "W1532094267",
+      "title": "A Lightweight Multi-agent Musical Beat Tracking System",
+      "year": 2000,
+      "doi": "10.1007/3-540-44533-1_77",
+      "cited_by_count": 48,
+      "generation": 2
+    },
+    {
+      "id": "W1973017373",
+      "title": "A connectionist and a traditional AI quantizer, symbolic versus sub-symbolic models of rhythm perception",
+      "year": 1993,
+      "doi": "10.1080/07494469300640471",
+      "cited_by_count": 19,
+      "generation": 2
+    },
+    {
+      "id": "W1595826164",
+      "title": "Beat induction and rhythm recognition",
+      "year": 1997,
+      "doi": "10.1007/3-540-63797-4_84",
+      "cited_by_count": 13,
+      "generation": 2
+    },
+    {
+      "id": "W1661750662",
+      "title": "Musical syntax is processed in Broca's area: an MEG study",
+      "year": 2001,
+      "doi": "10.1038/87502",
+      "cited_by_count": 1176,
+      "generation": 2
+    },
+    {
+      "id": "W1567566694",
+      "title": "The development of evaluative responses to music:",
+      "year": 1998,
+      "doi": "10.1016/s0163-6383(98)90055-8",
+      "cited_by_count": 331,
+      "generation": 2
+    },
+    {
+      "id": "W14716674",
+      "title": "Intervals, Scales, and Tuning",
+      "year": 1999,
+      "doi": "10.1016/b978-012213564-4/50008-1",
+      "cited_by_count": 321,
+      "generation": 2
+    },
+    {
+      "id": "W589635607",
+      "title": "Konsonanz und Dissonanz",
+      "year": 1898,
+      "doi": null,
+      "cited_by_count": 32,
+      "generation": 2
+    },
+    {
+      "id": "W1491536178",
+      "title": "Grouping Mechanisms in Music",
+      "year": 1999,
+      "doi": "10.1016/b978-012213564-4/50010-x",
+      "cited_by_count": 203,
+      "generation": 2
+    },
+    {
+      "id": "W1558048121",
+      "title": "The Processing of Pitch Combinations",
+      "year": 1999,
+      "doi": "10.1016/b978-012213564-4/50011-1",
+      "cited_by_count": 135,
+      "generation": 2
+    },
+    {
+      "id": "W653879205",
+      "title": "The spheres of music : a gathering of essays",
+      "year": 2000,
+      "doi": null,
+      "cited_by_count": 60,
+      "generation": 2
+    },
+    {
+      "id": "W115513494",
+      "title": "Variations temporelles dans l'interpretation musicale : processus perceptifs et cognitifs",
+      "year": 2000,
+      "doi": null,
+      "cited_by_count": 6,
+      "generation": 2
+    },
+    {
+      "id": "W1784695092",
+      "title": "Signal detection theory and psychophysics",
+      "year": 1966,
+      "doi": null,
+      "cited_by_count": 12905,
+      "generation": 2
+    },
+    {
+      "id": "W1481105901",
+      "title": "Where and When to Pay Attention: The Neural Systems for Directing Attention to Spatial Locations and to Time Intervals as Revealed by Both PET and fMRI",
+      "year": 1998,
+      "doi": "10.1523/jneurosci.18-18-07426.1998",
+      "cited_by_count": 1431,
+      "generation": 2
+    },
+    {
+      "id": "W1967502338",
+      "title": "Moving attention through visual space.",
+      "year": 1979,
+      "doi": "10.1037/0096-1523.5.3.522",
+      "cited_by_count": 462,
+      "generation": 2
+    },
+    {
+      "id": "W1965651312",
+      "title": "Effect of repetition of standard and of comparison tones on recognition memory for pitch.",
+      "year": 1972,
+      "doi": "10.1037/h0032496",
+      "cited_by_count": 102,
+      "generation": 2
+    },
+    {
+      "id": "W1971761136",
+      "title": "Stages of auditory feature conjunction: An event-related brain potential study.",
+      "year": 1994,
+      "doi": "10.1037/0096-1523.20.1.81",
+      "cited_by_count": 89,
+      "generation": 2
+    },
+    {
+      "id": "W1971654843",
+      "title": "Facultative and inhibitory effects of location and frequency cues: Evidence of a modulation in perceptual sensitivity",
+      "year": 1999,
+      "doi": "10.3758/bf03211964",
+      "cited_by_count": 50,
+      "generation": 2
+    },
+    {
+      "id": "W1971729342",
+      "title": "Pattern-directed attention in uncertain-frequency detection",
+      "year": 1984,
+      "doi": "10.3758/bf03205939",
+      "cited_by_count": 32,
+      "generation": 2
+    },
+    {
+      "id": "W370910541",
+      "title": "Effect on Temporal Expectancy of the Position of a Selected Foreperiod within a Range",
+      "year": 1973,
+      "doi": "10.1080/10671188.1973.10615188",
+      "cited_by_count": 8,
+      "generation": 2
+    }
+  ],
+  "downstream": [
+    {
+      "id": "W2050899337",
+      "title": "Neural Mechanisms of Rhythm Perception: Current Findings and Future Perspectives",
+      "year": 2012,
+      "doi": "10.1111/j.1756-8765.2012.01213.x",
+      "cited_by_count": 322,
+      "generation": 1
+    },
+    {
+      "id": "W26662613",
+      "title": "Tempo and Rhythm",
+      "year": 2010,
+      "doi": "10.1007/978-1-4419-6114-3_6",
+      "cited_by_count": 218,
+      "generation": 1
+    },
+    {
+      "id": "W172555034",
+      "title": "Structure and Interpretation of Rhythm in Music",
+      "year": 2012,
+      "doi": "10.1016/b978-0-12-381460-9.00009-2",
+      "cited_by_count": 175,
+      "generation": 1
+    },
+    {
+      "id": "W2171286410",
+      "title": "Establishment of Normal Gut Microbiota Is Compromised under Excessive Hygiene Conditions",
+      "year": 2011,
+      "doi": "10.1371/journal.pone.0028284",
+      "cited_by_count": 174,
+      "generation": 1
+    },
+    {
+      "id": "W2101394262",
+      "title": "The Harvard Beat Assessment Test (H-BAT): a battery for assessing beat perception and production and their dissociation",
+      "year": 2013,
+      "doi": "10.3389/fnhum.2013.00771",
+      "cited_by_count": 147,
+      "generation": 1
+    },
+    {
+      "id": "W2996102005",
+      "title": "Why do we move to the beat? A multi-scale approach, from physical principles to brain dynamics",
+      "year": 2019,
+      "doi": "10.1016/j.neubiorev.2019.12.024",
+      "cited_by_count": 128,
+      "generation": 1
+    },
+    {
+      "id": "W2296069571",
+      "title": "Disentangling beat perception from sequential learning and examining the influence of attention and musical abilities on ERP responses to rhythm",
+      "year": 2016,
+      "doi": "10.1016/j.neuropsychologia.2016.02.018",
+      "cited_by_count": 88,
+      "generation": 1
+    },
+    {
+      "id": "W4295242506",
+      "title": "Neural synchronization is strongest to the spectral flux of slow music and depends on familiarity and beat salience",
+      "year": 2022,
+      "doi": "10.7554/elife.75515",
+      "cited_by_count": 65,
+      "generation": 1
+    },
+    {
+      "id": "W1998131361",
+      "title": "Why Movement Is Captured by Music, but Less by Speech: Role of Temporal Regularity",
+      "year": 2013,
+      "doi": "10.1371/journal.pone.0071945",
+      "cited_by_count": 75,
+      "generation": 1
+    },
+    {
+      "id": "W2784198995",
+      "title": "What makes a rhythm complex? The influence of musical training and accent type on beat perception",
+      "year": 2018,
+      "doi": "10.1371/journal.pone.0190322",
+      "cited_by_count": 70,
+      "generation": 1
+    },
+    {
+      "id": "W2990939922",
+      "title": "Principles of Neurorehabilitation After Stroke Based on Motor Learning and Brain Plasticity Mechanisms",
+      "year": 2019,
+      "doi": "10.3389/fnsys.2019.00074",
+      "cited_by_count": 682,
+      "generation": 2
+    },
+    {
+      "id": "W2100348566",
+      "title": "How musical training affects cognitive development: rhythm, reward and other modulating variables",
+      "year": 2014,
+      "doi": "10.3389/fnins.2013.00279",
+      "cited_by_count": 518,
+      "generation": 2
+    },
+    {
+      "id": "W2892894833",
+      "title": "The Evolution of Rhythm Processing",
+      "year": 2018,
+      "doi": "10.1016/j.tics.2018.08.002",
+      "cited_by_count": 379,
+      "generation": 2
+    },
+    {
+      "id": "W2098714234",
+      "title": "Action-based effects on music perception",
+      "year": 2014,
+      "doi": "10.3389/fpsyg.2013.01008",
+      "cited_by_count": 360,
+      "generation": 2
+    },
+    {
+      "id": "W1932998003",
+      "title": "Hierarchical processing in music, language, and action: Lashley revisited",
+      "year": 2014,
+      "doi": "10.1111/nyas.12406",
+      "cited_by_count": 261,
+      "generation": 2
+    },
+    {
+      "id": "W1973422494",
+      "title": "Exploring how musical rhythm entrains brain activity with electroencephalogram frequency-tagging",
+      "year": 2014,
+      "doi": "10.1098/rstb.2013.0393",
+      "cited_by_count": 260,
+      "generation": 2
+    },
+    {
+      "id": "W2590684185",
+      "title": "Gait improvement via rhythmic stimulation in Parkinson’s disease is linked to rhythmic skills",
+      "year": 2017,
+      "doi": "10.1038/srep42005",
+      "cited_by_count": 238,
+      "generation": 2
+    },
+    {
+      "id": "W3005093348",
+      "title": "Why is music therapeutic for neurological disorders? The Therapeutic Music Capacities Model",
+      "year": 2020,
+      "doi": "10.1016/j.neubiorev.2020.02.008",
+      "cited_by_count": 230,
+      "generation": 2
+    },
+    {
+      "id": "W7162635612",
+      "title": "Measuring Progress Toward AGI: A Cognitive Framework",
+      "year": 2026,
+      "doi": "10.48550/arxiv.2605.28405",
+      "cited_by_count": 19,
+      "generation": 2
+    },
+    {
+      "id": "W2097695998",
+      "title": "Rhythmic cognition in humans and animals: distinguishing meter and pulse perception",
+      "year": 2013,
+      "doi": "10.3389/fnsys.2013.00068",
+      "cited_by_count": 240,
+      "generation": 2
+    },
+    {
+      "id": "W2617429668",
+      "title": "The Psychology of Music: Rhythm and Movement",
+      "year": 2017,
+      "doi": "10.1146/annurev-psych-122216-011740",
+      "cited_by_count": 310,
+      "generation": 2
+    },
+    {
+      "id": "W2885031994",
+      "title": "Efficacy of binaural auditory beats in cognition, anxiety, and pain perception: a meta-analysis",
+      "year": 2018,
+      "doi": "10.1007/s00426-018-1066-8",
+      "cited_by_count": 279,
+      "generation": 2
+    },
+    {
+      "id": "W2972342137",
+      "title": "Prominence of delta oscillatory rhythms in the motor cortex and their relevance for auditory and speech perception",
+      "year": 2019,
+      "doi": "10.1016/j.neubiorev.2019.09.012",
+      "cited_by_count": 179,
+      "generation": 2
+    },
+    {
+      "id": "W2154357033",
+      "title": "Low-Frequency Neural Oscillations Support Dynamic Attending in Temporal Context",
+      "year": 2013,
+      "doi": "10.1163/22134468-00002011",
+      "cited_by_count": 175,
+      "generation": 2
+    },
+    {
+      "id": "W2767274457",
+      "title": "The Paradox of Isochrony in the Evolution of Human Rhythm",
+      "year": 2017,
+      "doi": "10.3389/fpsyg.2017.01820",
+      "cited_by_count": 129,
+      "generation": 2
+    },
+    {
+      "id": "W4224231877",
+      "title": "You got rhythm, or more: The multidimensionality of rhythmic abilities",
+      "year": 2022,
+      "doi": "10.3758/s13414-022-02487-2",
+      "cited_by_count": 93,
+      "generation": 2
+    },
+    {
+      "id": "W4321120732",
+      "title": "Unpacking Multimodal Fact-Checking: Features and Engagement of Fact-Checking Videos on Chinese TikTok (Douyin)",
+      "year": 2023,
+      "doi": "10.1177/20563051221150406",
+      "cited_by_count": 92,
+      "generation": 2
+    },
+    {
+      "id": "W4362590131",
+      "title": "Can rhythm-mediated reward boost learning, memory, and social connection? Perspectives for future research",
+      "year": 2023,
+      "doi": "10.1016/j.neubiorev.2023.105153",
+      "cited_by_count": 65,
+      "generation": 2
+    },
+    {
+      "id": "W4409880491",
+      "title": "Perceiving temporal structure within and between the senses: A multisensory/crossmodal perspective",
+      "year": 2025,
+      "doi": "10.3758/s13414-025-03045-2",
+      "cited_by_count": 22,
+      "generation": 2
+    },
+    {
+      "id": "W2901736695",
+      "title": "Predictive Processes and the Peculiar Case of Music",
+      "year": 2018,
+      "doi": "10.1016/j.tics.2018.10.006",
+      "cited_by_count": 635,
+      "generation": 2
+    },
+    {
+      "id": "W2139024465",
+      "title": "Finding the beat: a neural perspective across humans and non-human primates",
+      "year": 2015,
+      "doi": "10.1098/rstb.2014.0093",
+      "cited_by_count": 447,
+      "generation": 2
+    },
+    {
+      "id": "W2137560425",
+      "title": "Rhythmic complexity and predictive coding: a novel approach to modeling rhythm and meter perception in music",
+      "year": 2014,
+      "doi": "10.3389/fpsyg.2014.01111",
+      "cited_by_count": 383,
+      "generation": 2
+    },
+    {
+      "id": "W2145666791",
+      "title": "Without it no music: cognition, biology and evolution of musicality",
+      "year": 2015,
+      "doi": "10.1098/rstb.2014.0088",
+      "cited_by_count": 374,
+      "generation": 2
+    },
+    {
+      "id": "W2571030226",
+      "title": "Integer Ratio Priors on Musical Rhythm Revealed Cross-culturally by Iterated Reproduction",
+      "year": 2017,
+      "doi": "10.1016/j.cub.2016.12.031",
+      "cited_by_count": 326,
+      "generation": 2
+    },
+    {
+      "id": "W2122282652",
+      "title": "Are non-human primates capable of rhythmic entrainment? Evidence for the gradual audiomotor evolution hypothesis",
+      "year": 2014,
+      "doi": "10.3389/fnins.2013.00274",
+      "cited_by_count": 273,
+      "generation": 2
+    },
+    {
+      "id": "W7169757572",
+      "title": "What is Rhythm and How Can We Study It?",
+      "year": 2026,
+      "doi": "10.1007/978-3-032-24250-1_1",
+      "cited_by_count": 13,
+      "generation": 2
+    },
+    {
+      "id": "W2617293960",
+      "title": "Neural Entrainment to the Beat: The “Missing-Pulse” Phenomenon",
+      "year": 2017,
+      "doi": "10.1523/jneurosci.2500-16.2017",
+      "cited_by_count": 217,
+      "generation": 2
+    },
+    {
+      "id": "W2888503534",
+      "title": "Rhythmic Prototypes Across Cultures",
+      "year": 2018,
+      "doi": "10.1525/mp.2018.36.1.1",
+      "cited_by_count": 131,
+      "generation": 2
+    },
+    {
+      "id": "W2165546996",
+      "title": "Diet-Induced Dysbiosis of the Intestinal Microbiota and the Effects on Immunity and Disease",
+      "year": 2012,
+      "doi": "10.3390/nu4081095",
+      "cited_by_count": 797,
+      "generation": 2
+    },
+    {
+      "id": "W2754062354",
+      "title": "Gastrointestinal functionality in animal nutrition and health: New opportunities for sustainable animal production",
+      "year": 2017,
+      "doi": "10.1016/j.anifeedsci.2017.09.012",
+      "cited_by_count": 577,
+      "generation": 2
+    },
+    {
+      "id": "W2766405184",
+      "title": "The hygiene hypothesis in autoimmunity: the role of pathogens and commensals",
+      "year": 2017,
+      "doi": "10.1038/nri.2017.111",
+      "cited_by_count": 544,
+      "generation": 2
+    },
+    {
+      "id": "W2782703359",
+      "title": "Gastrointestinal tract (gut) health in the young pig",
+      "year": 2018,
+      "doi": "10.1016/j.aninu.2017.12.004",
+      "cited_by_count": 535,
+      "generation": 2
+    },
+    {
+      "id": "W2120668531",
+      "title": "Early‐life establishment of the swine gut microbiome and impact on host phenotypes",
+      "year": 2015,
+      "doi": "10.1111/1758-2229.12285",
+      "cited_by_count": 481,
+      "generation": 2
+    },
+    {
+      "id": "W2069752064",
+      "title": "Use of pigs as a potential model for research into dietary modulation of the human gut microbiota",
+      "year": 2013,
+      "doi": "10.1017/s0954422413000152",
+      "cited_by_count": 417,
+      "generation": 2
+    },
+    {
+      "id": "W1982559407",
+      "title": "The intestinal microbiome of fish under starvation",
+      "year": 2014,
+      "doi": "10.1186/1471-2164-15-266",
+      "cited_by_count": 362,
+      "generation": 2
+    },
+    {
+      "id": "W2910608714",
+      "title": "The role of the gut microbiota in development, function and disorders of the central nervous system and the enteric nervous system",
+      "year": 2019,
+      "doi": "10.1111/jne.12684",
+      "cited_by_count": 339,
+      "generation": 2
+    },
+    {
+      "id": "W2466145025",
+      "title": "The role of gut microbiota in the health and disease of pigs",
+      "year": 2016,
+      "doi": "10.2527/af.2016-0031",
+      "cited_by_count": 322,
+      "generation": 2
+    },
+    {
+      "id": "W2569773245",
+      "title": "Characterisation of Early-Life Fecal Microbiota in Susceptible and Healthy Pigs to Post-Weaning Diarrhoea",
+      "year": 2017,
+      "doi": "10.1371/journal.pone.0169851",
+      "cited_by_count": 298,
+      "generation": 2
+    },
+    {
+      "id": "W2147763709",
+      "title": "Musically Cued Gait-Training Improves Both Perceptual and Motor Timing in Parkinson’s Disease",
+      "year": 2014,
+      "doi": "10.3389/fnhum.2014.00494",
+      "cited_by_count": 261,
+      "generation": 2
+    },
+    {
+      "id": "W2491302369",
+      "title": "BAASTA: Battery for the Assessment of Auditory Sensorimotor and Timing Abilities",
+      "year": 2016,
+      "doi": "10.3758/s13428-016-0773-6",
+      "cited_by_count": 227,
+      "generation": 2
+    },
+    {
+      "id": "W2109180466",
+      "title": "Effects of musically cued gait training in Parkinson's disease: beyond a motor benefit",
+      "year": 2015,
+      "doi": "10.1111/nyas.12651",
+      "cited_by_count": 191,
+      "generation": 2
+    },
+    {
+      "id": "W2128325464",
+      "title": "The Role of Rhythm in Speech and Language Rehabilitation: The SEP Hypothesis",
+      "year": 2014,
+      "doi": "10.3389/fnhum.2014.00777",
+      "cited_by_count": 178,
+      "generation": 2
+    },
+    {
+      "id": "W2157384224",
+      "title": "Individual Differences in Beat Perception Affect Gait Responses to Low- and High-Groove Music",
+      "year": 2014,
+      "doi": "10.3389/fnhum.2014.00811",
+      "cited_by_count": 157,
+      "generation": 2
+    },
+    {
+      "id": "W2755268125",
+      "title": "Children and adults with Attention-Deficit/Hyperactivity Disorder cannot move to the beat",
+      "year": 2017,
+      "doi": "10.1038/s41598-017-11295-w",
+      "cited_by_count": 152,
+      "generation": 2
+    },
+    {
+      "id": "W4396733427",
+      "title": "Theoretical and empirical advances in understanding musical rhythm, beat and metre",
+      "year": 2024,
+      "doi": "10.1038/s44159-024-00315-y",
+      "cited_by_count": 55,
+      "generation": 2
+    },
+    {
+      "id": "W4414872730",
+      "title": "Can you beat the music? Validation of a gamified rhythmic training in children with ADHD",
+      "year": 2025,
+      "doi": "10.3758/s13428-025-02802-3",
+      "cited_by_count": 26,
+      "generation": 2
+    },
+    {
+      "id": "W3057278407",
+      "title": "How Beat Perception Co-opts Motor Neurophysiology",
+      "year": 2020,
+      "doi": "10.1016/j.tics.2020.11.002",
+      "cited_by_count": 248,
+      "generation": 2
+    },
+    {
+      "id": "W3146174187",
+      "title": "Spatiotemporal data mining: a survey on challenges and open problems",
+      "year": 2021,
+      "doi": "10.1007/s10462-021-09994-y",
+      "cited_by_count": 219,
+      "generation": 2
+    },
+    {
+      "id": "W4206819977",
+      "title": "Rhythm and Music-Based Interventions in Motor Rehabilitation: Current Evidence and Future Perspectives",
+      "year": 2022,
+      "doi": "10.3389/fnhum.2021.789467",
+      "cited_by_count": 196,
+      "generation": 2
+    },
+    {
+      "id": "W4412995570",
+      "title": "From Tools to Creators: A Review on the Development and Application of Artificial Intelligence Music Generation",
+      "year": 2025,
+      "doi": "10.3390/info16080656",
+      "cited_by_count": 53,
+      "generation": 2
+    },
+    {
+      "id": "W4221044811",
+      "title": "Identifying a brain network for musical rhythm: A functional neuroimaging meta-analysis and systematic review",
+      "year": 2022,
+      "doi": "10.1016/j.neubiorev.2022.104588",
+      "cited_by_count": 126,
+      "generation": 2
+    },
+    {
+      "id": "W4293510890",
+      "title": "Origins of vocal-entangled gesture",
+      "year": 2022,
+      "doi": "10.1016/j.neubiorev.2022.104836",
+      "cited_by_count": 84,
+      "generation": 2
+    },
+    {
+      "id": "W4392528353",
+      "title": "Neural dynamics of predictive timing and motor engagement in music listening",
+      "year": 2024,
+      "doi": "10.1126/sciadv.adi2525",
+      "cited_by_count": 82,
+      "generation": 2
+    },
+    {
+      "id": "W4403842255",
+      "title": "From Sound to Movement: Mapping the Neural Mechanisms of Auditory–Motor Entrainment and Synchronization",
+      "year": 2024,
+      "doi": "10.3390/brainsci14111063",
+      "cited_by_count": 75,
+      "generation": 2
+    },
+    {
+      "id": "W4416748366",
+      "title": "Monkeys have rhythm",
+      "year": 2025,
+      "doi": "10.1126/science.adp5220",
+      "cited_by_count": 26,
+      "generation": 2
+    },
+    {
+      "id": "W4366817870",
+      "title": "The Neuroscience of Dance: A Conceptual Framework and Systematic Review",
+      "year": 2023,
+      "doi": "10.1016/j.neubiorev.2023.105197",
+      "cited_by_count": 128,
+      "generation": 2
+    },
+    {
+      "id": "W4311289248",
+      "title": "A translational application of music for preschool cognitive development: RCT evidence for improved executive function, self‐regulation, and school readiness",
+      "year": 2023,
+      "doi": "10.1111/desc.13358",
+      "cited_by_count": 86,
+      "generation": 2
+    },
+    {
+      "id": "W7169794192",
+      "title": "Converging Notions on the Main Hypotheses Regarding the Origins of Beat Perception and Synchronization: The Key Role of Audiomotor Interactions",
+      "year": 2026,
+      "doi": "10.1007/978-3-032-24250-1_7",
+      "cited_by_count": 7,
+      "generation": 2
+    },
+    {
+      "id": "W3000235642",
+      "title": "Beat-based and Memory-based Temporal Expectations in Rhythm: Similar Perceptual Effects, Different Underlying Mechanisms",
+      "year": 2020,
+      "doi": "10.1162/jocn_a_01529",
+      "cited_by_count": 103,
+      "generation": 2
+    },
+    {
+      "id": "W2809667502",
+      "title": "Neurophysiological Markers of Statistical Learning in Music and Language: Hierarchy, Entropy and Uncertainty",
+      "year": 2018,
+      "doi": "10.3390/brainsci8060114",
+      "cited_by_count": 91,
+      "generation": 2
+    },
+    {
+      "id": "W2810451706",
+      "title": "Rhesus Monkeys (Macaca mulatta) Sense Isochrony in Rhythm, but Not the Beat: Additional Support for the Gradual Audiomotor Evolution Hypothesis",
+      "year": 2018,
+      "doi": "10.3389/fnins.2018.00475",
+      "cited_by_count": 83,
+      "generation": 2
+    },
+    {
+      "id": "W3086777466",
+      "title": "Motor and Predictive Processes in Auditory Beat and Rhythm Perception",
+      "year": 2020,
+      "doi": "10.3389/fnhum.2020.578546",
+      "cited_by_count": 79,
+      "generation": 2
+    },
+    {
+      "id": "W3194579353",
+      "title": "Mapping between sound, brain and behaviour: four-level framework for understanding rhythm processing in humans and non-human primates",
+      "year": 2021,
+      "doi": "10.1098/rstb.2020.0325",
+      "cited_by_count": 71,
+      "generation": 2
+    },
+    {
+      "id": "W7125893846",
+      "title": "Western Adults' Neural Responses to an Ambiguous Rhythm: Effects of Priming With and Without Active Attention",
+      "year": 2026,
+      "doi": "10.1111/psyp.70230",
+      "cited_by_count": 3,
+      "generation": 2
+    },
+    {
+      "id": "W4387927993",
+      "title": "Sing to me, baby: Infants show neural tracking and rhythmic movements to live and dynamic maternal singing",
+      "year": 2023,
+      "doi": "10.1016/j.dcn.2023.101313",
+      "cited_by_count": 64,
+      "generation": 2
+    },
+    {
+      "id": "W4408655724",
+      "title": "Enhanced neural speech tracking through noise indicates stochastic resonance in humans",
+      "year": 2025,
+      "doi": "10.7554/elife.100830.3",
+      "cited_by_count": 26,
+      "generation": 2
+    },
+    {
+      "id": "W4409427889",
+      "title": "EEG of the Dancing Brain: Decoding Sensory, Motor, and Social Processes during Dyadic Dance",
+      "year": 2025,
+      "doi": "10.1523/jneurosci.2372-24.2025",
+      "cited_by_count": 26,
+      "generation": 2
+    },
+    {
+      "id": "W4416654076",
+      "title": "The Amplitude Modulation Structure of Japanese Infant- and Child-Directed Speech: Longitudinal Data Reveal Universal Acoustic Physical Structures That Accommodate Both Syllabic and Moraic Timing",
+      "year": 2026,
+      "doi": "10.1162/nol.a.226",
+      "cited_by_count": 5,
+      "generation": 2
+    },
+    {
+      "id": "W4406048851",
+      "title": "Audio‐visual concert performances synchronize audience's heart rates",
+      "year": 2025,
+      "doi": "10.1111/nyas.15279",
+      "cited_by_count": 20,
+      "generation": 2
+    },
+    {
+      "id": "W4408562967",
+      "title": "Cortical and behavioral tracking of rhythm in music: Effects of pitch predictability, enjoyment, and expertise",
+      "year": 2025,
+      "doi": "10.1111/nyas.15315",
+      "cited_by_count": 17,
+      "generation": 2
+    },
+    {
+      "id": "W4406800307",
+      "title": "Measuring self‐similarity in empirical signals to understand musical beat perception",
+      "year": 2025,
+      "doi": "10.1111/ejn.16637",
+      "cited_by_count": 13,
+      "generation": 2
+    },
+    {
+      "id": "W4407705600",
+      "title": "Atypical audio-visual neural synchrony and speech processing in early autism",
+      "year": 2025,
+      "doi": "10.1186/s11689-025-09593-w",
+      "cited_by_count": 12,
+      "generation": 2
+    },
+    {
+      "id": "W4414513238",
+      "title": "Tempo-dependent selective enhancement of neural responses at the beat frequency can be mimicked by both an oscillator and an evoked model",
+      "year": 2025,
+      "doi": "10.1093/cercor/bhaf258",
+      "cited_by_count": 12,
+      "generation": 2
+    },
+    {
+      "id": "W4413919715",
+      "title": "Experience-driven Predictability Does Not Influence Neural Entrainment to the Beat",
+      "year": 2026,
+      "doi": "10.1162/jocn.a.95",
+      "cited_by_count": 2,
+      "generation": 2
+    },
+    {
+      "id": "W1513769446",
+      "title": "Short‐ and long‐term rhythmic interventions: perspectives for language rehabilitation",
+      "year": 2015,
+      "doi": "10.1111/nyas.12635",
+      "cited_by_count": 150,
+      "generation": 2
+    },
+    {
+      "id": "W4401927731",
+      "title": "Does music training improve inhibition control in children? A systematic review and meta-analysis",
+      "year": 2024,
+      "doi": "10.1016/j.cognition.2024.105913",
+      "cited_by_count": 76,
+      "generation": 2
+    },
+    {
+      "id": "W1982735109",
+      "title": "When speech sounds like music.",
+      "year": 2014,
+      "doi": "10.1037/a0036858",
+      "cited_by_count": 97,
+      "generation": 2
+    },
+    {
+      "id": "W4388940108",
+      "title": "From Perception to Pleasure: The Neuroscience of Music and Why We Love It",
+      "year": 2023,
+      "doi": "10.1093/oso/9780197558287.001.0001",
+      "cited_by_count": 54,
+      "generation": 2
+    },
+    {
+      "id": "W7171518427",
+      "title": "Humans, but not zebra finches, produce spontaneously isochronous song through the lifespan",
+      "year": 2026,
+      "doi": "10.1016/j.isci.2026.116751",
+      "cited_by_count": 3,
+      "generation": 2
+    },
+    {
+      "id": "W2705185024",
+      "title": "Joint Rhythmic Movement Increases 4-Year-Old Children’s Prosocial Sharing and Fairness Toward Peers",
+      "year": 2017,
+      "doi": "10.3389/fpsyg.2017.01050",
+      "cited_by_count": 83,
+      "generation": 2
+    },
+    {
+      "id": "W2955887289",
+      "title": "Rhythm in speech and animal vocalizations: a cross‐species perspective",
+      "year": 2019,
+      "doi": "10.1111/nyas.14166",
+      "cited_by_count": 76,
+      "generation": 2
+    },
+    {
+      "id": "W3167270401",
+      "title": "Tapping into linguistic rhythm",
+      "year": 2021,
+      "doi": "10.5334/labphon.248",
+      "cited_by_count": 61,
+      "generation": 2
+    },
+    {
+      "id": "W4391315168",
+      "title": "Developing Musical Creativity Through Movement: Navigating the Musical Affordance Landscape",
+      "year": 2024,
+      "doi": "10.1080/10400419.2023.2299159",
+      "cited_by_count": 30,
+      "generation": 2
+    },
+    {
+      "id": "W2918800197",
+      "title": "Music synchronizes brainwaves across listeners with strong effects of repetition, familiarity and training",
+      "year": 2019,
+      "doi": "10.1038/s41598-019-40254-w",
+      "cited_by_count": 79,
+      "generation": 2
+    },
+    {
+      "id": "W3161184402",
+      "title": "Rhythmic abilities in humans and non-human animals: a review and recommendations from a methodological perspective",
+      "year": 2021,
+      "doi": "10.1098/rstb.2020.0335",
+      "cited_by_count": 57,
+      "generation": 2
+    },
+    {
+      "id": "W4389066209",
+      "title": "Beat processing in newborn infants cannot be explained by statistical learning based on transition probabilities",
+      "year": 2023,
+      "doi": "10.1016/j.cognition.2023.105670",
+      "cited_by_count": 39,
+      "generation": 2
+    },
+    {
+      "id": "W4360599841",
+      "title": "A Silent Disco: Differential Effects of Beat-based and Pattern-based Temporal Expectations on Persistent Entrainment of Low-frequency Neural Oscillations",
+      "year": 2023,
+      "doi": "10.1162/jocn_a_01985",
+      "cited_by_count": 38,
+      "generation": 2
+    },
+    {
+      "id": "W4409638901",
+      "title": "The effect of stimulus type and tempo on sensorimotor synchronization during finger-tapping in cerebellar ataxia: Behavioral and neural evidence",
+      "year": 2025,
+      "doi": "10.1016/j.cortex.2025.04.005",
+      "cited_by_count": 14,
+      "generation": 2
+    },
+    {
+      "id": "W7151143402",
+      "title": "Complexity is a unified cognitive kind",
+      "year": 2026,
+      "doi": "10.1038/s41562-026-02502-8",
+      "cited_by_count": 2,
+      "generation": 2
+    },
+    {
+      "id": "W2947931961",
+      "title": "Neural entrainment is associated with subjective groove and complexity for performed but not mechanical musical rhythms",
+      "year": 2019,
+      "doi": "10.1007/s00221-019-05557-4",
+      "cited_by_count": 51,
+      "generation": 2
+    }
+  ],
+  "source": "openalex",
+  "fetched_at": "2026-12-10",
+  "depth": 2,
+  "per_node": 10
+}

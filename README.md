@@ -45,9 +45,11 @@
 
 彻底脱钩。失去版本管理，改坏了没法回退。除非你只是想看一眼，否则不建议。
 
-## 拿走之后改三件事
+## 拿走之后：先上手，再改三件事
 
-这套流程是按一个人的条件写的。你的条件不一样，下面三处必须动，否则跑不动。
+**不知道从哪开始？** 把 `ONBOARDING.md` 发给你的 AI 助手，说"读这份文档，帮我配置"，它会一项一项引导你把 key、邮箱、MCP、Zotero 换成你自己的；你想自己查也直接打开那份文件，第二节是「私人信息替换对照表」，第五节是「验收清单」。想先扫一眼本机缺什么，跑 `python scripts/check_setup.py`——只读，不打印 key。全套免费线配置零成本，只有 Python 3.8+ 是硬门槛。
+
+然后下面三处要按你的条件改，否则跑不动。
 
 **1. 换掉你用不了的工具**（改 `flow.yml`）
 
@@ -66,6 +68,10 @@
 **3. 从 `notes/` 开始积累**（不用改，直接用）
 
 `notes/` 是本地目录，已被 `.gitignore` 排除，不会推到远程。每跑一个题目在里面建一个文件夹，放缺口陈述、库体检报告、攻击清单、矩阵表。积累到第三个题目时，你会自己发现这套流程哪一步对你不合适——那时候再来改 `flow.yml`，比现在凭想象改准确得多。
+
+## 参考样例
+
+`examples/` 里有两套**真实跑完**的五阶段产物（脱敏过），一份是最简形态，一份是补全后的完整形态，都附逐阶段对照 `done_when` 的 `REPORT.md`。第一次跑不确定每个交接文件该写多细，先照着它看。它们是历史练习产物、格式参考，**不是研究结论**；细节和脱敏规则写在 `examples/README.md`。
 
 ## 当 skill 或脚本用
 
@@ -125,6 +131,7 @@ python scripts/zotero_ingest.py notes/题目/02-library.bib             # 真灌
 
 ```
 .
+├─ ONBOARDING.md            上手说明书：把私人配置换成你自己的，人读 + AI 引导两用
 ├─ ARCHITECTURE.md          双线架构：哪些不变、哪些可换、两条线在哪分叉与汇合
 ├─ SKILL.md                 当 skill 用时的入口（定线规则、五阶段行为约定与硬约束）
 ├─ flow.md                  五阶段的完整说明（主文档，只有这一篇长文）
@@ -141,11 +148,14 @@ python scripts/zotero_ingest.py notes/题目/02-library.bib             # 真灌
 │  ├─ build_matrix.py       阶段 4：从 BibTeX 生成矩阵骨架
 │  ├─ expand.py             阶段 5：沿引文双向遍历两代
 │  ├─ zh_harvest.py         中文题录采集：BibTeX + 待取全文清单
-│  └─ zotero_ingest.py      把 BibTeX 灌进本机 Zotero，并自动挂 OA 全文
+│  ├─ zotero_ingest.py      把 BibTeX 灌进本机 Zotero，并自动挂 OA 全文
+│  ├─ check_setup.py        上手自检：扫一遍配置缺什么，不打印 key
+│  └─ make_examples.py      把跑通产物脱敏成 examples/ 样例（维护用）
 ├─ templates/
 │  ├─ literature-matrix.csv 文献矩阵表
 │  ├─ topic-card.md         选题卡
 │  └─ review-skeleton.md    综述骨架
+├─ examples/                两套跑通的参考样例（脱敏，只读；见 examples/README.md）
 ├─ notes/                   你的工作区，默认留空
 ├─ UPSTREAM.md              fork 之后怎么跟上游、什么时候该断开
 ├─ CHANGELOG.md

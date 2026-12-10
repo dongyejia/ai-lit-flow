@@ -1,0 +1,1185 @@
+{
+  "seed": {
+    "id": "W4213202959",
+    "title": "The effect of Chinese pop background music on Chinese poetry reading comprehension",
+    "year": 2022,
+    "doi": "10.1177/03057356211062940",
+    "cited_by_count": 18,
+    "field": "Psychology"
+  },
+  "upstream": [
+    {
+      "id": "W1982286843",
+      "title": "Eta-Squared and Partial Eta-Squared in Fixed Factor Anova Designs",
+      "year": 1973,
+      "doi": "10.1177/001316447303300111",
+      "cited_by_count": 1513,
+      "field": "Mathematics",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1612015840",
+      "title": "Effect sizes for research: A broad practical approach.",
+      "year": 2005,
+      "doi": null,
+      "cited_by_count": 922,
+      "field": "Decision Sciences",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1999401028",
+      "title": "Music is as distracting as noise: the differential distraction of background music and noise on the cognitive test performance of introverts and extraverts",
+      "year": 2002,
+      "doi": "10.1080/00140130210121932",
+      "cited_by_count": 409,
+      "field": "Physics and Astronomy",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1640741062",
+      "title": "Background music: Effects on attention performance",
+      "year": 2012,
+      "doi": "10.3233/wor-2012-1410",
+      "cited_by_count": 207,
+      "field": "Physics and Astronomy",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1983917076",
+      "title": "VirSchool: The effect of background music and immersive display systems on memory for facts learned in an educational virtual environment",
+      "year": 2011,
+      "doi": "10.1016/j.compedu.2011.09.002",
+      "cited_by_count": 142,
+      "field": "Psychology",
+      "generation": 1
+    },
+    {
+      "id": "W1564900089",
+      "title": "Effects of background music on concentration of workers",
+      "year": 2011,
+      "doi": "10.3233/wor-2011-1141",
+      "cited_by_count": 131,
+      "field": "Neuroscience",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1682693051",
+      "title": "Correlation between work concentration level and background music: A pilot study",
+      "year": 2009,
+      "doi": "10.3233/wor-2009-0880",
+      "cited_by_count": 66,
+      "field": "Neuroscience",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1967975091",
+      "title": "Facilitation and Interference by Background Music",
+      "year": 1989,
+      "doi": "10.1093/jmt/26.1.42",
+      "cited_by_count": 51,
+      "field": "Medicine",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2043945487",
+      "title": "Multiple regression as a general data-analytic system.",
+      "year": 1968,
+      "doi": "10.1037/h0026714",
+      "cited_by_count": 1323,
+      "field": "Mathematics",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2073449505",
+      "title": "Magnitude of experimental effect and a table for its rapid estimation.",
+      "year": 1968,
+      "doi": "10.1037/h0026258",
+      "cited_by_count": 342,
+      "field": "Decision Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1994038042",
+      "title": "The Eta Coefficient in Complex Anova Designs",
+      "year": 1970,
+      "doi": "10.1177/001316447003000409",
+      "cited_by_count": 72,
+      "field": "Decision Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1992226172",
+      "title": "Individual differences in reactions to noise: A longitudinal study in a college dormitory.",
+      "year": 1978,
+      "doi": "10.1037/0021-9010.63.4.458",
+      "cited_by_count": 670,
+      "field": "Physics and Astronomy",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2001461492",
+      "title": "Stress and open-office noise.",
+      "year": 2000,
+      "doi": "10.1037/0021-9010.85.5.779",
+      "cited_by_count": 544,
+      "field": "Physics and Astronomy",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2013440408",
+      "title": "Disruption of office‐related tasks by speech and office noise",
+      "year": 1998,
+      "doi": "10.1111/j.2044-8295.1998.tb02699.x",
+      "cited_by_count": 373,
+      "field": "Physics and Astronomy",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2018446845",
+      "title": "THE EFFECTS OF NONPHYSICAL NOISE CHARACTERISTICS, ONGOING TASK AND NOISE SENSITIVITY ON ANNOYANCE AND DISTRACTION DUE TO NOISE AT WORK",
+      "year": 1996,
+      "doi": "10.1006/jevp.1996.0010",
+      "cited_by_count": 230,
+      "field": "Physics and Astronomy",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2016132200",
+      "title": "Listen while you work? Quasi-experimental relations between personal-stereo headset use and employee work responses.",
+      "year": 1995,
+      "doi": "10.1037/0021-9010.80.5.547",
+      "cited_by_count": 220,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W16312758",
+      "title": "The Psychophysiology of Extraversion and Neuroticism",
+      "year": 1981,
+      "doi": "10.1007/978-3-642-67783-0_2",
+      "cited_by_count": 150,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W1989443862",
+      "title": "The influence of musical distraction of varying complexity on the cognitive performance of extroverts and introverts",
+      "year": 1999,
+      "doi": "10.1002/(sici)1099-0984(199901/02)13:1<27::aid-per318>3.0.co;2-r",
+      "cited_by_count": 201,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W1990662779",
+      "title": "Music in a Complex Industrial Job",
+      "year": 1959,
+      "doi": "10.1111/j.1744-6570.1959.tb01412.x",
+      "cited_by_count": 32,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1964329365",
+      "title": "The influence of music tempo and musical preference on restaurant patrons' behavior",
+      "year": 2002,
+      "doi": "10.1002/mar.10043",
+      "cited_by_count": 374,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1855812872",
+      "title": "Noise and mental performance: personality attributes and noise sensitivity.",
+      "year": 2003,
+      "doi": null,
+      "cited_by_count": 178,
+      "field": "Physics and Astronomy",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1979836540",
+      "title": "The impact of pitch, volume and tempo on the atmospheric effects of music",
+      "year": 2002,
+      "doi": "10.1108/09590550210429531",
+      "cited_by_count": 125,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W341648123",
+      "title": "Handbook of environmental law",
+      "year": 1993,
+      "doi": null,
+      "cited_by_count": 18,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W116871367",
+      "title": "Music training causes long-term enhancement of preschool children’s spatial–temporal reasoning",
+      "year": 1997,
+      "doi": "10.1080/01616412.1997.11740765",
+      "cited_by_count": 584,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W578119797",
+      "title": "Test anxiety : theory, research, and applications",
+      "year": 1980,
+      "doi": null,
+      "cited_by_count": 548,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W91567676",
+      "title": "Some perspectives on positive affect and self-regulation.",
+      "year": 2000,
+      "doi": null,
+      "cited_by_count": 324,
+      "field": "Decision Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1587619287",
+      "title": "Computer Graphics And Virtual Environments: From Realism to Real-Time",
+      "year": 2001,
+      "doi": null,
+      "cited_by_count": 113,
+      "field": "Computer Science",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1490900779",
+      "title": "The Real Versus the Possible: Closing the Gaps in Engagement and Learning",
+      "year": 2005,
+      "doi": null,
+      "cited_by_count": 77,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W117729655",
+      "title": "The Construction of Ludic Space",
+      "year": 2003,
+      "doi": "10.26503/dl.v2003i1.94",
+      "cited_by_count": 36,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W123663108",
+      "title": "The effect of music on the performance and impression in a video racing game",
+      "year": 2001,
+      "doi": null,
+      "cited_by_count": 11,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W161006590",
+      "title": "THE RELATIONSHIP OF POP/ROCK MUSIC TO CHILDREN'S TASK PERFORMANCE AND CONTINUING MOTIVATION IN LANGUAGE ARTS INSTRUCTION",
+      "year": 1981,
+      "doi": null,
+      "cited_by_count": 8,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2012279706",
+      "title": "\"Arousal hypothesis\" and the effects of music on purchasing behavior.",
+      "year": 1966,
+      "doi": "10.1037/h0023326",
+      "cited_by_count": 511,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W61203474",
+      "title": "Effects of types and intensities of background music on treadmill endurance.",
+      "year": 1991,
+      "doi": null,
+      "cited_by_count": 237,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W170532578",
+      "title": "The effects of slow- and fast-rhythm classical music on progressive cycling to voluntary physical exhaustion.",
+      "year": 1999,
+      "doi": null,
+      "cited_by_count": 156,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1572928518",
+      "title": "Effects of Progressive Relaxation and Classical Music on Measurements of Attention, Relaxation, and Stress Responses",
+      "year": 2000,
+      "doi": "10.1023/a:1005542121935",
+      "cited_by_count": 152,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1541755242",
+      "title": "The Effect of Selected Classical Music and Spontaneous Imagery on Plasma β-Endorphin",
+      "year": 1997,
+      "doi": "10.1023/a:1025543330939",
+      "cited_by_count": 131,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W2009678197",
+      "title": "The effects of background music on word processed writing",
+      "year": 2001,
+      "doi": "10.1016/s0747-5632(00)00043-1",
+      "cited_by_count": 130,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W1994869039",
+      "title": "Types of Music, Schedules of Background Stimulation, and Visual Vigilance Performance",
+      "year": 1976,
+      "doi": "10.2466/pms.1976.42.2.662",
+      "cited_by_count": 50,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    }
+  ],
+  "downstream": [
+    {
+      "id": "W4406328633",
+      "title": "Exploring the Intersection of ADHD and Music: A Systematic Review",
+      "year": 2025,
+      "doi": "10.3390/bs15010065",
+      "cited_by_count": 28,
+      "field": "Medicine",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4393991272",
+      "title": "Impact of background music on reading comprehension: influence of lyrics language and study habits",
+      "year": 2024,
+      "doi": "10.3389/fpsyg.2024.1363562",
+      "cited_by_count": 29,
+      "field": "Psychology",
+      "generation": 1
+    },
+    {
+      "id": "W4399226818",
+      "title": "Integration of traditional Chinese music: an evaluation of the interactive influence between traditional music and aesthetic thought",
+      "year": 2024,
+      "doi": "10.1590/0101-3173.2024.v47.n5.e02400180",
+      "cited_by_count": 20,
+      "field": "Arts and Humanities",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4297982516",
+      "title": "Familiarity of Background Music Modulates the Cortical Tracking of Target Speech at the “Cocktail Party”",
+      "year": 2022,
+      "doi": "10.3390/brainsci12101320",
+      "cited_by_count": 29,
+      "field": "Neuroscience",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4409979194",
+      "title": "The Effect of Background Music on Memory Formation of Spoken Words",
+      "year": 2025,
+      "doi": "10.1525/mp.2025.2449567",
+      "cited_by_count": 6,
+      "field": "Neuroscience",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4410042364",
+      "title": "Effects of an Onscreen Instructor’s Emotions and Picture Types on Poetry Appreciation",
+      "year": 2025,
+      "doi": "10.1080/00220973.2025.2496709",
+      "cited_by_count": 6,
+      "field": "Psychology",
+      "generation": 1
+    },
+    {
+      "id": "W4389325416",
+      "title": "Multimedia technologies for presenting poetry in online educational blogs: interpreting the poems of Chinese poets in contemporary music of China",
+      "year": 2023,
+      "doi": "10.1007/s10639-023-12340-0",
+      "cited_by_count": 15,
+      "field": "Arts and Humanities",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4411911749",
+      "title": "Effects of background music tempo and mode on reading comprehension: the mediating role of emotions",
+      "year": 2025,
+      "doi": "10.1007/s11251-025-09728-5",
+      "cited_by_count": 4,
+      "field": "Neuroscience",
+      "generation": 1,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7159970482",
+      "title": "Influence of rhythmic music game intervention on executive function and sensorimotor ability of children with attention deficit hyperactivity disorder",
+      "year": 2026,
+      "doi": "10.3389/fpubh.2026.1808386",
+      "cited_by_count": 1,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4414295335",
+      "title": "Studying the effects of digital arts-based interventions on teenagers’ social media usage, brain connectivity, and mental health: study protocol of the SMART project",
+      "year": 2025,
+      "doi": "10.1080/20008066.2025.2550079",
+      "cited_by_count": 8,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4413974862",
+      "title": "ADHS - Komorbiditäten und neue Therapien: Sucht, kardiovaskuläre Erkrankungen und digitale Anwendungen im Fokus",
+      "year": 2025,
+      "doi": "10.1007/s15202-025-6536-4",
+      "cited_by_count": 1,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4416280577",
+      "title": "How Familiarity, Musical Affinity, and ADHD Shape Adolescents’ Perception of Musical Emotions",
+      "year": 2025,
+      "doi": "10.3390/bs15111570",
+      "cited_by_count": 1,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4413028114",
+      "title": "Definition and Application of Music Therapy: Its Role in Neurodegenerative Disease Treatment and Mental Health Promotion",
+      "year": 2025,
+      "doi": "10.54254/2753-8818/2025.au25806",
+      "cited_by_count": 0,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4415000253",
+      "title": "Designing a Gamified Driving Mode with Music and Mapping to Assist Drivers with ADHD on Monotonous Road Segments",
+      "year": 2025,
+      "doi": "10.1145/3744335.3758513",
+      "cited_by_count": 0,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7113007181",
+      "title": "Musiikin hyödyt neuropsykiatristen häiriöiden hoidossa : kirjallisuuskatsaus",
+      "year": 2025,
+      "doi": null,
+      "cited_by_count": 0,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7116770080",
+      "title": "Statistical learning and rhythmic ability in Attention-Deficit/Hyperactivity Disorder: Individual differences outweigh group effects",
+      "year": 2026,
+      "doi": "10.1016/j.actpsy.2026.107622",
+      "cited_by_count": 0,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W4416402717",
+      "title": "Distractions in digital reading: a meta-analysis of attentional interference effects",
+      "year": 2025,
+      "doi": "10.3389/fpsyg.2025.1671214",
+      "cited_by_count": 32,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W4402583294",
+      "title": "Music listening in foreign language learning: perceptions, attitudes, and its impact on language anxiety",
+      "year": 2024,
+      "doi": "10.3389/feduc.2024.1372786",
+      "cited_by_count": 44,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4407406503",
+      "title": "Effects of music advertised to support focus on mood and processing speed",
+      "year": 2025,
+      "doi": "10.1371/journal.pone.0316047",
+      "cited_by_count": 20,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4409150302",
+      "title": "Enhancing Learners' Reading Comprehension With Preferred Background Music: An Eye‐Tracking, EEG, and Heart Rate Study",
+      "year": 2025,
+      "doi": "10.1002/rrq.70004",
+      "cited_by_count": 12,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W7133208835",
+      "title": "Music and Concentration: Behavioral and Contextual Predictors in Adolescents",
+      "year": 2026,
+      "doi": "10.54254/2753-8818/2026.32024",
+      "cited_by_count": 1,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7167019499",
+      "title": "The Effect of AI-Based Musicalized Media on Motivation and Learning Outcomes in Social Studies",
+      "year": 2026,
+      "doi": "10.21154/asanka.v7i1.13419",
+      "cited_by_count": 1,
+      "field": "Computer Science",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7169785143",
+      "title": "Vpliv glasbe na mreženje in izobraževanje",
+      "year": 2026,
+      "doi": "10.18690/um.fov.6.2026.6",
+      "cited_by_count": 1,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4415169509",
+      "title": "Efektivitas Musik Dalam Meningkatkan Konsentrasi Belajar Siswa Sekolah Dasar X di Bandung",
+      "year": 2025,
+      "doi": "10.56956/ijop.v3i2.460",
+      "cited_by_count": 7,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7134115867",
+      "title": "Musical characteristics and pedagogical applications of the French Horn in Chinese folk songs",
+      "year": 2026,
+      "doi": "10.31893/multiscience.2026645",
+      "cited_by_count": 1,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4410897956",
+      "title": "Comment on “Integration of traditional Chinese music: an evaluation of the interactive influence between traditional music and aesthetic thought”",
+      "year": 2025,
+      "doi": "10.1590/0101-3173.2025.v48.n3.e025079",
+      "cited_by_count": 1,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4409605016",
+      "title": "Cultural heritage education-driven utilization of NSGA algorithms to construct innovative path design for the inheritance of non-heritage music and art",
+      "year": 2025,
+      "doi": "10.61091/jcmcc127b-309",
+      "cited_by_count": 1,
+      "field": "Computer Science",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4410877048",
+      "title": "Comparative Study on Chinese and Western Aesthetics in Music Performance",
+      "year": 2025,
+      "doi": "10.47405/mjssh.v10i5.3386",
+      "cited_by_count": 1,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4409787581",
+      "title": "Reforming and innovating music education in universities from a psychological perspective based on interactive technology",
+      "year": 2025,
+      "doi": "10.61091/jcmcc127a-403",
+      "cited_by_count": 0,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4410590156",
+      "title": "INTERDISCIPLINARIDADE ENTRE MÚSICA E LITERATURA NA EDUCAÇÃO: UMA REVISÃO SISTEMÁTICA",
+      "year": 2025,
+      "doi": "10.51891/rease.v11i5.19372",
+      "cited_by_count": 0,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4410898002",
+      "title": "Comment on “Integration of traditional Chinese music: an evaluation of the interactive influence between traditional music and aesthetic thought”",
+      "year": 2025,
+      "doi": "10.1590/0101-3173.2025.v48.n3.e025080",
+      "cited_by_count": 0,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4413452363",
+      "title": "Research on the Innovative Use of Ethnic Music Elements in Modern Residential Decoration",
+      "year": 2025,
+      "doi": "10.70517/ijhsa464621",
+      "cited_by_count": 0,
+      "field": "Engineering",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4379251869",
+      "title": "MERT: Acoustic Music Understanding Model with Large-Scale Self-supervised Training",
+      "year": 2023,
+      "doi": "10.48550/arxiv.2306.00107",
+      "cited_by_count": 259,
+      "field": "Computer Science",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7118089927",
+      "title": "Auditory experience shapes how listeners exploit perceptual equivalency classes in speech and cope with noise degradation: Evidence from “elliptical speech”",
+      "year": 2026,
+      "doi": "10.64898/2026.01.02.695202",
+      "cited_by_count": 3,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W7140197055",
+      "title": "Cultivating Intercultural and Entrepreneurial Competencies in Undergraduate Music Education: An Advanced Framework for Future‐Ready Instrumental and Vocal Pedagogy",
+      "year": 2026,
+      "doi": "10.1111/ejed.70590",
+      "cited_by_count": 3,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4406983905",
+      "title": "Hearing in categories and speech perception at the “cocktail party”",
+      "year": 2025,
+      "doi": "10.1371/journal.pone.0318600",
+      "cited_by_count": 13,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W4390765100",
+      "title": "Short- and long-term neuroplasticity interact during the perceptual learning of concurrent speech",
+      "year": 2024,
+      "doi": "10.1093/cercor/bhad543",
+      "cited_by_count": 25,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4410028889",
+      "title": "Familiar Music Reduces Mind Wandering and Boosts Behavioral Performance During Lexical Semantic Processing",
+      "year": 2025,
+      "doi": "10.3390/brainsci15050482",
+      "cited_by_count": 9,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4412946331",
+      "title": "Auditory and Semantic Processing of Speech‐in‐Noise in Autism: A Behavioral and EEG Study",
+      "year": 2025,
+      "doi": "10.1002/aur.70097",
+      "cited_by_count": 9,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7124463129",
+      "title": "Semantic Processing in Autism During Speech‐in‐Music Listening: Insights From Congruency and Surprisal‐Based N 400 Analyses",
+      "year": 2026,
+      "doi": "10.1111/psyp.70232",
+      "cited_by_count": 1,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4416772549",
+      "title": "The impact of background music style on price thresholds for food and beverage products",
+      "year": 2025,
+      "doi": "10.1007/s11002-025-09803-4",
+      "cited_by_count": 3,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7135162519",
+      "title": "When body supports brain and autonomy: Embodied encoding reduces memory deficits in Alzheimer's disease",
+      "year": 2025,
+      "doi": null,
+      "cited_by_count": 0,
+      "field": "Medicine",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7162674126",
+      "title": "Learning English with a Smi:-)le",
+      "year": 2026,
+      "doi": "10.17904/ku.edoc.36687",
+      "cited_by_count": 0,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7169781375",
+      "title": "Celovita pot izobraževanja: Od ideje do mreženja",
+      "year": 2026,
+      "doi": "10.18690/um.fov.6.2026",
+      "cited_by_count": 0,
+      "field": "Business, Management and Accounting",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7214105221",
+      "title": "Musical expectations modulate declarative memory formation",
+      "year": 2026,
+      "doi": "10.3758/s13423-026-03020-4",
+      "cited_by_count": 0,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4411769146",
+      "title": "A Comparative Study of AI-Assisted and Human-Only Poetic Composition Techniques",
+      "year": 2025,
+      "doi": "10.20944/preprints202506.2320.v1",
+      "cited_by_count": 1,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4414755449",
+      "title": "Effects of emotional visual and auditory cues on Chinese poetry learning: An eye-tracking study",
+      "year": 2025,
+      "doi": "10.21203/rs.3.rs-7731687/v1",
+      "cited_by_count": 1,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W4411769136",
+      "title": "Enhancing Human Poetic Expression Through Interactive Language Models",
+      "year": 2025,
+      "doi": "10.20944/preprints202506.2316.v1",
+      "cited_by_count": 0,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7125584938",
+      "title": "FAHC-Net: A Fuzzy-Attention Hybrid Framework for Literary Work Analysis",
+      "year": 2025,
+      "doi": "10.1109/ic3it66137.2025.11341242",
+      "cited_by_count": 0,
+      "field": "Computer Science",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7154700641",
+      "title": "Design of an Interactive Visualization System for Emotional Images in China's Ancient Poems From the Perspective of Digital Humanism: Knowledge Managing of Poetry",
+      "year": 2026,
+      "doi": "10.4018/ijkm.407550",
+      "cited_by_count": 0,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7213345446",
+      "title": "The Complexity of Visual Learning Materials Moderates the Effects of Instructors' Facial Expressions in Instructional Videos",
+      "year": 2026,
+      "doi": "10.1002/jcal.70336",
+      "cited_by_count": 0,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W4413213932",
+      "title": "Socially Interactive Approaches and Digital Technologies in Art Education: Developing Creative Thinking in Students During Art Classes",
+      "year": 2025,
+      "doi": "10.1515/edu-2025-0096",
+      "cited_by_count": 24,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7122478596",
+      "title": "Effects of a situated learning theory based mobile augmented reality application on primary students’ Tang poetry learning outcomes, motivation, and technology acceptance",
+      "year": 2026,
+      "doi": "10.1007/s11251-025-09775-y",
+      "cited_by_count": 2,
+      "field": "Computer Science",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7128358586",
+      "title": "Teaching Across Disciplines: A Documentational Approach to Teachers’ Use of Resources in Literature, Creative Writing, and Environmental Education",
+      "year": 2026,
+      "doi": "10.1080/08878730.2026.2625203",
+      "cited_by_count": 1,
+      "field": "Social Sciences",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4407079245",
+      "title": "Music Literacy in the Preservation of Inner Mongolian Wedding Folk Songs",
+      "year": 2025,
+      "doi": "10.7575/aiac.ijels.v.13n.1p.104",
+      "cited_by_count": 8,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4401324838",
+      "title": "Vocal Techniques and Musical Literacy in the Singing of Chinese Gu Shi Ci Art Songs",
+      "year": 2024,
+      "doi": "10.7575/aiac.ijels.v.12n.3p.135",
+      "cited_by_count": 12,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4413100690",
+      "title": "Innovative approaches to organizing the learning process in an opera choir to increase student motivation and self-expression",
+      "year": 2025,
+      "doi": "10.1080/00221309.2025.2541590",
+      "cited_by_count": 5,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4414116219",
+      "title": "Analysis of Chinese art characteristic communication based on multimedia assistance and sensor data fusion",
+      "year": 2025,
+      "doi": "10.70517/ijhsa47178",
+      "cited_by_count": 3,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W4402500552",
+      "title": "Preserving ecological balance in the English translation of classical Chinese poetry: an eco-translatology approach",
+      "year": 2024,
+      "doi": "10.34069/ai/2024.79.07.2",
+      "cited_by_count": 5,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7135076110",
+      "title": "The Effect of Auditory Emotional Design in Digital Game‐Based Learning",
+      "year": 2026,
+      "doi": "10.1002/jcal.70222",
+      "cited_by_count": 1,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W7155111488",
+      "title": "The Effect of Background Music on Reading Comprehension",
+      "year": 2026,
+      "doi": null,
+      "cited_by_count": 0,
+      "field": "Psychology",
+      "generation": 2
+    },
+    {
+      "id": "W7213446614",
+      "title": "When music tells a story: children’s language and socioemotional development through music-supported narrative learning",
+      "year": 2026,
+      "doi": "10.3389/fpsyg.2026.1956337",
+      "cited_by_count": 0,
+      "field": "Arts and Humanities",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    },
+    {
+      "id": "W7220777609",
+      "title": "Music During Study and Work: A Scoping Review of Cognitive Performance, Activity Demand, and Individual Differences",
+      "year": 2026,
+      "doi": null,
+      "cited_by_count": 0,
+      "field": "Neuroscience",
+      "generation": 2,
+      "suspect": [
+        "field_mismatch"
+      ]
+    }
+  ],
+  "source": "openalex",
+  "fetched_at": "2026-12-10",
+  "depth": 2,
+  "per_node": 8
+}
