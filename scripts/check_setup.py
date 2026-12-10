@@ -50,6 +50,7 @@ def find_mcp_configs():
         Path.home() / ".cursor" / "mcp.json",
         Path.home() / "AppData" / "Roaming" / "Claude" / "claude_desktop_config.json",
         Path.home() / "Library" / "Application Support" / "Claude" / "claude_desktop_config.json",
+        Path.home() / "Library" / "Application Support" / "Cursor" / "mcp.json",
     ]
     found = []
     import json
@@ -78,6 +79,8 @@ def main():
     # Python
     v = sys.version_info
     line("Python 3.8+", (v.major, v.minor) >= (3, 8), f"{v.major}.{v.minor}.{v.micro}")
+    if sys.platform == "darwin":
+        print("[INFO] macOS：文档里的 python 命令请用 python3（脚本本身跨平台，无需改代码）")
 
     # 四个脚本
     scripts = ["build_matrix.py", "expand.py", "zh_harvest.py", "zotero_ingest.py"]
@@ -113,6 +116,8 @@ def main():
             print("[注意] 检查 paper-search-mcp 的 args 里有没有 --with mcp<2，漏了会报 fastmcp 错误")
         if have_zo:
             print("[注意] 检查 zotero-mcp 的 env 里有没有 ZOTERO_LOCAL=true，漏了会去找 Web API key")
+        if sys.platform == "darwin":
+            print("[注意] macOS GUI 客户端若报找不到 uvx，用 which uvx 的绝对路径替换 command")
 
     # Zotero
     print("\n-- Zotero --")

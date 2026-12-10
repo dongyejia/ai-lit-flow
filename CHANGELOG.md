@@ -6,6 +6,19 @@
 
 ## [Unreleased]
 
+## [1.8.1] - 2026-12-10
+
+上手文档补跨平台说明。脚本本身从第一天就是跨平台的（纯标准库、`os.path.join`、无 Windows 专属调用），这次补的是**文档里的平台盲区**——原文只写了 Windows 的兜底命令，苹果用户会在两处卡住。
+
+### 改动
+
+- `ONBOARDING.md`：开头加跨平台声明；3.1 区分 `python3`（macOS/Linux）与 `py -3`（Windows）；3.4 补 uv 的三种安装方式（brew / 官方脚本 / winget），写明 macOS GUI 客户端读不到 shell PATH 的坑（`which uvx` 取绝对路径）；3.5 补 Zotero macOS `.app` 与 Connector 说明；常见坑加三条 macOS 条目
+- `scripts/check_setup.py`：`sys.platform == "darwin"` 时提示用 `python3`、GUI 找不到 uvx 的处理；MCP 探测路径补 macOS 的 Cursor 位置
+
+### 为什么加
+
+仓库要发给别人，对方可能是苹果电脑。核验四个脚本后确认无需改代码（Zotero 本机 API 23119 是跨平台能力，`uvx` 官方支持 macOS），但上手文档若不写清楚，macOS 用户会在 `python` 命令名和 GUI 客户端的 uvx PATH 上卡住，误导他以为流程不支持 Mac。
+
 ## [1.8.0] - 2026-12-10
 
 从"自己用"到"分享给别人用"：补上手引导与参考样例。**没有改阶段、没有改交接文件格式**，属于交付体验修订。

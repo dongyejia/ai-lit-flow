@@ -5,6 +5,8 @@
 - **你**：刚拿到仓库，照着配一遍。以后忘了某个 key 填在哪、某个开关在哪开，回来看第二节「私人信息替换对照表」和第五节「验收清单」就够。
 - **AI 助手**：用户把整个仓库目录发给你、或说"帮我配置/我刚拿到这个"，你按第一节的 SOP 一项一项引导，**一次只问一件事**。不要一次把十几项配置全倒给用户，也不要替他申请账号。
 
+**跨平台**：四个脚本是纯 Python 标准库，Windows / macOS / Linux 都能跑，不用改代码。配置步骤两边一致，只有两个命令名差异——macOS 用 `python3`（Windows 用 `python` 或 `py -3`），GUI 客户端找不到 `uvx` 时 macOS 用 `which uvx`、Windows 用 `where uvx` 取绝对路径。文中 Windows / macOS 专属处都已标注。
+
 读完之后回到 `README.md`「怎么拿走」决定要不要跟上游保持联系，再按 `SKILL.md` 第 0 步定线开跑。
 
 ---
@@ -82,7 +84,12 @@ python scripts/check_setup.py
 python --version
 ```
 
-看到 3.8 或更高就行。Windows 上如果 `python` 不识别，试 `py -3 --version`，后续命令把 `python` 换成 `py -3`。
+看到 3.8 或更高就行。命令名按系统来：
+
+- **macOS / Linux**：macOS 自带 Python 3，通常叫 `python3`。`python` 若指向旧的 Python 2 或不识别，全程用 `python3`（`python3 --version`、后面所有 `python scripts/...` 换成 `python3 scripts/...`）。
+- **Windows**：`python` 不识别时用 `py -3`，后续命令相应换成 `py -3`。
+
+四个脚本只用标准库，跨平台不需要改代码。
 
 ### 3.2 OpenAlex API key（建议配，不配也能跑）
 
@@ -136,7 +143,16 @@ curl "https://api.openalex.org/works?per-page=1&api_key=你的key"
 - **`--with "mcp<2"` 不能省。** paper-search-mcp 0.1.4 需要 mcp 1.x，直接 `uvx paper-search-mcp` 会报 `No module named 'mcp.server.fastmcp'`。
 - **`ZOTERO_LOCAL=true` 不能省。** 否则 zotero-mcp 会去找 Web API key，而这套流程走的是本机连接器，不需要 key。
 
-先确认 `uvx` 能用（`uvx --version`）。Windows 上如果客户端报"找不到命令"，把 `command` 换成 `uvx` 的绝对路径。配完重启客户端，确认工具列表里出现 `paper-search-mcp` 和 `zotero-mcp`。
+先确认 `uvx` 能用（`uvx --version`）。
+
+**装 uv**（两个 MCP 都靠它拉起，没装先装）：
+
+- macOS / Linux：`brew install uv`，或按官方脚本 `curl -LsSf https://astral.sh/uv/install.sh | sh`
+- Windows：`winget install astral-sh.uv`，或同一个官方脚本的 PowerShell 版
+
+**macOS 上一个高频坑**：终端里 `uvx` 能用，但 Claude Desktop / WorkBuddy 这类 GUI 客户端从 Finder 启动时读不到 shell 的 PATH，报"找不到命令"。解法是把 `command` 换成绝对路径——先 `which uvx` 拿到路径（Apple Silicon 常见 `/opt/homebrew/bin/uvx`，Intel 常见 `/usr/local/bin/uvx`），填进配置，例如 `"command": "/opt/homebrew/bin/uvx"`。Windows 同理，报找不到时用 `where uvx` 的结果替换。
+
+配完重启客户端，确认工具列表里出现 `paper-search-mcp` 和 `zotero-mcp`。
 
 ### 3.5 Zotero 桌面版
 
@@ -146,7 +162,7 @@ curl "https://api.openalex.org/works?per-page=1&api_key=你的key"
 2. 打开 Zotero → 设置 → 高级 → 找到**本机 API**（Local API），勾上"允许其他应用与本通信"。**这一步最容易漏**，不勾的话脚本连不上。
 3. 数据目录想放别处：设置 → 高级 → 文件和文件夹 → 改路径。改完 Zotero 会问是否迁移已有数据。
 4. 想让付费墙全文也能自动挂：再装浏览器插件 Zotero Connector，它带着你浏览器的机构登录态，能拿脚本拿不到的 PDF。这一步是手动点，脚本替不了。
-5. **保持 Zotero 运行**——脚本靠它本机的 23119 端口写库，关了就断。
+5. **保持 Zotero 运行**——脚本靠它本机的 23119 端口写库，关了就断。macOS 上 Zotero 是标准 `.app`，装到"应用程序"文件夹即可，本机 API 与 Windows 版行为一致；首次启动若被 Gatekeeper 拦，右键 → 打开。Connector 装 Chrome/Safari 版都行。
 
 验证（Zotero 开着时）：
 
@@ -208,6 +224,9 @@ python scripts/zotero_ingest.py <任一.bib> --dry-run   # 可选：先看灌库
 | 按中文刊名查撞到同名杂刊 | OpenAlex 里刊名不可靠 | 必须用 `--issns` 给 ISSN 白名单 |
 | `expand.py` 一堆 suspect | 跨学科引用被学科标签误判 | 看 `suspect_summary` 的干净子图，旧版 40% 阈值已废弃 |
 | `git push` 报 DNS / connectex | 本机网络问题 | 配代理或换 SSH，不是仓库的问题 |
+| （macOS）`python: command not found` 或 Python 2 | 系统没把 `python` 指向 Python 3 | 全程用 `python3 scripts/...` |
+| （macOS）终端 `uvx` 能用，GUI 客户端报找不到 | GUI 从 Finder 启动读不到 shell 的 PATH | `which uvx` 拿绝对路径填进 MCP 的 `command`，如 `/opt/homebrew/bin/uvx` |
+| （macOS）脚本终端能跑、AI 客户端里跑不了 | 客户端工作目录不对，相对路径找不到 `.env` | 确认客户端项目目录指到仓库根，或把 key 设成环境变量 |
 
 ---
 
