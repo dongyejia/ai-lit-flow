@@ -7,15 +7,18 @@ description: 五阶段 AI 文献工作流。当用户要做文献综述、找研
 
 一套五阶段的文献综述流程。核心不是工具，是**每阶段有一份交接文件、有一条跑通判定**。工具会过时，判定不会。
 
+**它同时是一份科研方法参考手册**：做别的科研任务时，不必走完五阶段，直接翻 `METHODS.md` 借用其中一节（换对象/换角度/换立场、三张表、反对文献正反互用、空跑判定、分步优先）。
+
 完整方法论在 `flow.md`，工具与阶段的对应在 `flow.yml`，文件格式规范在 `handoff.md`。
 
 ## 硬约束
 
-三条，任何情况下不破：
+四条，任何情况下不破：
 
 1. **不编文献。** 没有 DOI、查不到、记不清的，一律说"没找到"，不补一个看起来合理的题名或年份。这个错误比多做十小时检索严重。
 2. **不替人下判断。** 缺口够不够新、证据够不够硬、题目值不值得做，输出依据和反例，让人自己定。可以说"我认为"，必须同时给出"什么情况下我错"。
 3. **每阶段结束报跑通状态。** 按 `flow.yml` 里的 `done_when` 逐条对照，明确说"通过"或"卡在哪"。不报状态的阶段视为没做完。
+4. **分段跑，不一次跑完。** 每轮只推进一个阶段：产出该阶段交接文件 → 报 `done_when` 对照结果 → **停下等用户确认** → 确认后才进下一阶段。禁止在用户没点头时自动连跑两个以上阶段。唯一例外：用户明确说"一次跑完 / 全自动 / 别停"，且每个阶段的 `done_when` 都能当场对照。理由见 `flow.yml` 的 `execution.why`——打包跑出来的结果分不清是真结论还是模型填空。
 
 ## 第 -1 步：首次使用先看配置（只做一次）
 
@@ -27,51 +30,47 @@ description: 五阶段 AI 文献工作流。当用户要做文献综述、找研
 
 已经在正常跑某个具体题目、或 `notes/<题目>/line` 已存在时，**跳过这一步**——那是第 0 步之后的事，不要反复问配置。
 
-## 第 0 步：定线（每轮必做，不是可选）
+## 第 0 步：选工具层（每轮必做）
 
-这套流程有两条实现线，阶段和交接文件完全相同，只有工具不同：
+工具分两层，**默认先用 primary**，不要一上来就问免费还是付费：
 
-| 线 | 用什么 | 代价 |
+| 层 | 用什么 | 什么时候用 |
 |---|---|---|
-| `free` 免费线 | paper-search-mcp、Zotero、本仓库四个脚本 | 不花钱；第 3 阶段立场表要人读摘要填，第 4 阶段方法细节列留空 |
-| `paid` 付费线 | Undermind、ScienceSpace、Scite、Elicit、Research Rabbit | 要订阅；第 3、4 阶段可由官方 MCP 直接跑 |
+| `primary` | WorkBuddy 原生：deep-research、cnki-retrieval、飞书知识库、academic-citation-verification、academic-research-cn、lit-review-shaper、nature-paper-xray、research-map-generation、hf-papers-research-discovery | 默认。装了就直接用 |
+| `fallback` | 仓库自带：paper-search-mcp、Zotero、OpenAlex、四个脚本；付费工具 Undermind/Scite/Elicit | primary 缺能力（无账号、无接口、结果不够）时才降级 |
 
 判断顺序，不要跳：
 
 1. `notes/<题目>/line` 已存在 → 直接沿用，**不要重复问**
-2. 用户本轮说了「免费」「别花钱」「能自动跑」→ `free`
-3. 用户本轮说了「付费」「按课堂工具」「用 Scite 那条」→ `paid`
-4. 都没有 → **停下来问一句，等回答，不要先跑**
+2. 默认走 `primary`。先按 `flow.yml` 的 `stages[].tools.primary` 挑该阶段能用的 skill
+3. primary 里没有能完成该阶段的工具，或用户说"用仓库脚本 / 别用原生工具" → 降级 `fallback`
+4. 降级到 fallback 后，若用户没声明免费还是付费 → **停下来问一句**，等回答，不要先跑
 
-问的时候给一句话对比，不要让人去读文档：
+降级时在交付说明里写清"为什么降级"（哪个 primary 缺什么能力）。`line` 文件记录的是**实际用的层**：`primary`、`free` 或 `paid`。
 
-> 这轮走哪条线？免费线不花钱，第 3 阶段要你自己读摘要判立场；付费线按课堂那五个工具，Scite 能自动分好支持/反对，但要订阅。
-
-拿到回答后写进 `notes/<题目>/line`，就一行 `free` 或 `paid`。
-
-**换线随时可以。** 改 `line` 的值，在下一行追加原因和日期，**已跑通的交接文件不重做**，新线从下一个没跑通的阶段接。换线不损失进度的前提是两条线共用同一份文件格式，这一点不要破坏。
+**换层随时可以。** 改 `line` 的值，在下一行追加原因和日期，**已跑通的交接文件不重做**，从下一个没跑通的阶段接。换层不损失进度的前提是两层共用同一份文件格式，这一点不要破坏。
 
 ## 怎么工作
 
-每阶段只有两个动作：**读交接文件 → 干活**，或者**读不到 → 输出操作单**。
+每阶段只有两个动作：**读交接文件 → 干活**，或者**读不到 → 输出操作单**。干完停下报状态，等确认再进下一阶段（见硬约束第 4 条）。
 
-具体用哪套工具，看 `notes/<题目>/line` 的值，去 `flow.yml` 取对应的 `stages[].tools.free` 或 `tools.paid`。**不要混用**：免费线上不要调用付费工具，反之亦然。唯一的例外是 `scripts/` 下两个脚本，两线都用。
+工具按 `notes/<题目>/line` 的值决定：默认 `primary`，去 `flow.yml` 取 `stages[].tools.primary`；primary 缺能力才降级到 `tools.fallback.free` 或 `.paid`。**primary 能完成就不要叠加 fallback**，降级要写清原因。`scripts/` 下的脚本两层都能用。
 
-不要试图替用户操作网站（Undermind、Scite、ScienceSpace 等没有开放写接口）。缺数据时给一句精确的人工操作单，包含：去哪个站、输入什么、导出什么格式、存到哪里。
+不要试图替用户操作网站（Undermind、Scite、SciSpace 等没有开放写接口）。缺数据时给一句精确的人工操作单，包含：去哪个站、输入什么、导出什么格式、存到哪里。
 
 工作目录：`notes/<题目>/`，编号即阶段。
 
-| 阶段 | 交接文件 | 你在这一步做什么 | 两线差异 |
+| 阶段 | 交接文件 | 你在这一步做什么 | 工具差异（primary / fallback） |
 |---|---|---|---|
-| 1 找漏 | `01-gap.md` | 校验四段是否齐全；把缺口陈述改写成可证伪的形式；检查「可靠性自评」有没有写清"我可能只是没搜到" | 免费线用 paper-search-mcp 多源检索；付费线用 Undermind |
-| 2 建库 | `02-library.bib` | 解析条目，做库体检（冲突、方法来源、自我承认的局限、术语隔离、最弱一环） | 免费线靠 Zotero 导出后逐篇读；付费线可整库对话 |
-| 3 验证据 | `03-citations.csv` | 按 `stance` 分桶，指出哪些支撑其实是 `mentioning`，哪些论断没有存活 | **差异最大**：付费线由 Scite 直接给，免费线要人读摘要填 |
-| 4 结构化 | `04-matrix.csv` | 运行 `scripts/build_matrix.py` 出骨架，再指着空单元格问「这一格是没做，还是没报告」 | 免费线只出元数据骨架；付费线可由 Elicit 抽方法字段 |
-| 5 扩展 | `05-family.json` | 运行 `scripts/expand.py` 出族谱，标出上下游各代与旁支 | 基本无差异，两线都用脚本，结果比界面工具更可留
+| 1 找漏 | `01-gap.md` | 校验四段是否齐全；把缺口陈述改写成可证伪的形式；检查「可靠性自评」有没有写清"我可能只是没搜到" | primary: deep-research + cnki-retrieval；fallback: paper-search-mcp + zh_harvest |
+| 2 建库 | `02-library.bib` | 解析条目，做库体检（冲突、方法来源、自我承认的局限、术语隔离、最弱一环） | primary: 飞书知识库 + lit-review-shaper；fallback: Zotero + zotero_ingest |
+| 3 验证据 | `03-existence.csv` + `03-citations.csv` | 先核引文是否存在（存在性表），再按 `stance` 分桶（支持表），指出哪些支撑其实是 `mentioning` | primary: academic-citation-verification + academic-research-cn；fallback: OpenAlex 引用 + Scite |
+| 4 结构化 | `04-matrix.csv` | 定列（含"局限"列），出骨架，再指着空单元格问「这一格是没做，还是没报告」 | primary: lit-review-shaper + nature-paper-xray；fallback: build_matrix.py |
+| 5 扩展 | `05-family.json` | 出族谱/研究地图，标出上下游各代与旁支，出近一年新文献周报 | primary: research-map-generation + hf-papers；fallback: expand.py |
 
 ## 脚本
 
-四个脚本两线通用，不依赖第三方库，Python 3.8+：
+四个脚本两层通用（primary 缺能力降级到 fallback 时用），不依赖第三方库，Python 3.8+：
 
 ```bash
 # 阶段 4：从 BibTeX 生成矩阵骨架
@@ -106,7 +105,9 @@ python scripts/zotero_ingest.py notes/<题目>/02-library.bib             # 真�
 
 阶段 4 如果用户给的库里没有能承载缺口变量的列，用 `build_matrix.py --add-column <列名>` 补，可重复给。中文关键词模式用 `--keyword-groups "主题词表|方法词表"` 双词表交集，别用单个 OR 词表（实测 C 级噪声 90%）。OA 查询默认关闭，要全文直链再 `--with-oa`。
 
-阶段 3 走"没找到直接反驳"出口时，除了 CSV 末尾的 footer，必须确认同目录有 `03-evidence-note.md` 且含逐篇判定表（题名/DOI/判定依据）；只有 footer 不算验过。
+阶段 3 走"没找到直接反驳"出口时，除了 CSV 末尾的 footer，必须确认同目录有 `03-evidence-note.md` 且含逐篇判定表（题名/DOI/判定依据）；只有 footer 不算验过。另外，阶段 3 必须同时产出 `03-existence.csv`（引文存在性表：每条核过文献是否真实、出处能否查到），这是老师要求"引文存在性"和"论点支持"分开做的落地——只有 `03-citations.csv` 不算跑通。
+
+**这个仓库同时是一份科研方法参考手册。** 方法论（换对象/换角度/换立场、三张表、反对文献正反互用、空跑判定、分步优先）单独抽在 `METHODS.md`。做别的科研任务时，不必走完五阶段，按需调用其中一节即可。
 
 **两个脚本都会自动找 OpenAlex key**：先看环境变量 `OPENALEX_API_KEY`，再看 `PAPER_SEARCH_MCP_OPENALEX_API_KEY`，最后读仓库根 `.env` 或 `~/.config/paper-search-mcp/.env`。找不到 key 会打一行警告但继续跑——免 key 额度小、**无法翻页**，文献量大时必撞 429。遇到 429 时提醒用户去 https://openalex.org/settings/api 申请（免费）。
 
@@ -118,9 +119,10 @@ python scripts/zotero_ingest.py notes/<题目>/02-library.bib             # 真�
 
 ## 参考
 
-- `ARCHITECTURE.md` — 双线架构、线路判断规则、能力折损清单。**不确定走哪条线时先读这篇**
+- `METHODS.md` — 可复用的科研方法论速查。做别的科研任务、只想借用其中一节时读这篇
+- `ARCHITECTURE.md` — 两层工具架构、降级规则、能力折损清单。**不确定用 primary 还是 fallback 时先读这篇**
 - `flow.md` — 五阶段的完整说明、每阶段的常见塌方
-- `handoff.md` — 五个交接文件的字段规范与校验规则
+- `handoff.md` — 交接文件的字段规范与校验规则（阶段 3 有两份）
 - `prompts/1-5` — 每阶段可直接整段复制的指令
 - `templates/` — 矩阵表、选题卡、综述骨架
 - `AGENTS.md` — 更细的助手行为约定

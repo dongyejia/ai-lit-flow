@@ -7,7 +7,7 @@
 
 **跨平台**：四个脚本是纯 Python 标准库，Windows / macOS / Linux 都能跑，不用改代码。配置步骤两边一致，只有两个命令名差异——macOS 用 `python3`（Windows 用 `python` 或 `py -3`），GUI 客户端找不到 `uvx` 时 macOS 用 `which uvx`、Windows 用 `where uvx` 取绝对路径。文中 Windows / macOS 专属处都已标注。
 
-读完之后回到 `README.md`「怎么拿走」决定要不要跟上游保持联系，再按 `SKILL.md` 第 0 步定线开跑。
+读完之后回到 `README.md`「怎么拿走」决定要不要跟上游保持联系，再按 `SKILL.md` 第 0 步选工具层开跑。
 
 ---
 
@@ -25,7 +25,7 @@
 
 ### 按顺序做，一次一步
 
-**第 0 步 · 定线。** 先问"这轮走免费线还是付费线"，给一句人话对比（原文在 `SKILL.md` 第 0 步，直接引用）。用户在本轮已经说了"免费/别花钱"或"付费/按课堂来"，就别问，直接记下来。线路决定后面配什么：免费线只配第三节，付费线配第四节。
+**第 0 步 · 选工具层。** 默认走 primary（WorkBuddy 原生 skill），不需要问。只有当用户明确说"用仓库脚本/别用原生工具"或 primary 缺能力要降级时，才确认走免费还是付费（原文在 `SKILL.md` 第 0 步）。primary 层只要装了 skill 就能用，不必配 key；免费线配第三节，付费线配第四节。
 
 **第 1 步 · 跑自检，把结果说成人话。** 执行：
 
@@ -66,7 +66,7 @@ python scripts/check_setup.py
 | Zotero 本机 API 开关 | 默认关闭 | 打开 | Zotero 设置 → 高级 → 本机 API | 灌库脚本连不上 Zotero |
 | 中文刊 ISSN 白名单 | 文档示例里的 `0439-755X,1671-3710` | 你学科核心刊的 ISSN | `scripts/zh_harvest.py` 的 `DEFAULT_ISSN`；或每次命令行 `--issns` | 中文侧可信度 A 覆盖不到你的领域 |
 | 矩阵表的列 | 按实验研究设计的列（自变量、因变量、效应量） | 你学科的维度 | `templates/literature-matrix.csv`，或用 `build_matrix.py --add-column` | 填完矩阵发现缺口变量在表上没有格子 |
-| 工具清单 | `flow.yml` 里免费/付费两条线的工具 | 你实际能用的 | `flow.yml` 的 `tools.free` / `tools.paid` | 照着调一个你没订阅的工具，卡死 |
+| 工具清单 | `flow.yml` 里 primary / fallback 两层工具 | 你实际能用的 | `flow.yml` 的 `tools.primary` / `tools.fallback` | 照着调一个你没装的工具，卡死 |
 | 工作目录 | `notes/<题目>/` | 不用换，直接建 | 本地 `notes/` | — |
 | 两套参考样例 | `examples/` | 不用换，只读 | — | — |
 
@@ -187,10 +187,10 @@ python scripts/zotero_ingest.py <任一.bib> --dry-run   # 可选：先看灌库
 付费线的工具没有开放写接口，本仓库**不替你操作网站**，也不内置它们的 MCP 配置——因为各家的接入方式会变，写死在这里半年就过期。原则：
 
 - 你订阅了哪个工具，就去它的官方文档找 MCP 接入方式，接到你的 AI 客户端。
-- 接好后打开 `flow.yml`，把没订阅的工具从 `tools.paid` 里删掉，**别改 `stages` 的结构**。
-- 每个阶段只用一条线的工具，不要混。两条线唯一共用的是 `scripts/` 下的脚本。
+- 接好后打开 `flow.yml`，把没订阅的工具从 `tools.fallback.paid` 里删掉，**别改 `stages` 的结构**。
+- 默认先用 `tools.primary`（原生 skill）；primary 缺能力才降级 fallback。降级时写清原因。
 
-最省钱的组合：免费线跑阶段 1、4、5，只在阶段 3 用一次付费工具拿 citation statement。详见 `ARCHITECTURE.md`「双线在哪里分叉与汇合」。
+最省事的组合：primary 跑阶段 1、2、4、5（原生 skill 能承担），只在某阶段 primary 缺中文库或引文语境时降级 fallback。详见 `ARCHITECTURE.md`「两层工具的定义」。
 
 ---
 

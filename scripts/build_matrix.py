@@ -2,7 +2,7 @@
 """阶段 4 · 结构化（元数据部分）。
 
 读 02-library.bib，用 OpenAlex 补齐元数据，生成 04-matrix.csv 的骨架。
-分析类字段（研究问题、设计、效应量、支持/反对）留空——那是要读原文填的，
+分析类字段（研究问题、设计、效应量、局限、支持/反对）留空——那是要读原文填的，
 空着的格子本身就是缺口候选。
 
 用法:
@@ -38,7 +38,7 @@ COLUMNS = [
     "id", "doi", "year", "author", "title", "journal",
     "research_question", "population", "sample_size", "design",
     "manipulation", "dose_level", "experience_years",
-    "main_result", "effect_size", "supports", "opposes",
+    "main_result", "effect_size", "limitation", "supports", "opposes",
     "method_borrowable", "my_note",
 ]
 # 脚本只填前六列，其余留空等人工

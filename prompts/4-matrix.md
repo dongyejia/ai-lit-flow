@@ -6,6 +6,10 @@
 
 先想清楚列，再用工具抽。列错了，抽得再快也是白抽。
 
+**五字段是底线：研究问题、样本、方法、结论、局限。** 模板已含这五类列（`research_question`、`population`/`sample_size`、`design`/`manipulation`、`main_result`/`effect_size`、`limitation`）。其中 `limitation`（局限）是必填——原文写了就摘一句，没写填"未报告"，不要用你自己的评价冒充作者的局限。
+
+优先用 `lit-review-shaper` 出归类矩阵，单篇补字段用 `nature-paper-xray`；不可用时才降级到 `build_matrix.py`（见 `flow.yml` 阶段 4）。
+
 **定列第一步：把阶段 1 的缺口变量搬进表。** 打开 `01-gap.md`，把缺口拆成 A（自变量）、B（因变量）、M（调节），逐问"哪列记文献对 A 的处理"。模板 19 列里没有就用脚本补：
 
 ```bash
@@ -58,7 +62,11 @@ python scripts/build_matrix.py notes/题目/02-library.bib \
 
 ## 产出
 
-`notes/<题目>/matrix.csv`，以及一段不超过 300 字的"分布判断"：这批文献整体在做什么、共同盲区在哪、你的题目落在哪个空格上。
+`notes/<题目>/04-matrix.csv`，以及一段不超过 300 字的"分布判断"：这批文献整体在做什么、共同盲区在哪、你的题目落在哪个空格上。
+
+## 停在这里
+
+矩阵填完、`limitation` 列补齐、对照 `done_when` 报过状态之后，**停下**。让用户看"哪几个格子是空的、哪个空格就是你的缺口"，确认后再进阶段 5。
 
 ## 常见问题
 

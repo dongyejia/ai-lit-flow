@@ -17,6 +17,19 @@ ENV_KEYS = ["OPENALEX_API_KEY", "PAPER_SEARCH_MCP_OPENALEX_API_KEY",
             "PAPER_SEARCH_MCP_UNPAYWALL_EMAIL", "PAPER_SEARCH_MCP_CORE_API_KEY",
             "PAPER_SEARCH_MCP_SEMANTIC_SCHOLAR_API_KEY", "PAPER_SEARCH_MCP_DOAJ_API_KEY"]
 
+# primary 层（WorkBuddy 原生）需要装好的 skill。缺哪个就提示装哪个，
+# 但 primary 缺了不等于跑不动——会自动降级到 fallback 脚本。
+PRIMARY_SKILLS = {
+    "deep-research": "阶段1 找漏",
+    "cnki-retrieval": "阶段1 中文检索",
+    "academic-research-cn": "阶段1/3 检索与判定",
+    "lit-review-shaper": "阶段2/4 归类矩阵",
+    "academic-citation-verification": "阶段2/3 引文核验",
+    "nature-paper-xray": "阶段4 单篇精读",
+    "research-map-generation": "阶段5 研究地图",
+    "hf-papers-research-discovery": "阶段5 新文献雷达",
+}
+
 
 def parse_env(path):
     out = {}
@@ -66,6 +79,26 @@ def find_mcp_configs():
     return found
 
 
+def find_skill_dirs():
+    """常见客户端的 skill 安装目录，存在才返回。"""
+    cands = [
+        Path.home() / ".workbuddy" / "skills",
+        Path.home() / ".claude" / "skills",
+        Path.home() / ".cursor" / "skills",
+    ]
+    return [p for p in cands if p.is_dir()]
+
+
+def installed_skills():
+    names = set()
+    for d in find_skill_dirs():
+        try:
+            names.update(x.name for x in d.iterdir() if x.is_dir())
+        except OSError:
+            pass
+    return names
+
+
 def line(label, ok, hint=""):
     mark = "[OK]  " if ok else "[MISS]"
     # 提示语只在缺失时显示，避免就绪项读起来像警告
@@ -87,8 +120,19 @@ def main():
     missing = [s for s in scripts if not (REPO / "scripts" / s).exists()]
     line("四个脚本齐全", not missing, "缺 " + ", ".join(missing) if missing else "")
 
-    # 配置
-    print("\n-- 凭据（只看是否设置） --")
+    # primary 层：WorkBuddy 原生 skill
+    print("\n-- primary 层（原生优先，装了即用） --")
+    skills = installed_skills()
+    if not find_skill_dirs():
+        print("[INFO] 没找到常见 skill 目录；若你的客户端支持 skill，确认装到 ~/.workbuddy/skills")
+    missing_skills = [s for s in PRIMARY_SKILLS if s not in skills]
+    for s, use in PRIMARY_SKILLS.items():
+        line(f"{s}（{use}）", s in skills, "未装；可降级 fallback，或去技能市场装")
+    if missing_skills:
+        print(f"[INFO] primary 缺 {len(missing_skills)} 个；缺了不影响跑，会自动降级到 fallback 脚本")
+
+    # fallback 层：凭据
+    print("\n-- 凭据（fallback 免费线用，只看是否设置） --")
     vals = config_sources()
     line("OpenAlex key", bool(vals["OPENALEX_API_KEY"] or vals["PAPER_SEARCH_MCP_OPENALEX_API_KEY"]),
          "未配则无法翻页，批量遍历会 429")
@@ -129,17 +173,18 @@ def main():
     line("Zotero 本机 API", ok,
          "开着且本机 API 开关已勾才通；只做找漏/矩阵可跳过" if not ok else "")
 
-    # 线路
+    # 工作区
     print("\n-- 工作区 --")
     notes = REPO / "notes"
     lines = sorted(p for p in notes.iterdir() if p.is_dir()) if notes.exists() else []
     if lines:
         print(f"[INFO] notes/ 下有 {len(lines)} 个题目目录")
     else:
-        print("[INFO] notes/ 还是空的——第一次跑先按 SKILL.md 第 0 步定线")
+        print("[INFO] notes/ 还是空的——第一次跑先按 SKILL.md 第 0 步选工具层")
 
     print("\n=== 下一步 ===")
-    print("把缺失项按 ONBOARDING.md 第三节的顺序配一遍；免费线里只有 Python 是硬门槛。")
+    print("primary 层只要装了 skill 就能用；缺的 skill 去技能市场装，或让它自动降级 fallback。")
+    print("fallback 免费线里只有 Python 是硬门槛，其余凭据按 ONBOARDING.md 第三节配。")
     print("配完重跑本脚本确认。详细引导让 AI 读 ONBOARDING.md 第一节。\n")
 
 

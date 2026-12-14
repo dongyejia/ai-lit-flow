@@ -1,6 +1,6 @@
 # 架构说明
 
-这份文档说明整套流程是怎么搭起来的：哪些东西固定不变，哪些可以替换，两条线在哪里分叉、在哪里汇合。
+这份文档说明整套流程是怎么搭起来的：哪些东西固定不变，哪些可以替换，两层工具在哪里分叉、在哪里汇合。
 
 其他文档分工：`flow.md` 讲每个阶段怎么做，`flow.yml` 是机器可读的配置，`handoff.md` 定交接文件的格式。这篇讲的是它们之间的关系。
 
@@ -8,7 +8,7 @@
 
 ## 一句话
 
-**同一套阶段，两条实现线。线可以换，阶段和判定标准不能换。**
+**同一套阶段，两层工具。层可以换，阶段和判定标准不能换。**
 
 ```
                     ┌──────────── 不变层 ────────────┐
@@ -18,35 +18,29 @@
                     ┌───────────────┴────────────────┐
                     │                                │
               ┌─────▼─────┐                    ┌─────▼─────┐
-              │  免费线    │                    │  付费线    │
-              │  free     │                    │  paid     │
+              │  primary  │                    │ fallback  │
+              │ 原生优先   │                    │  备选      │
               ├───────────┤                    ├───────────┤
-              │ 开放数据   │                    │ 订阅工具   │
-              │ 本地脚本   │                    │ 官方 MCP   │
+              │ WorkBuddy │                    │ 免费脚本   │
+              │ 原生 skill │                    │ 付费订阅   │
               └───────────┘                    └───────────┘
 ```
 
 ---
 
-## 为什么分成两条线
+## 为什么分两层
 
-**原因一：付费墙是真实门槛，不是借口。**
+**原因一：原生工具最省配置，且是老师点名的方向。**
 
-课堂指定的五个工具里，Scite 的 citation statement 分类、Elicit 的全文抽取、Undermind 的语义机制检索，都要订阅才能稳定用。一次课程作业为此买三份订阅不划算。假装它们免费，等于让流程对大多数人不可用。
+老师课上给的五步六工具之外，还点名了一批 WorkBuddy 原生平替——deep research、文献检索 skill、飞书知识库、scholar forge、literature review skill、HF papers、roadmap diagram。这些在本机装好就能用，不需要申请 key、不需要桥接。所以默认先走它们。
 
-**原因二：两条线共用交接文件，换线不损失进度。**
+**原因二：原生工具会缺能力，必须留退路。**
 
-这是设计上最关键的一条。两条线产出的 `01-gap.md`、`02-library.bib`、`03-citations.csv` 格式完全一样。所以：
-
-- 免费线跑到第 3 阶段发现立场表填不动，改用付费线补这一段，前面两阶段的成果直接沿用
-- 付费线跑到一半订阅到期，退回免费线继续，脚本不用改
-- 两个人合作，一人用免费线一人用付费线，文件能互相接
-
-如果两条线各有各的文件格式，这个架构就不成立。
+原生 skill 在中文库覆盖、引文语境、全文抽取上不一定够。这时降到仓库自带的脚本（paper-search-mcp、Zotero、OpenAlex、四个脚本），零成本、可复现、可版本化。两者共用交接文件，换层不损失进度。
 
 **原因三：能力折损要说出来，不能假装等价。**
 
-免费线在三个地方确实更弱。写清楚弱在哪，比让使用者自己撞墙好。
+每层各有弱项。写清楚弱在哪，比让使用者自己撞墙好。
 
 ---
 
@@ -58,25 +52,39 @@
 |---|---|---|
 | 阶段 | 找漏 → 建库 → 验证据 → 结构化 → 扩展，顺序固定 | `flow.yml` 的 `stages[].id` / `order` |
 | 判定 | 每阶段的 `done_when`，一句话，可当场对照 | `flow.yml` 的 `stages[].done_when` |
-| 交接 | 五个文件的文件名、位置、最小字段 | `handoff.md` |
+| 交接 | 交接文件的文件名、位置、最小字段（阶段 3 有两份） | `handoff.md` |
 
 ## 可变的三样东西
 
 | | 内容 | 改哪里 |
 |---|---|---|
 | 工具 | 每阶段用哪些工具 | `flow.yml` 的 `stages[].tools` |
-| 通道 | 工具以什么方式接入（MCP / API / 脚本 / 人工） | 同上，`channel` 字段 |
-| 线路 | 整轮跑哪条线 | 运行时决定，不改文件 |
+| 通道 | 工具以什么方式接入（skill / MCP / API / 脚本 / 人工） | 同上，`channel` 字段 |
+| 层 | 整轮先用 primary 还是直接 fallback | 运行时决定，记进 `notes/<题目>/line` |
 
 **换工具不需要改文档。** 只改 `flow.yml` 里 `tools` 下面的条目，再在 `CHANGELOG.md` 记一行。`flow.md` 和 `handoff.md` 一个字都不用动。
 
 ---
 
-## 两条线的定义
+## 两层工具的定义
 
-### 免费线 `free`
+### primary：WorkBuddy 原生（默认）
 
-不用任何付费订阅，只用开放接口和本地脚本。
+装好即用，不需要申请 key。每阶段对应的原生能力：
+
+| 阶段 | primary 工具 | 能力 |
+|---|---|---|
+| 1 找漏 | `deep-research`、`cnki-retrieval`、`nature-academic-search` / `academic-research-cn` | 语义深挖难搜文献；知网中文检索；按领域模板批量检索 |
+| 2 建库 | 飞书知识库、`lit-review-shaper`、`academic-citation-verification` | 整库对话找冲突；归类出矩阵；核对元数据补 DOI |
+| 3 验证据 | `academic-citation-verification`、`academic-research-cn` | 引文存在性表；支持/反对/竞争解释分桶 |
+| 4 结构化 | `lit-review-shaper`、`nature-paper-xray` / `nature-reader` | 五字段归类矩阵；单篇精读补样本量、操控参数、局限 |
+| 5 扩展 | `research-map-generation`、`hf-papers-research-discovery` | 研究地图（主线/分支）；新文献周报（偏 AI/ML） |
+
+`hf-papers-research-discovery` 偏 AI/ML 前沿；非 AI 题目改用 `research-map-generation` 的时间切片。
+
+### fallback 之一：免费线 `free`
+
+primary 缺能力时，不用任何付费订阅，只用开放接口和本地脚本。
 
 - 检索：`paper-search-mcp` 聚合二十余个开放源（arXiv、PubMed、OpenAlex、Crossref、Semantic Scholar、CORE、Zenodo、HAL、SSRN、OpenReview、DOAJ 等）
 - 建库：Zotero 本地库 + `zotero-mcp`；`scripts/zotero_ingest.py` 可把 BibTeX 批量灌进去并自动挂 OA 全文
@@ -86,104 +94,76 @@
 
 需要的凭据全部免费，详见下文「免费线要申请的凭据」。
 
-### 付费线 `paid`
+### fallback 之二：付费线 `paid`
 
-严格按课堂指定的工具，能接 MCP 的自动，不能的给人工操作单。
+primary 不可用且愿意订阅时，按课堂指定的工具，能接 MCP 的自动，不能的给人工操作单。
 
 | 阶段 | 指定工具 | 接入方式 |
 |---|---|---|
 | 1 找漏 | Undermind | 官方远程 MCP，OAuth PKCE，需 `mcp-remote` 桥接 |
-| 2 建库 | ScienceSpace（名字存疑，见下） | 人工导出 BibTeX |
+| 2 建库 | SciSpace（ScienceSpace，名字存疑） | 人工导出 BibTeX |
 | 3 验证据 | Scite | 官方 MCP，`stance` 直接返回 |
 | 4 结构化 | Elicit | 官方 API + 官方 MCP |
 | 5 扩展 | Research Rabbit | 无 API，人工操作 |
 
-**一个反直觉的点：付费线的自动化程度不一定更低。** 因为 Scite 和 Elicit 都提供官方 MCP，第 3、4 阶段在付费线上反而是机器直接调；而免费线第 3 阶段必须人读摘要填 `stance`。所以两条线的差别不在"谁更自动"，而在**花钱买的是独家数据和判断质量**。
+**一个反直觉的点：付费 fallback 的自动化程度不一定更低。** 因为 Scite 和 Elicit 都提供官方 MCP，第 3、4 阶段在付费线上反而是机器直接调；而免费 fallback 第 3 阶段必须人读摘要填 `stance`。所以两条 fallback 线的差别不在"谁更自动"，而在**花钱买的是独家数据和判断质量**。
 
 **一处待核**：课堂录音里这个工具名转写出现三种写法（science pace / science space / 善意），按字面可能是 `ScienceSpace`，但 GitHub 上搜不到对应的官方项目。功能描述（整库对话、文献综述）与 `SciSpace`（原 Typeset）吻合，而 SciSpace 没有开放 API。使用付费线时请与授课人确认到底是哪一个，`flow.yml` 里两个名字都列了。
 
 ---
 
-## 五阶段 × 双线矩阵
+## 五阶段 × 三层矩阵
 
 标 ⚠ 的是能力有实质下降的位置。
 
-| 阶段 | 免费线 | 付费线 | 差异 |
-|---|---|---|---|
-| 1 找漏 | paper-search-mcp 多源检索 | Undermind 语义检索 | ⚠ 聚合检索按关键词匹配，不做"这条机制没人验证过"的判断 |
-| 2 建库 | Zotero + zotero-mcp | ScienceSpace / SciSpace | ⚠ 整库对话能问出"哪两篇结论冲突"，本地只能逐篇读 |
-| 3 验证据 | OpenAlex 引用列表 + 模型判立场 | Scite MCP 直接给 `stance` | ⚠⚠ 差异最大。开源数据只有"谁引了"，没有"怎么引" |
-| 4 结构化 | `build_matrix.py` + 模型读摘要 | Elicit 全文抽取 | ⚠ 元数据列能自动填，方法细节列抽不出 |
-| 5 扩展 | `expand.py` 双向两代 | Research Rabbit | 免费线更好：可批量、可版本化、可重跑 |
+| 阶段 | primary（原生） | fallback 免费 | fallback 付费 | 差异 |
+|---|---|---|---|---|
+| 1 找漏 | deep-research + cnki-retrieval | paper-search-mcp 多源 | Undermind | ⚠ 聚合检索按关键词匹配，不做"这条机制没人验证过"的判断 |
+| 2 建库 | 飞书知识库 + lit-review-shaper | Zotero + zotero-mcp | SciSpace | ⚠ 整库对话能问出"哪两篇结论冲突"，本地只能逐篇读 |
+| 3 验证据 | academic-citation-verification + academic-research-cn | OpenAlex 引用 + 模型判立场 | Scite MCP | ⚠⚠ 差异最大。开源数据只有"谁引了"，没有"怎么引" |
+| 4 结构化 | lit-review-shaper + nature-paper-xray | build_matrix.py + 模型读摘要 | Elicit 全文抽取 | ⚠ 元数据列能自动填，方法细节与局限列抽不出 |
+| 5 扩展 | research-map-generation + hf-papers | expand.py 双向两代 | Research Rabbit | 免费线更好：可批量、可版本化、可重跑 |
 
-`⚠⚠` 的意思是：这一步在免费线上必须留出人工时间，不要指望脚本跑完就能填。
+`⚠⚠` 的意思是：这一步在 fallback 免费线上必须留出人工时间，不要指望脚本跑完就能填。
 
 ---
 
-## 线路怎么定
+## 工具层怎么定
 
-### 第 0 步：确定线路（每轮必做）
+### 默认 primary，不够才降级
 
-这一步在阶段 1 之前，是整套流程唯一的强制询问点。
+1. `notes/<题目>/line` 已存在 → 直接沿用
+2. 默认按 `stages[].tools.primary` 挑该阶段能用的 skill
+3. primary 里没有能完成该阶段的工具，或用户说"用仓库脚本" → 降级 `fallback`
+4. 降级到 fallback 后，用户没声明免费/付费 → **停下来问一句**
 
-判断顺序：
+降级时写清"为什么降级"（哪个 primary 缺什么能力）。`line` 记录实际用的层：`primary` / `free` / `paid`。
 
-1. `notes/<题目>/line` 文件已存在 → 直接沿用，不再问
-2. 用户本轮明确说了"免费" / "别花钱" / "能自动跑" → `free`
-3. 用户本轮明确说了"付费" / "按课堂工具" / "用 Scite 那条" → `paid`
-4. 都没有 → **停下来问一句**，不往下走
+### 中途换层
 
-询问时给一句话对比，不要让人去读文档：
+允许，随时。规则只有一条：**已完成的交接文件不重做**。换层后从下一个没跑通的阶段开始接。
 
-> 这轮走哪条线？免费线不花钱，第 3 阶段（验证据）需要你人工读摘要判立场；付费线按课堂指定的五个工具，Scite 能自动分好支持/反对，但要订阅。
-
-得到回答后，写进 `notes/<题目>/line`，内容就一行：
-
-```
-free
-```
-
-或
-
-```
-paid
-```
-
-### 中途换线
-
-允许，随时。规则只有一条：**已完成的交接文件不重做**。
-
-换线后，新的线从下一个没跑通的阶段开始接。例：免费线跑完 1、2，第 3 阶段读不动摘要，换付费线，则 1、2 的文件继续用，只重做第 3 阶段。
-
-换线时改 `notes/<题目>/line` 的值，并在文件末尾追加一行换线原因和日期：
-
-```
-paid
-2026-12-10 换线：第 3 阶段摘要判断准确率太低，改用 Scite
-```
-
-### 两条线混合
+### 两层混合
 
 允许，而且往往是实际最优解。典型组合：
 
-- 免费线跑 1、4、5（零成本，脚本能承担）
-- 付费线只跑第 3 阶段（唯一需要付费买独家数据的地方）
-- 第 2 阶段两条线都不花钱，用 Zotero；免费线还能用 `zotero_ingest.py` 顺手把 OA 全文拉下来
-
-这个组合下整套流程只有一个付费点，且只在"验证关键论断"时才需要。
+- primary 跑 1、2、4、5（原生 skill 能承担）
+- 某一阶段 primary 缺中文库或引文语境，降级 fallback 免费线补那一段
+- 第 3 阶段若确实要引文语境的独家数据，才考虑 fallback 付费线
 
 ---
 
-## 四类通道
+## 五类通道
 
 `flow.yml` 里每个工具都标了 `channel`，含义固定：
 
 | 通道 | 含义 | 谁能用 | 需要什么 |
 |---|---|---|---|
+| `skill` | WorkBuddy 内置能力或技能市场 skill | AI 助手 | 已安装 |
 | `mcp` | 有 MCP 服务器，AI 可直接调用 | AI 助手 | 服务器地址与鉴权 |
 | `api` | 有 HTTP 接口，脚本可调 | 脚本 | key 或免 key |
 | `script` | 仓库自带脚本，本地执行 | 脚本 | Python 3.8+ |
-| `manual` | 只能人工在网页操作 | 人 | 账号 |
+| `manual` | 只能人工在网页/客户端操作 | 人 | 账号 |
 
 **`manual` 不是缺陷，是事实。** Research Rabbit 和 SciSpace 都没有开放接口，任何声称能自动操作它们的方案都不可靠。这类工具的正确用法是：人操作完导出文件，交给下游。
 

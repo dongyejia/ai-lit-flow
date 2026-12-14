@@ -1,4 +1,4 @@
-version: 2
+version: 3
 updated: 2026-12
 last_verified: 2026-12
 note: >-
@@ -8,15 +8,36 @@ note: >-
 
 architecture: ARCHITECTURE.md
 handoff_spec: handoff.md
+methods: METHODS.md
 
-# ── 两条线 ────────────────────────────────────────────────
-# 跑之前先定线，规则见 ARCHITECTURE.md「线路怎么定」。
-# 两条线共用同一套交接文件，所以中途可以换线，已完成的阶段不重做。
+# ── 执行节奏：分段跑，不一次跑完（硬约束）──────────────────
+# 老师的原则：先逐步跑通、保存中间结果，再考虑打包循环。
+# 一次性跑完五阶段，任一环出错都定位不到，且容易"空跑"。
+execution:
+  mode: staged
+  rule: 每次只跑一个阶段；产出该阶段交接文件后停下，报 done_when 对照结果，等用户确认再进下一阶段。
+  forbid: 禁止在用户未确认时自动连跑两个以上阶段。
+  allow_full_run_if: 用户明确说"一次跑完 / 全自动 / 别停"，且每个阶段的 done_when 都能当场对照。
+  why: 分步能看见每一步得到什么、依据在哪；打包跑出来的结果分不清是真结论还是模型填空。
 
+# ── 工具优先级：WorkBuddy 原生优先，仓库现有工具备选 ─────────
+# 每个阶段 tools 分两层：
+#   primary  老师点名的 WorkBuddy 原生能力（deep research、文献检索 skill、
+#            飞书知识库、scholar forge / academic research skills、
+#            literature review skill / 文献解读、HF papers + roadmap diagram）
+#   fallback 仓库自带工具（脚本 / MCP / OpenAlex / Zotero 等），primary 不可用时用
+# ima 知识库不用，知识库一律用飞书（用户指定）。
+tool_policy:
+  order: [primary, fallback]
+  switch_rule: primary 能完成该阶段就不要再叠加 fallback；primary 缺能力（无账号/无接口/结果不够）时才降级到 fallback，并在交付说明里写清"为什么降级"。
+  note: 两层产出的交接文件格式完全一致，换层不换阶段、不重做已完成阶段。
+
+# ── 两条线（仅约束 fallback 层）─────────────────────────────
+# primary 层不分线。只有降到 fallback 时，才按免费/付费选工具。
 lines:
   free:
-    name: 免费线
-    summary: 只用开放接口与本地脚本，零订阅成本
+    name: 免费线（fallback）
+    summary: primary 不可用时，只用开放接口与本地脚本，零订阅成本
     requires:
       - OpenAlex 免费 key（不申请会撞 429）
       - Unpaywall 邮箱（不填则该源不启用）
@@ -26,8 +47,8 @@ lines:
       - 第 3 阶段 stance 由模型猜，必须人工抽检 30% 以上
       - 第 4 阶段只出元数据骨架，方法细节列留空
   paid:
-    name: 付费线
-    summary: 严格按课堂指定的五个工具，能接 MCP 的自动跑
+    name: 付费线（fallback）
+    summary: primary 不可用且愿意订阅时，按课堂指定的订阅工具
     requires:
       - Undermind 账号（OAuth PKCE，需 mcp-remote 桥接刷新令牌）
       - Scite Premium 或 Enterprise（MCP 才可用）
@@ -36,11 +57,12 @@ lines:
     note: 付费线自动化程度不一定更低，花钱买的是独家数据和判断质量
 
 # ── 五阶段 ────────────────────────────────────────────────
-# channel: mcp | api | script | manual
-#   mcp    有服务器，AI 可直接调
-#   api    有 HTTP 接口，脚本可调
-#   script 仓库自带脚本，本地执行
-#   manual 只能人工在网页操作，产出文件后交给下游
+# channel: skill | mcp | api | script | manual
+#   skill   WorkBuddy 内置能力/技能市场 skill，AI 直接调用
+#   mcp     有服务器，AI 可直接调
+#   api     有 HTTP 接口，脚本可调
+#   script  仓库自带脚本，本地执行
+#   manual  只能人工在网页/客户端操作，产出文件后交给下游
 
 stages:
   - id: gap
@@ -53,31 +75,56 @@ stages:
     output: 一句可被证伪的缺口陈述
     done_when: 能说出 A 与 B 之间的哪条具体机制没人验证过，并说明这个"没人做过"是怎么排除掉的——检索了哪个库、该库对本领域覆盖够不够、零结果里哪几组是检索式太严造成的假零
     tools:
-      free:
-        - name: paper-search-mcp
+      primary:
+        - name: deep-research
           role: 主力
+          channel: skill
+          skill_id: deep-research
+          strength: 把研究问题写成一句话交给它，沿语义深挖难搜的文献，不依赖关键词命中
+          how: 只给研究问题与"记录检索来源和方式"的要求，不要让它直接抛结论
+        - name: cnki-retrieval（知网检索）
+          role: 中文主力
+          channel: skill
+          skill_id: cnki-retrieval
+          strength: 知网中文检索，补 OpenAlex 覆盖不到的中文核心刊
+          how: 按 skill 说明给检索式，校园网登录态下跑；未登录时只到题录级
+        - name: nature-academic-search / academic-research-cn
+          role: 外文与中文增强检索
+          channel: skill
+          skill_id: nature-academic-search
+          strength: 学术检索类 skill，适合按领域模板批量检索并输出检索来源清单
+          how: 按 skill 说明填题目与关键词，输出检索来源清单
+        - name: 飞书知识库（检索记录归档）
+          role: 记录
           channel: mcp
-          strength: 一次并发查二十余个开放源并去重，免费优先
-          limit: 按关键词与字段匹配，不判断机制是否被验证过
-        - name: 关键词矩阵人工检索
-          role: 兜底
-          channel: manual
-          how: 关键词两两组合逐组检索，记录零结果的组合，那些组合就是候选缺口
-        - name: scripts/zh_harvest.py
-          role: 中文补充
-          channel: script
-          how: 按 ISSN 白名单拉中文刊全量再本地筛，或按 --keyword-groups 双词表交集跨库探；同时输出待取全文清单
-          strength: 绕开中文分词差的弱点（本地子串匹配是精确的），双词表交集把关键词模式的 C 级噪声压下来
-          limit: 只到题录级。中文刊名在 OpenAlex 不可靠，必须用 ISSN；题名常是英文译名，关键词要中英都给；CNKI/万方无开放接口
-          note: OA 链接查询默认关闭（1200 条要 8 分钟以上），要全文直链再 --with-oa；覆盖缺口要写进 01-gap.md 的可靠性自评
-      paid:
-        - name: Undermind
-          role: 主力
-          channel: mcp
-          endpoint: https://mcp.undermind.ai/mcp
-          bridge: npx mcp-remote  # access token 1 小时，refresh 每次轮换
-          strength: 沿语义找机制，题目很窄时仍能搜出东西
-          swap_if: 额度耗尽 / 中文文献支持差
+          strength: 飞书连接器已接，检索来源与零结果组合可直接存进飞书文档
+          how: 把 deep-research / cnki-retrieval 的检索来源与零结果组合存进飞书文档，供阶段 3 复核
+      fallback:
+        free:
+          - name: paper-search-mcp
+            role: 主力
+            channel: mcp
+            strength: 一次并发查二十余个开放源并去重，免费优先
+            limit: 按关键词与字段匹配，不判断机制是否被验证过
+          - name: 关键词矩阵人工检索
+            role: 兜底
+            channel: manual
+            how: 关键词两两组合逐组检索，记录零结果的组合，那些组合就是候选缺口
+          - name: scripts/zh_harvest.py
+            role: 中文补充
+            channel: script
+            how: 按 ISSN 白名单拉中文刊全量再本地筛，或按 --keyword-groups 双词表交集跨库探；同时输出待取全文清单
+            strength: 绕开中文分词差的弱点（本地子串匹配是精确的），双词表交集把关键词模式的 C 级噪声压下来
+            limit: 只到题录级。中文刊名在 OpenAlex 不可靠，必须用 ISSN；题名常是英文译名，关键词要中英都给；CNKI/万方无开放接口
+            note: OA 链接查询默认关闭（1200 条要 8 分钟以上），要全文直链再 --with-oa；覆盖缺口要写进 01-gap.md 的可靠性自评
+        paid:
+          - name: Undermind
+            role: 主力
+            channel: mcp
+            endpoint: https://mcp.undermind.ai/mcp
+            bridge: npx mcp-remote  # access token 1 小时，refresh 每次轮换
+            strength: 沿语义找机制，题目很窄时仍能搜出东西
+            swap_if: 额度耗尽 / 中文文献支持差
 
   - id: library
     order: 2
@@ -89,36 +136,53 @@ stages:
     output: 一个可对话的文献库 + 库体检报告
     done_when: 库里每一篇都能回答"它反对谁"
     tools:
-      free:
-        - name: Zotero + zotero-mcp
+      primary:
+        - name: 飞书知识库 / 飞书文档
           role: 主力
           channel: mcp
-          strength: 免费管理文献、导出 BibTeX，MCP 可直接读库
-          limit: 不能整库对话，冲突筛查要逐篇读
-        - name: scripts/zotero_ingest.py
-          role: 建库通道
-          channel: script
-          how: 读 02-library.bib，批量写进本机 Zotero，并让 Zotero 自己去查合法 OA 全文下载挂载；产出 zotero-report.csv
-          limit: 只有 OA 版能自动挂，付费墙文献会记 failed；已入库的旧条目补挂不了；实测每篇约 18 秒（付费墙重试更慢），31 篇约 9 分钟——不要按"30-60 秒"排计划
-        - name: 模型逐篇读
-          role: 辅
-          channel: script
-          how: 把 bib 里的摘要分批喂给模型，按库体检六问逐条问
-        - name: scripts/zh_harvest.py 的产物
-          role: 中文条目来源
-          channel: script
-          how: 阶段 1 跑出的 zh.bib 直接并进 02-library.bib；同目录的 zh.todo.csv 就是要人工去机构库取全文的清单
-          limit: 题名多为英文译名，合并后要按中文关键词再核一遍，别把同一篇的中英两条当成两篇
-      paid:
-        - name: ScienceSpace
-          role: 主力
-          channel: manual
-          caveat: 名字存疑，可能是 SciSpace，使用时与授课人确认
-          strength: 整库对话，能问出结论冲突与术语隔离
-        - name: SciSpace
-          role: 同功能候选
-          channel: manual
-          caveat: 无开放 API，只有社区 Playwright 脚本，不写进配置
+          strength: 把 PDF、笔记、老师要求一起丢进去，整库对话问"哪些结论互相冲突、哪些互相支持"
+          how: 建一个飞书知识库（或文档集），导入 02-library.bib 对应的 PDF 与笔记；用飞书连接器读写
+          note: 不用 ima 知识库——用户指定知识库统一走飞书
+        - name: lit-review-shaper（文献归类与矩阵）
+          role: 整库体检
+          channel: skill
+          skill_id: lit-review-shaper
+          strength: 给题录/摘要/笔记，出纳入排除漏斗、文献卡片、主题归类矩阵、缺口表
+          how: 把库里条目分批喂进去，要它按六问做库体检并出归类矩阵
+        - name: academic-citation-verification（引用核验）
+          role: 元数据校对
+          channel: skill
+          skill_id: academic-citation-verification
+          strength: 搜 OpenAlex/PubMed/Google Scholar 核元数据，补 DOI、查重、出标准 BibTeX
+          how: 把 bib 里缺 DOI 或字段不全的条目交给它校对补齐
+      fallback:
+        free:
+          - name: Zotero + zotero-mcp
+            role: 主力
+            channel: mcp
+            strength: 免费管理文献、导出 BibTeX，MCP 可直接读库
+            limit: 不能整库对话，冲突筛查要逐篇读
+          - name: scripts/zotero_ingest.py
+            role: 建库通道
+            channel: script
+            how: 读 02-library.bib，批量写进本机 Zotero，并让 Zotero 自己去查合法 OA 全文下载挂载；产出 zotero-report.csv
+            limit: 只有 OA 版能自动挂，付费墙文献会记 failed；已入库的旧条目补挂不了；实测每篇约 18 秒（付费墙重试更慢），31 篇约 9 分钟——不要按"30-60 秒"排计划
+          - name: 模型逐篇读
+            role: 辅
+            channel: script
+            how: 把 bib 里的摘要分批喂给模型，按库体检六问逐条问
+          - name: scripts/zh_harvest.py 的产物
+            role: 中文条目来源
+            channel: script
+            how: 阶段 1 跑出的 zh.bib 直接并进 02-library.bib；同目录的 zh.todo.csv 就是要人工去机构库取全文的清单
+            limit: 题名多为英文译名，合并后要按中文关键词再核一遍，别把同一篇的中英两条当成两篇
+        paid:
+          - name: SciSpace（ScienceSpace）
+            role: 主力
+            channel: manual
+            caveat: 名字存疑，录音里也写作 ScienceSpace，使用时与授课人确认
+            strength: 整库对话，能问出结论冲突与术语隔离
+            note: 无开放 API，只有社区 Playwright 脚本，不写进配置
 
   - id: evidence
     order: 3
@@ -126,31 +190,46 @@ stages:
     question: 我这个论断，有没有人拿证据打过它
     prompt: prompts/3-evidence.md
     handoff: notes/<题目>/03-citations.csv
+    handoff_extra: notes/<题目>/03-existence.csv
     input: [200 字以内的论断, 3-5 篇支撑文献]
-    output: 攻击清单 + 存活下来的论断
-    done_when: 能引出至少一篇明确攻击该论断的文献；若确实没有，须在 03-citations.csv 末尾记录已检施引篇数与 competing 条数，并在 03-evidence-note.md 留逐篇判定表（题名/DOI/判定依据）——"没找到反证"是合法结果，只有 footer 没有逐篇表不算
+    output: 引文存在性表 + 论点支持表 + 攻击清单 + 存活下来的论断
+    done_when: 两张表都齐（03-existence.csv 逐条核过文献/出处/原文是否可查；03-citations.csv 的 stance 已分桶）；能引出至少一篇明确攻击该论断的文献；若确实没有，须在 03-citations.csv 末尾记录已检施引篇数与 competing 条数，并在 03-evidence-note.md 留逐篇判定表
     tools:
-      free:
-        - name: OpenAlex 引用列表
+      primary:
+        - name: academic-citation-verification（引文存在性核验）
           role: 主力
-          channel: api
-          how: 用 cited_by_api_url 拿施引文献，再用模型读摘要判断立场
-          limit: 只有"谁引了"，没有引用语境；supporting 与 mentioning 极易混淆
-        - name: Semantic Scholar citations
-          role: 辅
-          channel: api
-          limit: 免 key 限速严，常撞 429
-      paid:
-        - name: Scite
-          role: 主力
-          channel: mcp
-          endpoint: https://api.scite.ai/mcp
-          strength: Smart Citations 直接返回 supporting / contrasting / mentioning，还能查撤稿与更正
-          requires: Premium 或 Enterprise 订阅
-        - name: Web of Science 引文报告
-          role: 平替
-          channel: manual
-          how: 逐条读施引文献标题与摘要，人工填 stance
+          channel: skill
+          skill_id: academic-citation-verification
+          strength: 逐条核对文献是否真实存在、出处能否查到、元数据是否对得上，直接出"引文存在性表"
+          how: 把 03-existence.csv 的候选条目交给它，要它逐条核 DOI/出处/原文可查性
+        - name: academic-research-cn（支持/反对判定）
+          role: 论点支持表
+          channel: skill
+          skill_id: academic-research-cn
+          strength: 读施引文献摘要/原文，判 supporting / contrasting / competing / mentioning
+          how: 把论断与施引清单给它，要求分桶并给依据原句，避免把"被引用"当成"被支持"
+      fallback:
+        free:
+          - name: OpenAlex 引用列表
+            role: 主力
+            channel: api
+            how: 用 cited_by_api_url 拿施引文献，再用模型读摘要判断立场
+            limit: 只有"谁引了"，没有引用语境；supporting 与 mentioning 极易混淆
+          - name: Semantic Scholar citations
+            role: 辅
+            channel: api
+            limit: 免 key 限速严，常撞 429
+        paid:
+          - name: Scite
+            role: 主力
+            channel: mcp
+            endpoint: https://api.scite.ai/mcp
+            strength: Smart Citations 直接返回 supporting / contrasting / mentioning，还能查撤稿与更正
+            requires: Premium 或 Enterprise 订阅
+          - name: Web of Science 引文报告
+            role: 平替
+            channel: manual
+            how: 逐条读施引文献标题与摘要，人工填 stance
 
   - id: matrix
     order: 4
@@ -159,21 +238,35 @@ stages:
     prompt: prompts/4-matrix.md
     handoff: notes/<题目>/04-matrix.csv
     input: [阶段 2 的库, 阶段 3 的攻击清单]
-    output: 填满的文献矩阵表
-    done_when: 每一列都有内容，能指出哪几个格子是空的；且矩阵里有一列能承载 01-gap.md 的缺口变量（没有就用 build_matrix.py --add-column 补，否则阶段 1 的缺口在表上无处落）
+    output: 填满的文献矩阵表（含"局限"列）
+    done_when: 每一列都有内容，能指出哪几个格子是空的；"局限（limitation）"列已填；且矩阵里有一列能承载 01-gap.md 的缺口变量（没有就用 build_matrix.py --add-column 补）
     template: templates/literature-matrix.csv
     tools:
-      free:
-        - name: scripts/build_matrix.py
+      primary:
+        - name: lit-review-shaper（归类矩阵）
           role: 主力
-          channel: script
-          how: 从 bib 的 DOI 拉 OpenAlex 元数据，出矩阵骨架，分析列留空
-          limit: 抽不出样本量、剂量、操控参数，这些只在方法部分
-      paid:
-        - name: Elicit
-          role: 主力
-          channel: api
-          strength: 读全文抽字段，覆盖约 1.38 亿篇论文与临床试验
+          channel: skill
+          skill_id: lit-review-shaper
+          strength: 按主题/方法归类出矩阵，带纳入排除与缺口表，可直接喂 04-matrix.csv
+          how: 把库条目给它，要它按"研究问题/样本/方法/结论/局限"五字段出表，缺字段标 not specified
+        - name: nature-paper-xray / nature-reader（单篇精读）
+          role: 补字段
+          channel: skill
+          skill_id: nature-paper-xray
+          strength: 单篇深度拆解，补出摘要里没有的样本量、操控参数、局限
+          how: 对矩阵里空格最多的几篇，逐篇精读补字段
+      fallback:
+        free:
+          - name: scripts/build_matrix.py
+            role: 主力
+            channel: script
+            how: 从 bib 的 DOI 拉 OpenAlex 元数据，出矩阵骨架，分析列留空
+            limit: 抽不出样本量、剂量、操控参数、局限，这些只在方法/讨论部分
+        paid:
+          - name: Elicit
+            role: 主力
+            channel: api
+            strength: 读全文抽字段，覆盖约 1.38 亿篇论文与临床试验
 
   - id: expand
     order: 5
@@ -182,22 +275,36 @@ stages:
     prompt: prompts/5-expand.md
     handoff: notes/<题目>/05-family.json
     input: [2-5 篇核心文献]
-    output: 三代引用族谱
+    output: 三代引用族谱 + 关系图谱 + 近一年新文献周报
     done_when: 出现了一篇你原本不知道、但读完觉得必须引的文献
     tools:
-      free:
-        - name: scripts/expand.py
+      primary:
+        - name: research-map-generation（研究地图）
           role: 主力
-          channel: script
-          how: 走 OpenAlex 的 referenced_works 与 cited_by_api_url，双向各两代
-          strength: 可批量、可重跑、可版本化，优于任何界面工具
-          note: 输出 suspect 标记（field_mismatch / year_before_seed）与 suspect_summary（分方向 total/suspect/clean/ratio/clean_gen2）；按方向看比值、只看干净子图判 done_when，旧版"总数超 40% 换种子"已废弃
-      paid:
-        - name: Research Rabbit
-          role: 主力
-          channel: manual
-          limit: 无 API 也无 MCP，只能人工操作
-        - name: scripts/expand.py
-          role: 平替
-          channel: script
-          note: 付费线也建议用它，界面工具的结果存不下来
+          channel: skill
+          skill_id: research-map-generation
+          strength: 把一组文献的主题/理论/方法/时间演进画成研究地图，标出主线与分支、争议与未来方向
+          how: 把阶段 2 的库或族谱节点交给它，出研究地图 + 综述分析报告
+        - name: hf-papers-research-discovery（新文献雷达）
+          role: 周报
+          channel: skill
+          skill_id: hf-papers-research-discovery
+          strength: 抓 HF Papers 每日热榜并联动 arXiv 深读，出中文研究简报
+          how: 要它按"最近一周/一月/一年"抓某方向新论文并分类；注意这是 AI/ML 领域雷达，非 AI 题目改用 research-map-generation 的时间切片
+      fallback:
+        free:
+          - name: scripts/expand.py
+            role: 主力
+            channel: script
+            how: 走 OpenAlex 的 referenced_works 与 cited_by_api_url，双向各两代
+            strength: 可批量、可重跑、可版本化，优于任何界面工具
+            note: 输出 suspect 标记（field_mismatch / year_before_seed）与 suspect_summary（分方向 total/suspect/clean/ratio/clean_gen2）；按方向看比值、只看干净子图判 done_when，旧版"总数超 40% 换种子"已废弃
+        paid:
+          - name: Research Rabbit
+            role: 主力
+            channel: manual
+            limit: 无 API 也无 MCP，只能人工操作
+          - name: scripts/expand.py
+            role: 平替
+            channel: script
+            note: 付费线也建议用它，界面工具的结果存不下来

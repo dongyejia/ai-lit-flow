@@ -6,6 +6,36 @@
 
 ## [Unreleased]
 
+## [2.0.0] - 2026-12-14
+
+按课堂 12 月 10–11 日纪要重做工具层与执行节奏。**这是结构变化**：工具从"双线"改成"原生优先 / 脚本备选"两层，新增阶段 3 的引文存在性表，矩阵加局限列，执行改成强制分段。
+
+### 工具：WorkBuddy 原生优先，仓库工具备选
+
+- `flow.yml` 升到 `version: 3`。每个阶段 `tools` 从 `free`/`paid` 两层改为 `primary`（WorkBuddy 原生）+ `fallback`（仓库脚本，内含 `free`/`paid`）。primary 能完成就不叠加 fallback，降级要写清原因。
+- primary 指向本机已装 skill：`deep-research`、`cnki-retrieval`、`nature-academic-search`/`academic-research-cn`、飞书知识库、`lit-review-shaper`、`academic-citation-verification`、`nature-paper-xray`/`nature-reader`、`research-map-generation`、`hf-papers-research-discovery`。每条带 `skill_id` 字段，便于核对是否已安装。
+- 知识库统一走**飞书**，不用 ima（用户指定）。
+- 为落实老师点名的平替，本机新装 4 个 skill：`academic-citation-verification`（引文核验）、`lit-review-shaper`（文献归类与综述提纲）、`hf-papers-research-discovery`（HF 论文雷达）、`research-map-generation`（研究地图）。
+- `ARCHITECTURE.md` 由"双线架构"改为"两层工具架构"，新增 `skill` 通道（五类通道），`五阶段 × 三层矩阵`。
+- `README.md`、`SKILL.md`、`AGENTS.md`、`ONBOARDING.md`、`flow.md` 同步改口径：默认 primary，不够才降级。
+
+### 执行节奏：分段跑，不一次跑完
+
+- `flow.yml` 新增 `execution` 段（`mode: staged`）：每阶段产出交接文件后停下，报 `done_when`，等确认再进下一阶段；禁止未确认时自动连跑两个以上阶段。唯一例外是用户明确要求一次跑完。
+- `SKILL.md` 硬约束从三条加到四条（新增"分段跑"）；`AGENTS.md` 从三条加到四条；五个 `prompts/*.md` 各加"## 停在这里"收尾。
+- 理由：老师明确反对"一上来打包成一条流"，要求先分步跑通、保存中间结果，再用同一批材料对比分步与自动的差异。
+
+### 表格：阶段 3 拆两张表，矩阵加局限列
+
+- 阶段 3 新增交接文件 `03-existence.csv`（引文存在性表，六列：`paper,doi,year,source_found,fulltext_found,note`）。`03-citations.csv` 明确为"论点支持表"。两张表必须分开做——存在性没核完不许判态度。
+- `templates/literature-matrix.csv` 和 `build_matrix.py` 的 `COLUMNS` 都加 `limitation` 列（老师五字段：研究问题/样本/方法/结论/局限），列数 19→20，两边已校验一致。
+- `handoff.md` 总表由五个交接文件改为六个（阶段 3 两个），新增 `03-existence.csv` 规范与校验规则；`04-matrix.csv` 增加局限列说明。
+
+### 参考手册定位
+
+- 新增 `METHODS.md`：把可脱离五阶段单独复用的方法抽出来（换对象/换角度/换立场、三张表分开、反对文献正反互用、空跑判定、分步优先、库分层、创新点=树叶间的光、记录检索来源、人机双写）。
+- `README.md`、`SKILL.md`、`AGENTS.md`、`flow.yml` 均指向 `METHODS.md`，明确"做别的科研任务时按需调用其中一节"。
+
 ## [1.8.1] - 2026-12-10
 
 上手文档补跨平台说明。脚本本身从第一天就是跨平台的（纯标准库、`os.path.join`、无 Windows 专属调用），这次补的是**文档里的平台盲区**——原文只写了 Windows 的兜底命令，苹果用户会在两处卡住。
